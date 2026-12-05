@@ -60,9 +60,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.github.itsmelissadev.swiftsense.BuildConfig
 import io.github.itsmelissadev.swiftsense.R
 import io.github.itsmelissadev.swiftsense.data.PreferenceManager
 import io.github.itsmelissadev.swiftsense.feature.alwaysondisplay.AccessibilityUtil
+import io.github.itsmelissadev.swiftsense.ui.components.AccessibilityDisclosureDialog
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveHeader
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveHeroToggleCard
 import io.github.itsmelissadev.swiftsense.ui.components.FeatureCard
@@ -119,6 +121,7 @@ fun AmoledScreenProtectScreen(onNavigateBack: () -> Unit) {
     var showRefreshModeDialog by remember { mutableStateOf(false) }
     var showCycleDurationDialog by remember { mutableStateOf(false) }
     var isRunning by remember { mutableStateOf(AmoledProtectService.isServiceRunning) }
+    var showAccessibilityDisclosure by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         while (isActive) {
@@ -221,7 +224,9 @@ fun AmoledScreenProtectScreen(onNavigateBack: () -> Unit) {
                 subtitle = stringResource(R.string.service_status),
                 checked = isRunning,
                 onCheckedChange = { targetState ->
-                    if (AccessibilityUtil.isShizukuAvailable()) {
+                    if (targetState && !isRunning) {
+                        showAccessibilityDisclosure = true
+                    } else if (!BuildConfig.IS_PLAY_STORE && AccessibilityUtil.isShizukuAvailable()) {
                         scope.launch {
                             val success = AccessibilityUtil.toggleAccessibilityServiceWithShizuku(
                                 context,
@@ -241,6 +246,34 @@ fun AmoledScreenProtectScreen(onNavigateBack: () -> Unit) {
                     }
                 }
             )
+
+            if (showAccessibilityDisclosure) {
+                AccessibilityDisclosureDialog(
+                    featureDescription = stringResource(R.string.accessibility_disclosure_amoled),
+                    onAccept = {
+                        showAccessibilityDisclosure = false
+                        if (!BuildConfig.IS_PLAY_STORE && AccessibilityUtil.isShizukuAvailable()) {
+                            scope.launch {
+                                val success = AccessibilityUtil.toggleAccessibilityServiceWithShizuku(
+                                    context,
+                                    AmoledProtectService::class.java,
+                                    true
+                                )
+                                if (!success) {
+                                    val intent = Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    context.startActivity(intent)
+                                }
+                            }
+                        } else {
+                            val intent = Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            context.startActivity(intent)
+                        }
+                    },
+                    onDismiss = { showAccessibilityDisclosure = false }
+                )
+            }
 
             SwiftSenseSection(title = stringResource(R.string.amoled_filter_settings)) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {

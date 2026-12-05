@@ -44,7 +44,7 @@
     <string name="notification_permission">Bildirim İzni</string>
     <string name="notification_permission_desc">Arka plan servislerinin kesintisiz çalışabilmesi ve durum bildirimlerinin gösterilebilmesi için gereklidir.</string>
     <string name="battery_permission">Pil Ayarları</string>
-    <string name="battery_permission_desc">Sistemin arka plan servislerini durdurmasını önlemek için pil optimizasyonu kısıtlamalarının kaldırılması önerilir.</string>
+    <string name="battery_permission_desc">İsteğe bağlı. Pil optimizasyonu açık kalırsa Sensör Optimizasyonu gibi arka plan servisleri bir süre sonra sistem tarafından sonlandırılabilir.</string>
     <string name="allow">İzin Ver</string>
     <string name="granted">İzin Verildi</string>
 
@@ -820,4 +820,20 @@
     <string name="uad_sync_menu">UAD Risk Listesini Güncelle</string>
     <string name="uad_sync_success">UAD risk veritabanı güncellendi (%1$d paket)</string>
     <string name="uad_sync_failed">UAD risk veritabanı güncellenemedi</string>
+
+    <string name="accessibility_disclosure_title">Erişilebilirlik Servisi Açıklaması</string>
+    <string name="accessibility_disclosure_amoled">SwiftSense, ekran yanmasını ve göz yorgunluğunu azaltmak amacıyla durum çubuğu ve gezinme çubuğu üzerine yalnızca görsel koruma katmanı çizmek için Android AccessibilityService API kullanır.</string>
+    <string name="accessibility_disclosure_aod">SwiftSense, kilit ekranında saat ve pil durumunu gösteren özelleştirilebilir Her Zaman Açık Ekran katmanını sunmak için yalnızca Android AccessibilityService API kullanır.</string>
+    <string name="accessibility_disclosure_privacy">Hiçbir kişisel veri, ekran içeriği, şifre veya tuş vuruşu kesinlikle okunmaz, toplanmaz, kaydedilmez ve paylaşılmaz.</string>
+    <string name="accessibility_disclosure_accept">Kabul Et ve Devam Et</string>
+
+    <string name="about_legal_header">Hakkında ve Yasal</string>
+    <string name="privacy_policy_option">Gizlilik Politikası</string>
+    <string name="privacy_policy_desc">SwiftSense gizlilik ve yerel veri ilkelerini inceleyin</string>
+    <string name="terms_of_service_option">Kullanım Şartları</string>
+    <string name="terms_of_service_desc">Açık kaynak lisansı ve kullanım koşullarını görüntüleyin</string>
+    <string name="open_source_option">Açık Kaynak (GitHub)</string>
+    <string name="open_source_desc">GNU GPLv3 kaynak kodunu GitHub üzerinde inceleyin</string>
+    <string name="battery_opt_warning_title">Pil Optimizasyonu Etkin</string>
+    <string name="battery_opt_warning_desc">Sensör Optimizasyonu gibi arka plan servisleri bir süre sonra sistem tarafından devre dışı bırakılabilir veya sonlandırılabilir. Pil ayarlarını açmak için dokunun.</string>
 </resources>

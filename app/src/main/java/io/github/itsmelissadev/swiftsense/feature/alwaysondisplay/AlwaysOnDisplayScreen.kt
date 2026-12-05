@@ -61,8 +61,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.github.itsmelissadev.swiftsense.BuildConfig
 import io.github.itsmelissadev.swiftsense.R
 import io.github.itsmelissadev.swiftsense.data.PreferenceManager
+import io.github.itsmelissadev.swiftsense.ui.components.AccessibilityDisclosureDialog
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveHeader
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveHeroToggleCard
 import io.github.itsmelissadev.swiftsense.ui.components.FeatureCard
@@ -117,6 +119,7 @@ fun AlwaysOnDisplayScreen(onNavigateBack: () -> Unit) {
     val preferenceManager = remember { PreferenceManager(context) }
 
     var isEnabled by remember { mutableStateOf(AccessibilityUtil.isAccessibilityServiceEnabled(context, AlwaysOnDisplayService::class.java)) }
+    var showAccessibilityDisclosure by remember { mutableStateOf(false) }
     val showClock by preferenceManager.aodShowClock.collectAsState(initial = true)
     val showDate by preferenceManager.aodShowDate.collectAsState(initial = true)
     val showBattery by preferenceManager.aodShowBattery.collectAsState(initial = true)
@@ -229,7 +232,9 @@ fun AlwaysOnDisplayScreen(onNavigateBack: () -> Unit) {
                 subtitle = stringResource(if (isEnabled) R.string.service_status else R.string.feature_always_on_display_desc),
                 checked = isEnabled,
                 onCheckedChange = { targetState ->
-                    if (AccessibilityUtil.isShizukuAvailable()) {
+                    if (targetState && !isEnabled) {
+                        showAccessibilityDisclosure = true
+                    } else if (!BuildConfig.IS_PLAY_STORE && AccessibilityUtil.isShizukuAvailable()) {
                         scope.launch {
                             val success = AccessibilityUtil.toggleAccessibilityServiceWithShizuku(
                                 context,
@@ -251,6 +256,36 @@ fun AlwaysOnDisplayScreen(onNavigateBack: () -> Unit) {
                     }
                 }
             )
+
+            if (showAccessibilityDisclosure) {
+                AccessibilityDisclosureDialog(
+                    featureDescription = stringResource(R.string.accessibility_disclosure_aod),
+                    onAccept = {
+                        showAccessibilityDisclosure = false
+                        if (!BuildConfig.IS_PLAY_STORE && AccessibilityUtil.isShizukuAvailable()) {
+                            scope.launch {
+                                val success = AccessibilityUtil.toggleAccessibilityServiceWithShizuku(
+                                    context,
+                                    AlwaysOnDisplayService::class.java,
+                                    true
+                                )
+                                if (!success) {
+                                    val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
+                                    context.startActivity(intent)
+                                }
+                            }
+                        } else {
+                            val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                            context.startActivity(intent)
+                        }
+                    },
+                    onDismiss = { showAccessibilityDisclosure = false }
+                )
+            }
 
             SwiftSenseSection(title = stringResource(R.string.aod_section_settings)) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {

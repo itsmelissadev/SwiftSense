@@ -15,9 +15,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.ColorLens
+import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Dns
@@ -368,6 +371,58 @@ fun SettingsScreen(
                                 onClick = onNavigateToUpdates
                             )
                         }
+                    }
+                }
+            }
+
+            item {
+                Text(
+                    text = stringResource(R.string.about_legal_header),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 12.dp, bottom = 8.dp)
+                )
+
+                ExpressiveCardGroup {
+                    item {
+                        ExpressivePreferenceItem(
+                            title = stringResource(R.string.privacy_policy_option),
+                            description = stringResource(R.string.privacy_policy_desc),
+                            icon = Icons.Rounded.PrivacyTip,
+                            badgeColors = ExpressivePalette.GreenLight,
+                            onClick = {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://swiftsense.unepix.com/privacy"))
+                                )
+                            }
+                        )
+                    }
+                    item {
+                        ExpressivePreferenceItem(
+                            title = stringResource(R.string.terms_of_service_option),
+                            description = stringResource(R.string.terms_of_service_desc),
+                            icon = Icons.Rounded.Description,
+                            badgeColors = ExpressivePalette.BlueLight,
+                            onClick = {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://swiftsense.unepix.com/terms"))
+                                )
+                            }
+                        )
+                    }
+                    item {
+                        ExpressivePreferenceItem(
+                            title = stringResource(R.string.open_source_option),
+                            description = stringResource(R.string.open_source_desc),
+                            icon = Icons.Rounded.Code,
+                            badgeColors = ExpressivePalette.PurpleLight,
+                            onClick = {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/itsmelissadev/SwiftSense"))
+                                )
+                            }
+                        )
                     }
                 }
             }

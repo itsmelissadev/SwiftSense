@@ -113,7 +113,7 @@ fun PermissionScreen(onAllPermissionsGranted: () -> Unit) {
                     ExpressiveButton(
                         text = stringResource(R.string.get_started),
                         onClick = onAllPermissionsGranted,
-                        enabled = isNotificationGranted && isBatteryOptimizedOut,
+                        enabled = isNotificationGranted,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -192,6 +192,7 @@ fun PermissionScreen(onAllPermissionsGranted: () -> Unit) {
                     icon = Icons.Default.BatteryFull,
                     badgeColors = ExpressivePalette.GreenLight,
                     isGranted = isBatteryOptimizedOut,
+                    isOptional = true
                 ) {
                     val intent =
                         Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).apply {

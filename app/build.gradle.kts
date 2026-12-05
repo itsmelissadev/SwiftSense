@@ -73,6 +73,15 @@ android {
         }
     }
 
+    sourceSets {
+        getByName("debugPlayStore") {
+            manifest.srcFile("src/playStore/AndroidManifest.xml")
+        }
+        getByName("releasePlayStore") {
+            manifest.srcFile("src/playStore/AndroidManifest.xml")
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

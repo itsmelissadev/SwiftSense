@@ -44,7 +44,7 @@
     <string name="notification_permission">Notification Permission</string>
     <string name="notification_permission_desc">Required to maintain uninterrupted background services and display real-time status updates.</string>
     <string name="battery_permission">Battery Settings</string>
-    <string name="battery_permission_desc">Removing battery restrictions prevents the operating system from terminating SwiftSense background services.</string>
+    <string name="battery_permission_desc">Optional. If battery optimization stays active, background services such as Sensor Optimization may be stopped by the system after a while.</string>
     <string name="allow">Allow</string>
     <string name="granted">Granted</string>
 
@@ -820,4 +820,20 @@
     <string name="uad_sync_menu">Update UAD Risk List</string>
     <string name="uad_sync_success">UAD risk database updated (%1$d packages)</string>
     <string name="uad_sync_failed">Failed to update UAD risk database</string>
+
+    <string name="accessibility_disclosure_title">Accessibility Service Disclosure</string>
+    <string name="accessibility_disclosure_amoled">SwiftSense uses the Android AccessibilityService API solely to draw an anti-burn-in visual overlay over system bars (status bar and navigation bar) to help reduce screen burn-in and eye strain.</string>
+    <string name="accessibility_disclosure_aod">SwiftSense uses the Android AccessibilityService API solely to display a customizable Always-On Display lock-screen overlay with time and battery status.</string>
+    <string name="accessibility_disclosure_privacy">No personal data, screen content, passwords, or keystrokes are ever read, collected, stored, or shared.</string>
+    <string name="accessibility_disclosure_accept">Accept &amp; Continue</string>
+
+    <string name="about_legal_header">About &amp; Legal</string>
+    <string name="privacy_policy_option">Privacy Policy</string>
+    <string name="privacy_policy_desc">Learn how SwiftSense protects your privacy</string>
+    <string name="terms_of_service_option">Terms of Service</string>
+    <string name="terms_of_service_desc">Review open-source terms and usage guidelines</string>
+    <string name="open_source_option">Open Source (GitHub)</string>
+    <string name="open_source_desc">Inspect the GNU GPLv3 source code on GitHub</string>
+    <string name="battery_opt_warning_title">Battery Optimization Active</string>
+    <string name="battery_opt_warning_desc">Background services like Sensor Optimization may be disabled or terminated by Android after a while. Tap to review battery settings.</string>
 </resources>

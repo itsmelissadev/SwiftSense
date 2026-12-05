@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
-import android.os.PowerManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
@@ -274,19 +273,11 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun checkAllPermissions(context: Context): Boolean {
-        val notificationGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.POST_NOTIFICATIONS
             ) == PackageManager.PERMISSION_GRANTED
         } else true
-
-        val batteryIgnored = isBatteryOptimizationDisabled(context)
-        return notificationGranted && batteryIgnored
-    }
-
-    private fun isBatteryOptimizationDisabled(context: Context): Boolean {
-        val powerManager = context.getSystemService(PowerManager::class.java)
-        return powerManager?.isIgnoringBatteryOptimizations(context.packageName) ?: true
     }
 }
