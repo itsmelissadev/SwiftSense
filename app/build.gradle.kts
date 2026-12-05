@@ -29,8 +29,8 @@ android {
         applicationId = "io.github.itsmelissadev.swiftsense"
         minSdk = 26
         targetSdk = 37
-        versionCode = 30
-        versionName = "1.3"
+        versionCode = 31
+        versionName = "1.3.1"
 
         vectorDrawables {
             useSupportLibrary = true
