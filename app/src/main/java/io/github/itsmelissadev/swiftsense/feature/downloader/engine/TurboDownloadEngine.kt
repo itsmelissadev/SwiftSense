@@ -2,11 +2,14 @@ package io.github.itsmelissadev.swiftsense.feature.downloader.engine
 
 import android.content.Context
 import android.os.Environment
+import android.util.Log
+import io.github.itsmelissadev.swiftsense.BuildConfig
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,6 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import java.io.IOException
 import java.io.RandomAccessFile
 import java.net.HttpURLConnection
 import java.net.URL
@@ -23,14 +27,26 @@ import java.net.URLDecoder
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
+import java.util.concurrent.atomic.AtomicReference
 
 object TurboDownloadEngine {
 
+    private const val TAG = "TurboDownloadEngine"
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val activeJobs = ConcurrentHashMap<String, Job>()
+    private val cancelledTaskIds = ConcurrentHashMap.newKeySet<String>()
+    private val pausedTaskIds = ConcurrentHashMap.newKeySet<String>()
 
     private val _tasks = MutableStateFlow<List<DownloadTask>>(emptyList())
     val tasks: StateFlow<List<DownloadTask>> = _tasks.asStateFlow()
+
+    private data class ProbeInfo(
+        val fileName: String,
+        val fileSize: Long,
+        val rangeSupported: Boolean,
+        val resolvedUrl: String
+    )
 
     fun getDownloadDir(context: Context): File {
         return try {
@@ -50,7 +66,8 @@ object TurboDownloadEngine {
             } else {
                 context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: context.filesDir
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.w(TAG, "Falling back to app-specific downloads dir", e)
             context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: context.filesDir
         }
     }
@@ -66,11 +83,15 @@ object TurboDownloadEngine {
         var cookies: String? = null
 
         while (redirects < maxRedirects) {
+            if (BuildConfig.IS_PLAY_STORE && currentUrl.startsWith("http://", ignoreCase = true)) {
+                throw SecurityException("Unencrypted HTTP downloads are blocked in Play Store builds")
+            }
+
             val url = URL(currentUrl)
             val conn = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = method
                 connectTimeout = 15000
-                readTimeout = 15000
+                readTimeout = 20000
                 instanceFollowRedirects = false
                 setRequestProperty(
                     "User-Agent",
@@ -94,40 +115,51 @@ object TurboDownloadEngine {
             val code = conn.responseCode
             if (code in listOf(301, 302, 303, 307, 308)) {
                 val location = conn.getHeaderField("Location")
-                conn.disconnect()
+                runCatching { conn.disconnect() }
                 if (!location.isNullOrBlank()) {
                     currentUrl = if (location.startsWith("http://", ignoreCase = true) || location.startsWith("https://", ignoreCase = true)) {
                         location
                     } else {
                         URL(url, location).toString()
                     }
+                    Log.d(TAG, "Redirect ($code) -> $currentUrl")
                     redirects++
                     continue
                 }
             }
             return Pair(conn, currentUrl)
         }
-        throw Exception("Too many redirects ($maxRedirects)")
+        throw IOException("Too many redirects ($maxRedirects)")
     }
 
-    suspend fun probeUrl(rawUrl: String): Result<Pair<String, Long>> = withContext(Dispatchers.IO) {
+    private suspend fun probeUrlInternal(rawUrl: String): Result<ProbeInfo> = withContext(Dispatchers.IO) {
         try {
             var resolvedUrl = rawUrl
             var size = -1L
             var disposition: String? = null
+            var rangeSupported = false
 
             try {
                 val (headConn, finalUrl) = openReliableConnection(rawUrl, "HEAD")
                 resolvedUrl = finalUrl
                 val code = headConn.responseCode
+                Log.d(TAG, "HEAD $resolvedUrl -> HTTP $code, length=${headConn.contentLengthLong}")
                 if (code in 200..299) {
                     size = headConn.contentLengthLong
                     disposition = headConn.getHeaderField("Content-Disposition")
+                    val acceptRanges = headConn.getHeaderField("Accept-Ranges")
+                    if (acceptRanges.equals("bytes", ignoreCase = true)) {
+                        rangeSupported = true
+                    }
                 }
-                headConn.disconnect()
-            } catch (_: Exception) {}
+                runCatching { headConn.disconnect() }
+            } catch (e: SecurityException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "HEAD probe failed for $rawUrl: ${e.message}")
+            }
 
-            if (size <= 0) {
+            if (size <= 0 || !rangeSupported) {
                 try {
                     val (getConn, finalUrl) = openReliableConnection(
                         resolvedUrl,
@@ -136,20 +168,28 @@ object TurboDownloadEngine {
                     )
                     resolvedUrl = finalUrl
                     val code = getConn.responseCode
-                    if (code == HttpURLConnection.HTTP_PARTIAL || code == HttpURLConnection.HTTP_OK) {
+                    Log.d(TAG, "Range probe $resolvedUrl -> HTTP $code, Content-Range=${getConn.getHeaderField("Content-Range")}")
+                    if (code == HttpURLConnection.HTTP_PARTIAL) {
+                        rangeSupported = true
                         val contentRange = getConn.getHeaderField("Content-Range")
                         if (contentRange != null && contentRange.contains("/")) {
-                            size = contentRange.substringAfter("/").trim().toLongOrNull() ?: -1L
+                            val totalStr = contentRange.substringAfter("/").trim()
+                            if (totalStr != "*") {
+                                size = totalStr.toLongOrNull() ?: size
+                            }
                         }
-                        if (size <= 0) {
-                            size = getConn.contentLengthLong
-                        }
-                        if (disposition.isNullOrBlank()) {
-                            disposition = getConn.getHeaderField("Content-Disposition")
-                        }
+                    } else if (code == HttpURLConnection.HTTP_OK && size <= 0) {
+                        size = getConn.contentLengthLong
                     }
-                    getConn.disconnect()
-                } catch (_: Exception) {}
+                    if (disposition.isNullOrBlank()) {
+                        disposition = getConn.getHeaderField("Content-Disposition")
+                    }
+                    runCatching { getConn.disconnect() }
+                } catch (e: SecurityException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "Range probe failed for $resolvedUrl: ${e.message}")
+                }
             }
 
             var fileName = extractFileName(disposition, resolvedUrl)
@@ -158,8 +198,16 @@ object TurboDownloadEngine {
             }
             fileName = sanitizeFileName(fileName)
 
-            Result.success(Pair(fileName, size))
+            Result.success(
+                ProbeInfo(
+                    fileName = fileName,
+                    fileSize = size,
+                    rangeSupported = rangeSupported,
+                    resolvedUrl = resolvedUrl
+                )
+            )
         } catch (e: Exception) {
+            Log.e(TAG, "probeUrl failed for $rawUrl", e)
             Result.failure(e)
         }
     }
@@ -171,6 +219,8 @@ object TurboDownloadEngine {
         threadCount: Int = 8
     ): String {
         val id = UUID.randomUUID().toString()
+        cancelledTaskIds.remove(id)
+        pausedTaskIds.remove(id)
         val initialCategory = detectCategory(suggestedName ?: url)
         val fallbackName = extractFileName(null, url).ifBlank { "download_${System.currentTimeMillis()}" }
         val sanitizedFallback = sanitizeFileName(fallbackName)
@@ -190,13 +240,14 @@ object TurboDownloadEngine {
         updateTask(initialTask)
 
         val job = scope.launch {
-            executeDownload(context, id, url, suggestedName, threadCount.coerceIn(1, 16))
+            executeDownload(context.applicationContext, id, url, suggestedName, threadCount.coerceIn(1, 16))
         }
         activeJobs[id] = job
         return id
     }
 
     fun pauseDownload(id: String) {
+        pausedTaskIds.add(id)
         val job = activeJobs.remove(id)
         job?.cancel()
         val current = _tasks.value.find { it.id == id } ?: return
@@ -209,22 +260,28 @@ object TurboDownloadEngine {
         val current = _tasks.value.find { it.id == id } ?: return
         if (current.status != DownloadStatus.PAUSED && current.status != DownloadStatus.FAILED) return
 
+        cancelledTaskIds.remove(id)
+        pausedTaskIds.remove(id)
+
         val job = scope.launch {
-            executeDownload(context, id, current.url, current.fileName, current.threadCount)
+            executeDownload(context.applicationContext, id, current.url, current.fileName, current.threadCount)
         }
         activeJobs[id] = job
     }
 
     fun cancelDownload(id: String) {
+        cancelledTaskIds.add(id)
+        pausedTaskIds.remove(id)
         val job = activeJobs.remove(id)
-        job?.cancel()
-        val current = _tasks.value.find { it.id == id }
-        if (current?.filePath != null) {
-            try {
-                File(current.filePath).delete()
-            } catch (_: Exception) {}
-        }
+        val filePath = _tasks.value.find { it.id == id }?.filePath
         _tasks.value = _tasks.value.filter { it.id != id }
+
+        scope.launch {
+            runCatching { job?.cancelAndJoin() }
+            if (!filePath.isNullOrBlank()) {
+                runCatching { File(filePath).delete() }
+            }
+        }
     }
 
     private suspend fun executeDownload(
@@ -235,30 +292,48 @@ object TurboDownloadEngine {
         requestedThreads: Int
     ) = withContext(Dispatchers.IO) {
         var task = _tasks.value.find { it.id == taskId } ?: return@withContext
-        updateTask(task.copy(status = DownloadStatus.CONNECTING))
+        updateTask(task.copy(status = DownloadStatus.CONNECTING, errorMessage = null))
 
-        val probe = probeUrl(rawUrl).getOrNull()
-        val candidateName = customName?.takeIf { it.isNotBlank() } ?: probe?.first ?: ("file_" + System.currentTimeMillis())
-        val finalFileName = sanitizeFileName(candidateName)
-        val fileSize = probe?.second ?: -1L
-        val downloadDir = getDownloadDir(context)
-        val destinationFile = File(downloadDir, finalFileName)
-
-        val category = detectCategory(finalFileName)
-
-        if (fileSize <= 0) {
-            downloadSingleStream(taskId, rawUrl, destinationFile, category, finalFileName)
+        val probeResult = probeUrlInternal(rawUrl)
+        val probeException = probeResult.exceptionOrNull()
+        if (probeException is SecurityException) {
+            Log.e(TAG, "Blocked HTTP download in Play Store build: $rawUrl", probeException)
+            updateTask(
+                task.copy(
+                    status = DownloadStatus.FAILED,
+                    errorMessage = probeException.message,
+                    speedBytesPerSec = 0L
+                )
+            )
+            activeJobs.remove(taskId)
             return@withContext
         }
 
-        val rangeSupported = checkRangeSupport(rawUrl)
-        if (!rangeSupported || requestedThreads <= 1 || fileSize < 1024 * 1024) {
-            downloadSingleStream(taskId, rawUrl, destinationFile, category, finalFileName, fileSize)
+        val probe = probeResult.getOrNull()
+        val targetUrl = probe?.resolvedUrl ?: rawUrl
+        val candidateName = customName?.takeIf { it.isNotBlank() } ?: probe?.fileName ?: ("file_" + System.currentTimeMillis())
+        val finalFileName = sanitizeFileName(candidateName)
+        val fileSize = probe?.fileSize ?: -1L
+        val rangeSupported = probe?.rangeSupported ?: false
+        val downloadDir = getDownloadDir(context)
+        val destinationFile = File(downloadDir, finalFileName)
+        val category = detectCategory(finalFileName)
+
+        if (fileSize <= 0 || !rangeSupported || requestedThreads <= 1 || fileSize < 1024 * 1024) {
+            downloadSingleStream(
+                taskId = taskId,
+                rawUrl = targetUrl,
+                destinationFile = destinationFile,
+                category = category,
+                fileName = finalFileName,
+                knownSize = fileSize,
+                resetFile = task.segments.isNotEmpty()
+            )
             return@withContext
         }
 
         val existingSegments = task.segments
-        val segments = if (existingSegments.isNotEmpty() && existingSegments.size == requestedThreads) {
+        val segments = if (existingSegments.isNotEmpty() && existingSegments.size == requestedThreads && destinationFile.exists() && destinationFile.length() == fileSize) {
             existingSegments
         } else {
             createSegments(fileSize, requestedThreads)
@@ -270,7 +345,8 @@ object TurboDownloadEngine {
             category = category,
             filePath = destinationFile.absolutePath,
             segments = segments,
-            status = DownloadStatus.DOWNLOADING
+            status = DownloadStatus.DOWNLOADING,
+            errorMessage = null
         )
         updateTask(task)
 
@@ -295,77 +371,134 @@ object TurboDownloadEngine {
             }
         }
 
-        var segmentFailureOccurred = false
+        val segmentFailure = AtomicReference<Throwable?>(null)
 
         try {
+            destinationFile.parentFile?.mkdirs()
             RandomAccessFile(destinationFile, "rw").use { raf ->
-                raf.setLength(fileSize)
+                if (raf.length() != fileSize) {
+                    raf.setLength(fileSize)
+                }
             }
 
             val workerJobs = segments.map { segment ->
                 launch {
-                    val remainingStart = segment.startByte + segment.downloadedBytes
-                    if (remainingStart > segment.endByte) return@launch
+                    var conn: HttpURLConnection? = null
+                    var targetRaf: RandomAccessFile? = null
+                    try {
+                        val remainingStart = segment.startByte + segment.downloadedBytes
+                        if (remainingStart > segment.endByte) return@launch
 
-                    val (conn, _) = openReliableConnection(
-                        rawUrl = rawUrl,
-                        method = "GET",
-                        headers = mapOf("Range" to "bytes=$remainingStart-${segment.endByte}")
-                    )
+                        val (openedConn, _) = openReliableConnection(
+                            rawUrl = targetUrl,
+                            method = "GET",
+                            headers = mapOf("Range" to "bytes=$remainingStart-${segment.endByte}")
+                        )
+                        conn = openedConn
 
-                    val code = conn.responseCode
-                    if (code != HttpURLConnection.HTTP_PARTIAL && code != HttpURLConnection.HTTP_OK) {
-                        conn.disconnect()
-                        segmentFailureOccurred = true
-                        throw Exception("Segment HTTP $code")
-                    }
+                        val code = openedConn.responseCode
+                        if (code != HttpURLConnection.HTTP_PARTIAL && code != HttpURLConnection.HTTP_OK) {
+                            throw IOException("Segment ${segment.index} HTTP $code ${openedConn.responseMessage.orEmpty()}".trim())
+                        }
 
-                    conn.inputStream.use { stream ->
-                        RandomAccessFile(destinationFile, "rw").use { targetRaf ->
-                            targetRaf.seek(remainingStart)
+                        targetRaf = RandomAccessFile(destinationFile, "rw")
+                        targetRaf.seek(remainingStart)
+
+                        openedConn.inputStream.use { stream ->
                             val buffer = ByteArray(16384)
-                            var bytesRead: Int
-                            while (stream.read(buffer).also { bytesRead = it } != -1) {
-                                if (!isActive) break
+                            while (isActive) {
+                                val bytesRead = stream.read(buffer)
+                                if (bytesRead == -1) break
                                 targetRaf.write(buffer, 0, bytesRead)
                                 segment.downloadedBytes += bytesRead
                                 totalDownloaded.addAndGet(bytesRead.toLong())
                             }
                         }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (t: Throwable) {
+                        if (isActive && !cancelledTaskIds.contains(taskId) && !pausedTaskIds.contains(taskId)) {
+                            Log.e(TAG, "Segment ${segment.index} failed for $targetUrl", t)
+                            segmentFailure.compareAndSet(null, t)
+                        }
+                    } finally {
+                        runCatching { targetRaf?.close() }
+                        runCatching { conn?.disconnect() }
                     }
-                    conn.disconnect()
                 }
             }
 
             workerJobs.forEach { it.join() }
             speedTrackerJob.cancel()
 
+            if (cancelledTaskIds.contains(taskId)) {
+                return@withContext
+            }
+
+            if (pausedTaskIds.contains(taskId)) {
+                val latest = _tasks.value.find { it.id == taskId } ?: task
+                updateTask(latest.copy(downloadedBytes = totalDownloaded.get(), status = DownloadStatus.PAUSED, speedBytesPerSec = 0L, segments = segments.toList()))
+                return@withContext
+            }
+
+            val failure = segmentFailure.get()
+            if (failure != null) {
+                Log.w(TAG, "Multi-segment failed, falling back to single stream for $targetUrl: ${failure.message}")
+                downloadSingleStream(
+                    taskId = taskId,
+                    rawUrl = targetUrl,
+                    destinationFile = destinationFile,
+                    category = category,
+                    fileName = finalFileName,
+                    knownSize = fileSize,
+                    resetFile = true
+                )
+                return@withContext
+            }
+
             val finalDownloaded = totalDownloaded.get()
             if (finalDownloaded >= fileSize) {
+                val latest = _tasks.value.find { it.id == taskId } ?: task
                 updateTask(
-                    task.copy(
+                    latest.copy(
                         downloadedBytes = fileSize,
                         status = DownloadStatus.COMPLETED,
                         speedBytesPerSec = 0L,
                         segments = segments.toList()
                     )
                 )
-            }
-        } catch (e: Exception) {
-            speedTrackerJob.cancel()
-            if (e is CancellationException) {
-                updateTask(task.copy(status = DownloadStatus.PAUSED, speedBytesPerSec = 0L))
-            } else if (segmentFailureOccurred) {
-                downloadSingleStream(taskId, rawUrl, destinationFile, category, finalFileName, fileSize)
             } else {
-                updateTask(
-                    task.copy(
-                        status = DownloadStatus.FAILED,
-                        errorMessage = e.message,
-                        speedBytesPerSec = 0L
-                    )
+                Log.w(TAG, "Incomplete multi-segment ($finalDownloaded / $fileSize), falling back to single stream")
+                downloadSingleStream(
+                    taskId = taskId,
+                    rawUrl = targetUrl,
+                    destinationFile = destinationFile,
+                    category = category,
+                    fileName = finalFileName,
+                    knownSize = fileSize,
+                    resetFile = true
                 )
             }
+        } catch (e: CancellationException) {
+            speedTrackerJob.cancel()
+            if (!cancelledTaskIds.contains(taskId)) {
+                val latest = _tasks.value.find { it.id == taskId } ?: task
+                updateTask(latest.copy(downloadedBytes = totalDownloaded.get(), status = DownloadStatus.PAUSED, speedBytesPerSec = 0L, segments = segments.toList()))
+            }
+        } catch (e: Throwable) {
+            speedTrackerJob.cancel()
+            if (cancelledTaskIds.contains(taskId)) return@withContext
+            Log.e(TAG, "Download failed for $targetUrl", e)
+            val latest = _tasks.value.find { it.id == taskId } ?: task
+            updateTask(
+                latest.copy(
+                    status = DownloadStatus.FAILED,
+                    errorMessage = e.message ?: e.javaClass.simpleName,
+                    speedBytesPerSec = 0L
+                )
+            )
+        } finally {
+            activeJobs.remove(taskId)
         }
     }
 
@@ -375,21 +508,30 @@ object TurboDownloadEngine {
         destinationFile: File,
         category: FileCategory,
         fileName: String,
-        knownSize: Long = -1L
+        knownSize: Long = -1L,
+        resetFile: Boolean = false
     ) = withContext(Dispatchers.IO) {
-        var task = _tasks.value.find { it.id == taskId } ?: return@withContext
-        updateTask(
-            task.copy(
-                fileName = fileName,
-                fileSize = knownSize,
-                category = category,
-                filePath = destinationFile.absolutePath,
-                status = DownloadStatus.DOWNLOADING
-            )
-        )
+        if (cancelledTaskIds.contains(taskId)) return@withContext
 
-        val totalDownloaded = AtomicLong(destinationFile.length())
-        var lastDownloaded = totalDownloaded.get()
+        if (resetFile && destinationFile.exists()) {
+            runCatching { destinationFile.delete() }
+        }
+
+        val existingLength = if (destinationFile.exists()) destinationFile.length() else 0L
+        var task = _tasks.value.find { it.id == taskId } ?: return@withContext
+        task = task.copy(
+            fileName = fileName,
+            fileSize = knownSize,
+            category = category,
+            filePath = destinationFile.absolutePath,
+            segments = emptyList(),
+            status = DownloadStatus.DOWNLOADING,
+            errorMessage = null
+        )
+        updateTask(task)
+
+        val totalDownloaded = AtomicLong(0L)
+        var lastDownloaded = 0L
         var lastTime = System.currentTimeMillis()
 
         val speedTrackerJob = launch {
@@ -409,70 +551,96 @@ object TurboDownloadEngine {
             }
         }
 
+        var conn: HttpURLConnection? = null
+        var fos: FileOutputStream? = null
+
         try {
             destinationFile.parentFile?.mkdirs()
 
             val headers = mutableMapOf<String, String>()
-            if (totalDownloaded.get() > 0) {
-                headers["Range"] = "bytes=${totalDownloaded.get()}-"
+            if (existingLength > 0 && (knownSize <= 0 || existingLength < knownSize)) {
+                headers["Range"] = "bytes=$existingLength-"
             }
 
-            val (conn, _) = openReliableConnection(rawUrl, "GET", headers)
+            val (openedConn, finalUrl) = openReliableConnection(rawUrl, "GET", headers)
+            conn = openedConn
 
-            val append = totalDownloaded.get() > 0 && conn.responseCode == HttpURLConnection.HTTP_PARTIAL
-            val actualSize = if (knownSize > 0) knownSize else conn.contentLengthLong
+            val code = openedConn.responseCode
+            Log.d(TAG, "GET $finalUrl -> HTTP $code")
+            if (code !in 200..299) {
+                throw IOException("HTTP $code ${openedConn.responseMessage.orEmpty()}".trim())
+            }
 
-            conn.inputStream.use { input ->
-                val fos = FileOutputStream(destinationFile, append)
-                fos.use { output ->
-                    val buffer = ByteArray(16384)
-                    var read: Int
-                    while (input.read(buffer).also { read = it } != -1) {
-                        if (!isActive) break
-                        output.write(buffer, 0, read)
-                        totalDownloaded.addAndGet(read.toLong())
-                    }
+            val append = existingLength > 0 && code == HttpURLConnection.HTTP_PARTIAL
+            if (append) {
+                totalDownloaded.set(existingLength)
+                lastDownloaded = existingLength
+            }
+
+            val contentLength = openedConn.contentLengthLong
+            val actualSize = when {
+                knownSize > 0 -> knownSize
+                append && contentLength > 0 -> existingLength + contentLength
+                contentLength > 0 -> contentLength
+                else -> -1L
+            }
+
+            fos = FileOutputStream(destinationFile, append)
+            openedConn.inputStream.use { input ->
+                val buffer = ByteArray(16384)
+                while (isActive) {
+                    val read = input.read(buffer)
+                    if (read == -1) break
+                    fos.write(buffer, 0, read)
+                    totalDownloaded.addAndGet(read.toLong())
                 }
             }
-            conn.disconnect()
+            fos.flush()
+
             speedTrackerJob.cancel()
 
+            if (cancelledTaskIds.contains(taskId)) {
+                return@withContext
+            }
+
+            if (pausedTaskIds.contains(taskId) || !isActive) {
+                val latest = _tasks.value.find { it.id == taskId } ?: task
+                updateTask(latest.copy(downloadedBytes = totalDownloaded.get(), status = DownloadStatus.PAUSED, speedBytesPerSec = 0L))
+                return@withContext
+            }
+
+            val finalBytes = totalDownloaded.get()
+            val latest = _tasks.value.find { it.id == taskId } ?: task
             updateTask(
-                task.copy(
-                    downloadedBytes = totalDownloaded.get(),
-                    fileSize = if (actualSize > 0) actualSize else totalDownloaded.get(),
+                latest.copy(
+                    downloadedBytes = finalBytes,
+                    fileSize = if (actualSize > 0) actualSize else finalBytes,
                     status = DownloadStatus.COMPLETED,
                     speedBytesPerSec = 0L
                 )
             )
-        } catch (e: Exception) {
+        } catch (e: CancellationException) {
             speedTrackerJob.cancel()
-            if (e is CancellationException) {
-                updateTask(task.copy(status = DownloadStatus.PAUSED, speedBytesPerSec = 0L))
-            } else {
-                updateTask(
-                    task.copy(
-                        status = DownloadStatus.FAILED,
-                        errorMessage = e.message,
-                        speedBytesPerSec = 0L
-                    )
-                )
+            if (!cancelledTaskIds.contains(taskId)) {
+                val latest = _tasks.value.find { it.id == taskId } ?: task
+                updateTask(latest.copy(downloadedBytes = totalDownloaded.get(), status = DownloadStatus.PAUSED, speedBytesPerSec = 0L))
             }
-        }
-    }
-
-    private fun checkRangeSupport(rawUrl: String): Boolean {
-        return try {
-            val (conn, _) = openReliableConnection(
-                rawUrl = rawUrl,
-                method = "GET",
-                headers = mapOf("Range" to "bytes=0-0")
+        } catch (e: Throwable) {
+            speedTrackerJob.cancel()
+            if (cancelledTaskIds.contains(taskId)) return@withContext
+            Log.e(TAG, "Single-stream download failed for $rawUrl", e)
+            val latest = _tasks.value.find { it.id == taskId } ?: task
+            updateTask(
+                latest.copy(
+                    status = DownloadStatus.FAILED,
+                    errorMessage = e.message ?: e.javaClass.simpleName,
+                    speedBytesPerSec = 0L
+                )
             )
-            val code = conn.responseCode
-            conn.disconnect()
-            code == HttpURLConnection.HTTP_PARTIAL
-        } catch (_: Exception) {
-            false
+        } finally {
+            runCatching { fos?.close() }
+            runCatching { conn?.disconnect() }
+            activeJobs.remove(taskId)
         }
     }
 

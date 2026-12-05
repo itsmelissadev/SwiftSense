@@ -80,6 +80,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import io.github.itsmelissadev.swiftsense.BuildConfig
 import io.github.itsmelissadev.swiftsense.R
 import io.github.itsmelissadev.swiftsense.feature.downloader.engine.DownloadSegment
 import io.github.itsmelissadev.swiftsense.feature.downloader.engine.DownloadStatus
@@ -88,6 +89,8 @@ import io.github.itsmelissadev.swiftsense.feature.downloader.engine.FileCategory
 import io.github.itsmelissadev.swiftsense.feature.downloader.engine.TurboDownloadEngine
 import io.github.itsmelissadev.swiftsense.feature.downloader.service.TurboDownloadService
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveButton
+import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveDialog
+import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveDialogButton
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveHeader
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveIconBadge
 import io.github.itsmelissadev.swiftsense.ui.theme.ExpressivePalette
@@ -105,6 +108,19 @@ fun TurboDownloaderScreen(
 
     var urlInput by remember { mutableStateOf("") }
     var selectedThreadCount by remember { mutableIntStateOf(8) }
+    var pendingHttpUrl by remember { mutableStateOf<String?>(null) }
+    var showPlayStoreHttpBlockedDialog by remember { mutableStateOf(false) }
+
+    fun launchDownload(targetUrl: String) {
+        TurboDownloadEngine.startDownload(
+            context = context,
+            url = targetUrl,
+            threadCount = selectedThreadCount
+        )
+        TurboDownloadService.startService(context)
+        urlInput = ""
+        keyboardController?.hide()
+    }
 
     val activeTasks = remember(tasks) {
         tasks.filter { it.status != DownloadStatus.COMPLETED }
@@ -147,15 +163,14 @@ fun TurboDownloaderScreen(
                     },
                     onStartDownload = {
                         val trimmed = urlInput.trim()
-                        if (trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)) {
-                            TurboDownloadEngine.startDownload(
-                                context = context,
-                                url = trimmed,
-                                threadCount = selectedThreadCount
-                            )
-                            TurboDownloadService.startService(context)
-                            urlInput = ""
-                            keyboardController?.hide()
+                        if (trimmed.startsWith("http://", ignoreCase = true)) {
+                            if (BuildConfig.IS_PLAY_STORE) {
+                                showPlayStoreHttpBlockedDialog = true
+                            } else {
+                                pendingHttpUrl = trimmed
+                            }
+                        } else if (trimmed.startsWith("https://", ignoreCase = true)) {
+                            launchDownload(trimmed)
                         }
                     }
                 )
@@ -220,6 +235,46 @@ fun TurboDownloaderScreen(
                 }
             }
         }
+    }
+
+    if (showPlayStoreHttpBlockedDialog) {
+        ExpressiveDialog(
+            onDismissRequest = { showPlayStoreHttpBlockedDialog = false },
+            title = stringResource(R.string.downloader_http_blocked_title),
+            description = stringResource(R.string.downloader_http_blocked_desc),
+            confirmButton = {
+                ExpressiveDialogButton(
+                    text = stringResource(R.string.common_close),
+                    isPrimary = true,
+                    onClick = { showPlayStoreHttpBlockedDialog = false }
+                )
+            }
+        )
+    }
+
+    pendingHttpUrl?.let { httpUrl ->
+        ExpressiveDialog(
+            onDismissRequest = { pendingHttpUrl = null },
+            title = stringResource(R.string.downloader_http_warning_title),
+            description = stringResource(R.string.downloader_http_warning_desc),
+            dismissButton = {
+                ExpressiveDialogButton(
+                    text = stringResource(R.string.action_cancel),
+                    isPrimary = false,
+                    onClick = { pendingHttpUrl = null }
+                )
+            },
+            confirmButton = {
+                ExpressiveDialogButton(
+                    text = stringResource(R.string.downloader_http_continue),
+                    isPrimary = true,
+                    onClick = {
+                        pendingHttpUrl = null
+                        launchDownload(httpUrl)
+                    }
+                )
+            }
+        )
     }
 }
 
@@ -416,6 +471,16 @@ private fun ActiveDownloadItem(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+            }
+
+            if (task.status == DownloadStatus.FAILED && !task.errorMessage.isNullOrBlank()) {
+                Text(
+                    text = task.errorMessage,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
 
             if (task.segments.isNotEmpty()) {

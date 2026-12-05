@@ -845,4 +845,10 @@
     <string name="command_executor_empty_desc">Type a command below or tap a preset chip to execute and view logs.</string>
     <string name="command_executor_disclaimer_title">Shell Execution Warning</string>
     <string name="command_executor_disclaimer_desc">Executing shell commands with Shizuku or ADB privileges can alter system settings, delete data, or cause device instability if used improperly. Proceed only if you understand the commands you run.</string>
+
+    <string name="downloader_http_blocked_title">Unencrypted HTTP Blocked</string>
+    <string name="downloader_http_blocked_desc">Downloading files over unencrypted HTTP (http://) is disabled in the Play Store version for your security. Please use an HTTPS (https://) link.</string>
+    <string name="downloader_http_warning_title">Unencrypted HTTP Warning</string>
+    <string name="downloader_http_warning_desc">This link uses unencrypted HTTP (http://). Files downloaded without encryption can be intercepted or injected with malware during transfer. Do you want to continue anyway?</string>
+    <string name="downloader_http_continue">Download Anyway</string>
 </resources>

@@ -845,4 +845,10 @@
     <string name="command_executor_empty_desc">Aşağıya bir komut yazın veya hazır komutlardan birine dokunup log çıktısını görün.</string>
     <string name="command_executor_disclaimer_title">Shell Komut Uyarısı</string>
     <string name="command_executor_disclaimer_desc">Shizuku veya ADB yetkisiyle çalıştırılan yanlış shell komutları sistem ayarlarını bozabilir, veri kaybına veya cihaz kararsızlığına yol açabilir. Yalnızca ne yaptığını bildiğiniz komutları çalıştırın.</string>
+
+    <string name="downloader_http_blocked_title">Şifresiz HTTP Engellendi</string>
+    <string name="downloader_http_blocked_desc">Play Store sürümünde güvenliğiniz için şifresiz HTTP (http://) bağlantıları üzerinden dosya indirme devre dışı bırakılmıştır. Lütfen HTTPS (https://) bağlantısı kullanın.</string>
+    <string name="downloader_http_warning_title">Güvenli Olmayan HTTP Bağlantısı</string>
+    <string name="downloader_http_warning_desc">Bu adres şifresiz HTTP (http://) kullanıyor. Şifrelenmemiş bağlantılarda indirilen dosyalar aktarım sırasında değiştirilebilir veya kötü amaçlı yazılım enjekte edilebilir. Yine de devam etmek istiyor musunuz?</string>
+    <string name="downloader_http_continue">Yine de İndir</string>
 </resources>
