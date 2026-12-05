@@ -1010,6 +1010,7 @@ fun ApkInstallerScreen(
                                                     text = stringResource(R.string.apk_action_open_app),
                                                     onClick = {
                                                         try {
+                                                            launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                                             context.startActivity(launchIntent)
                                                         } catch (_: Exception) {
                                                         }

@@ -377,6 +377,7 @@ fun AppDetailDialog(
                             onClick = {
                                 val launchIntent = pm.getLaunchIntentForPackage(app.packageName)
                                 if (launchIntent != null) {
+                                    launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                     context.startActivity(launchIntent)
                                 }
                             },
@@ -390,6 +391,7 @@ fun AppDetailDialog(
                         onClick = {
                             val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
                                 data = Uri.fromParts("package", app.packageName, null)
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             }
                             context.startActivity(intent)
                         },

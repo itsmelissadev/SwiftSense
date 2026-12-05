@@ -393,7 +393,9 @@ fun SettingsScreen(
                             badgeColors = ExpressivePalette.GreenLight,
                             onClick = {
                                 context.startActivity(
-                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://swiftsense.unepix.com/privacy"))
+                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://swiftsense.unepix.com/privacy")).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
                                 )
                             }
                         )
@@ -406,7 +408,9 @@ fun SettingsScreen(
                             badgeColors = ExpressivePalette.BlueLight,
                             onClick = {
                                 context.startActivity(
-                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://swiftsense.unepix.com/terms"))
+                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://swiftsense.unepix.com/terms")).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
                                 )
                             }
                         )
@@ -419,7 +423,9 @@ fun SettingsScreen(
                             badgeColors = ExpressivePalette.PurpleLight,
                             onClick = {
                                 context.startActivity(
-                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/itsmelissadev/SwiftSense"))
+                                    Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/itsmelissadev/SwiftSense")).apply {
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
                                 )
                             }
                         )
