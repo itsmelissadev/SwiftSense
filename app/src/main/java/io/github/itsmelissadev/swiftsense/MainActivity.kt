@@ -34,6 +34,7 @@ import io.github.itsmelissadev.swiftsense.feature.appmanager.AppManagerScreen
 import io.github.itsmelissadev.swiftsense.feature.appstopper.AppStopperScreen
 import io.github.itsmelissadev.swiftsense.feature.boostsensors.BoostSensorsScreen
 import io.github.itsmelissadev.swiftsense.feature.cachecleaner.CacheCleanerScreen
+import io.github.itsmelissadev.swiftsense.feature.commandexecutor.CommandExecutorScreen
 import io.github.itsmelissadev.swiftsense.feature.screenresolution.ScreenResolutionScreen
 import io.github.itsmelissadev.swiftsense.feature.systemtables.SystemTableMacroScreen
 import io.github.itsmelissadev.swiftsense.service.adb.AdbManager
@@ -217,6 +218,7 @@ class MainActivity : ComponentActivity() {
                                     onNavigateToAppStopper = { navController.navigate("app_stopper") },
                                     onNavigateToCacheCleaner = { navController.navigate("cache_cleaner") },
                                     onNavigateToSystemTables = { navController.navigate("system_tables") },
+                                    onNavigateToCommandExecutor = { navController.navigate("command_executor") },
                                     onNavigateToAmoledScreenProtect = { navController.navigate("amoled_screen_protect") },
                                     onNavigateToAlwaysOnDisplay = { navController.navigate("always_on_display") },
                                     onNavigateToScreenRecorder = { navController.navigate("screen_recorder") },
@@ -245,6 +247,9 @@ class MainActivity : ComponentActivity() {
                             }
                             composable("system_tables") {
                                 SystemTableMacroScreen(onNavigateBack = { navController.popBackStack() })
+                            }
+                            composable("command_executor") {
+                                CommandExecutorScreen(onNavigateBack = { navController.popBackStack() })
                             }
                             composable("always_on_display") {
                                 AlwaysOnDisplayScreen(onNavigateBack = { navController.popBackStack() })

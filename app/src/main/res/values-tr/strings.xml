@@ -836,4 +836,13 @@
     <string name="open_source_desc">GNU GPLv3 kaynak kodunu GitHub üzerinde inceleyin</string>
     <string name="battery_opt_warning_title">Pil Optimizasyonu Etkin</string>
     <string name="battery_opt_warning_desc">Sensör Optimizasyonu gibi arka plan servisleri bir süre sonra sistem tarafından devre dışı bırakılabilir veya sonlandırılabilir. Pil ayarlarını açmak için dokunun.</string>
+
+    <string name="feature_command_executor">Komut Yürütme</string>
+    <string name="feature_command_executor_desc">Shizuku veya ADB üzerinden manuel shell komutları çalıştırın ve çıktıları inceleyin.</string>
+    <string name="command_executor_hint">Shell komutu yazın...</string>
+    <string name="command_executor_no_output">(çıktı yok)</string>
+    <string name="command_executor_empty_title">Komut Konsolu Hazır</string>
+    <string name="command_executor_empty_desc">Aşağıya bir komut yazın veya hazır komutlardan birine dokunup log çıktısını görün.</string>
+    <string name="command_executor_disclaimer_title">Shell Komut Uyarısı</string>
+    <string name="command_executor_disclaimer_desc">Shizuku veya ADB yetkisiyle çalıştırılan yanlış shell komutları sistem ayarlarını bozabilir, veri kaybına veya cihaz kararsızlığına yol açabilir. Yalnızca ne yaptığını bildiğiniz komutları çalıştırın.</string>
 </resources>

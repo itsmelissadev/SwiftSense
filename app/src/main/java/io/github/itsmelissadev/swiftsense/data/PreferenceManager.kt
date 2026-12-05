@@ -64,6 +64,7 @@ class PreferenceManager(private val context: Context) {
         val AUTO_APPLY_MACRO_JSON = stringPreferencesKey("auto_apply_macro_json")
         val AUTO_APPLY_MACRO_INTERVAL = intPreferencesKey("auto_apply_macro_interval")
         val IS_MACRO_SERVICE_RUNNING = booleanPreferencesKey("is_macro_service_running")
+        val COMMAND_EXECUTOR_WARNING_DISMISSED = booleanPreferencesKey("command_executor_warning_dismissed")
 
         private val RESOLUTION_PLANS = stringSetPreferencesKey("resolution_plans")
 
@@ -251,6 +252,9 @@ class PreferenceManager(private val context: Context) {
 
     val appStopperWarningDismissed: Flow<Boolean> = preferences.map { it[APP_STOPPER_WARNING_DISMISSED] ?: false }
     suspend fun setAppStopperWarningDismissed(dismissed: Boolean) { context.dataStore.edit { it[APP_STOPPER_WARNING_DISMISSED] = dismissed } }
+
+    val commandExecutorWarningDismissed: Flow<Boolean> = preferences.map { it[COMMAND_EXECUTOR_WARNING_DISMISSED] ?: false }
+    suspend fun setCommandExecutorWarningDismissed(dismissed: Boolean) { context.dataStore.edit { it[COMMAND_EXECUTOR_WARNING_DISMISSED] = dismissed } }
 
     val appManagerCustomListsJson: Flow<Set<String>> = preferences.map { it[APP_MANAGER_CUSTOM_LISTS] ?: emptySet() }
     val appManagerActiveListId: Flow<String?> = preferences.map { it[APP_MANAGER_ACTIVE_LIST_ID] }

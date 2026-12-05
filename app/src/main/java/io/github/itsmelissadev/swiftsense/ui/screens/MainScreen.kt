@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.TableChart
+import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -59,6 +60,7 @@ fun MainScreen(
     onNavigateToAppStopper: () -> Unit,
     onNavigateToCacheCleaner: () -> Unit,
     onNavigateToSystemTables: () -> Unit,
+    onNavigateToCommandExecutor: () -> Unit,
     onNavigateToAmoledScreenProtect: () -> Unit,
     onNavigateToAlwaysOnDisplay: () -> Unit,
     onNavigateToScreenRecorder: () -> Unit,
@@ -87,6 +89,8 @@ fun MainScreen(
     val screenRecorderDesc = stringResource(R.string.feature_screen_recorder_desc)
     val systemTablesTitle = stringResource(R.string.feature_system_tables)
     val systemTablesDesc = stringResource(R.string.feature_system_tables_desc)
+    val commandExecutorTitle = stringResource(R.string.feature_command_executor)
+    val commandExecutorDesc = stringResource(R.string.feature_command_executor_desc)
     val apkInstallerTitle = stringResource(R.string.feature_apk_installer)
     val apkInstallerDesc = stringResource(R.string.feature_apk_installer_desc)
     val turboDownloaderTitle = stringResource(R.string.feature_turbo_downloader)
@@ -320,7 +324,8 @@ fun MainScreen(
             }
 
             val matchesSystem = listOf(
-                systemTablesTitle to systemTablesDesc
+                systemTablesTitle to systemTablesDesc,
+                commandExecutorTitle to commandExecutorDesc
             ).any { (title, desc) ->
                 searchQuery.isEmpty() || title.contains(searchQuery, ignoreCase = true) || desc.contains(searchQuery, ignoreCase = true)
             }
@@ -344,6 +349,18 @@ fun MainScreen(
                                     icon = Icons.Default.TableChart,
                                     badgeColors = ExpressivePalette.PurpleLight,
                                     onClick = onNavigateToSystemTables
+                                )
+                            }
+                        }
+
+                        if (searchQuery.isEmpty() || commandExecutorTitle.contains(searchQuery, ignoreCase = true) || commandExecutorDesc.contains(searchQuery, ignoreCase = true)) {
+                            item {
+                                ExpressivePreferenceItem(
+                                    title = commandExecutorTitle,
+                                    description = commandExecutorDesc,
+                                    icon = Icons.Default.Terminal,
+                                    badgeColors = ExpressivePalette.TealLight,
+                                    onClick = onNavigateToCommandExecutor
                                 )
                             }
                         }
