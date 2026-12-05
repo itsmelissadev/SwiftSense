@@ -24,4 +24,4 @@ project_context.md
 /app/releasePlayStore/
 features.txt
 rules.txt
-playstore/
+/playstore
