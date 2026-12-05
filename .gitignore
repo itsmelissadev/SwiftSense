@@ -20,5 +20,8 @@ releases
 project_context.md
 .agents
 /app/release/
+/app/debugPlayStore/
+/app/releasePlayStore/
 features.txt
 rules.txt
+playstore/
