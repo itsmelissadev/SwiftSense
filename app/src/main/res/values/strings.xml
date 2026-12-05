@@ -1,9 +1,40 @@
 <resources>
     <string name="app_name">SwiftSense</string>
-    <string name="onboarding_title_1">Privacy and Trust</string>
-    <string name="onboarding_desc_1">SwiftSense is fully open-source. To ensure complete privacy, the app never connects to the internet and processes all data locally on your device.</string>
-    <string name="onboarding_title_2">Advanced Tools</string>
-    <string name="onboarding_desc_2">A comprehensive toolkit designed to optimize sensor sampling rates and manage system parameters.</string>
+    <string name="onboarding_title_1">Privacy First</string>
+    <string name="onboarding_desc_1">SwiftSense is open-source under GNU GPLv3. No ads, no trackers, and your preferences stay strictly on your device.</string>
+    <string name="onboarding_p1_item1_title">Zero Telemetry</string>
+    <string name="onboarding_p1_item1_desc">No analytics SDKs, ad networks, or user accounts.</string>
+    <string name="onboarding_p1_item2_title">On-Device Storage</string>
+    <string name="onboarding_p1_item2_desc">All settings, macros, and app lists remain local.</string>
+    <string name="onboarding_p1_item3_title">Auditable Source</string>
+    <string name="onboarding_p1_item3_desc">Transparent code open to community review.</string>
+
+    <string name="onboarding_title_2">Display &amp; Sensors</string>
+    <string name="onboarding_desc_2">Unlock peak hardware sensor rates and guard your AMOLED panel against burn-in.</string>
+    <string name="onboarding_p2_item1_title">Sensor Optimization</string>
+    <string name="onboarding_p2_item1_desc">Peak gyroscope &amp; accelerometer Hz with live monitoring.</string>
+    <string name="onboarding_p2_item2_title">AMOLED &amp; AOD</string>
+    <string name="onboarding_p2_item2_desc">Subpixel protection meshes, pixel shift, and custom AOD.</string>
+    <string name="onboarding_p2_item3_title">Resolution &amp; DPI</string>
+    <string name="onboarding_p2_item3_desc">Custom display presets with automatic safety rollback.</string>
+
+    <string name="onboarding_title_3">System &amp; Apps</string>
+    <string name="onboarding_desc_3">Take control of installed packages, background processes, and system tables.</string>
+    <string name="onboarding_p3_item1_title">App Manager &amp; UAD</string>
+    <string name="onboarding_p3_item1_desc">Inspect system apps with UAD-NG safety ratings.</string>
+    <string name="onboarding_p3_item2_title">Background Stopper</string>
+    <string name="onboarding_p3_item2_desc">Force-stop selected apps manually or on schedule.</string>
+    <string name="onboarding_p3_item3_title">Recorder &amp; Privacy</string>
+    <string name="onboarding_p3_item3_desc">Internal audio screen recording and camera/mic tiles.</string>
+
+    <string name="onboarding_title_4">Rootless Execution</string>
+    <string name="onboarding_desc_4">No root required. Choose the privileged backend that fits your setup in Settings.</string>
+    <string name="onboarding_p4_item1_title">Shizuku Service</string>
+    <string name="onboarding_p4_item1_desc">Fast binder-based execution with one-tap authorization.</string>
+    <string name="onboarding_p4_item2_title">Built-in Wireless ADB</string>
+    <string name="onboarding_p4_item2_desc">Pair directly on-device without needing a second app.</string>
+    <string name="onboarding_p4_item3_title">Switch Anytime</string>
+    <string name="onboarding_p4_item3_desc">Change execution mode whenever you want in Settings.</string>
     <string name="get_started">Get Started</string>
     <string name="next">Next</string>
     <string name="skip">Skip</string>

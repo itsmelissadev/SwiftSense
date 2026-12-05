@@ -23,13 +23,30 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.AspectRatio
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.DisplaySettings
+import androidx.compose.material.icons.rounded.PowerSettingsNew
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material.icons.rounded.Videocam
+import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -48,19 +65,128 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.itsmelissadev.swiftsense.R
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveButton
+import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveIconBadge
+import io.github.itsmelissadev.swiftsense.ui.theme.BadgeColors
+import io.github.itsmelissadev.swiftsense.ui.theme.ExpressivePalette
 import kotlinx.coroutines.launch
 
+data class OnboardingHighlight(
+    val titleRes: Int,
+    val descRes: Int,
+    val icon: ImageVector,
+    val badgeColors: BadgeColors
+)
+
 data class OnboardingPage(
-    val title: Int,
-    val description: Int,
-    val icon: ImageVector
+    val titleRes: Int,
+    val descriptionRes: Int,
+    val icon: ImageVector,
+    val highlights: List<OnboardingHighlight>
 )
 
 @Composable
 fun OnboardingScreen(onFinished: () -> Unit) {
     val pages = listOf(
-        OnboardingPage(R.string.onboarding_title_1, R.string.onboarding_desc_1, Icons.Default.Security),
-        OnboardingPage(R.string.onboarding_title_2, R.string.onboarding_desc_2, Icons.Default.Info)
+        OnboardingPage(
+            titleRes = R.string.onboarding_title_1,
+            descriptionRes = R.string.onboarding_desc_1,
+            icon = Icons.Rounded.VerifiedUser,
+            highlights = listOf(
+                OnboardingHighlight(
+                    R.string.onboarding_p1_item1_title,
+                    R.string.onboarding_p1_item1_desc,
+                    Icons.Rounded.Security,
+                    ExpressivePalette.GreenLight
+                ),
+                OnboardingHighlight(
+                    R.string.onboarding_p1_item2_title,
+                    R.string.onboarding_p1_item2_desc,
+                    Icons.Rounded.Storage,
+                    ExpressivePalette.BlueLight
+                ),
+                OnboardingHighlight(
+                    R.string.onboarding_p1_item3_title,
+                    R.string.onboarding_p1_item3_desc,
+                    Icons.Rounded.Code,
+                    ExpressivePalette.PurpleLight
+                )
+            )
+        ),
+        OnboardingPage(
+            titleRes = R.string.onboarding_title_2,
+            descriptionRes = R.string.onboarding_desc_2,
+            icon = Icons.Rounded.Speed,
+            highlights = listOf(
+                OnboardingHighlight(
+                    R.string.onboarding_p2_item1_title,
+                    R.string.onboarding_p2_item1_desc,
+                    Icons.Rounded.Speed,
+                    ExpressivePalette.BlueLight
+                ),
+                OnboardingHighlight(
+                    R.string.onboarding_p2_item2_title,
+                    R.string.onboarding_p2_item2_desc,
+                    Icons.Rounded.DisplaySettings,
+                    ExpressivePalette.CyanLight
+                ),
+                OnboardingHighlight(
+                    R.string.onboarding_p2_item3_title,
+                    R.string.onboarding_p2_item3_desc,
+                    Icons.Rounded.AspectRatio,
+                    ExpressivePalette.TealLight
+                )
+            )
+        ),
+        OnboardingPage(
+            titleRes = R.string.onboarding_title_3,
+            descriptionRes = R.string.onboarding_desc_3,
+            icon = Icons.Rounded.Apps,
+            highlights = listOf(
+                OnboardingHighlight(
+                    R.string.onboarding_p3_item1_title,
+                    R.string.onboarding_p3_item1_desc,
+                    Icons.Rounded.Shield,
+                    ExpressivePalette.OrangeLight
+                ),
+                OnboardingHighlight(
+                    R.string.onboarding_p3_item2_title,
+                    R.string.onboarding_p3_item2_desc,
+                    Icons.Rounded.PowerSettingsNew,
+                    ExpressivePalette.AmberLight
+                ),
+                OnboardingHighlight(
+                    R.string.onboarding_p3_item3_title,
+                    R.string.onboarding_p3_item3_desc,
+                    Icons.Rounded.Videocam,
+                    ExpressivePalette.RedLight
+                )
+            )
+        ),
+        OnboardingPage(
+            titleRes = R.string.onboarding_title_4,
+            descriptionRes = R.string.onboarding_desc_4,
+            icon = Icons.Rounded.Terminal,
+            highlights = listOf(
+                OnboardingHighlight(
+                    R.string.onboarding_p4_item1_title,
+                    R.string.onboarding_p4_item1_desc,
+                    Icons.Rounded.Terminal,
+                    ExpressivePalette.PurpleLight
+                ),
+                OnboardingHighlight(
+                    R.string.onboarding_p4_item2_title,
+                    R.string.onboarding_p4_item2_desc,
+                    Icons.Rounded.Wifi,
+                    ExpressivePalette.GreenLight
+                ),
+                OnboardingHighlight(
+                    R.string.onboarding_p4_item3_title,
+                    R.string.onboarding_p4_item3_desc,
+                    Icons.Rounded.SwapHoriz,
+                    ExpressivePalette.BlueLight
+                )
+            )
+        )
     )
 
     val pagerState = rememberPagerState(pageCount = { pages.size })
@@ -76,6 +202,39 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                 .statusBarsPadding()
                 .navigationBarsPadding()
         ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh
+                ) {
+                    Text(
+                        text = "${pagerState.currentPage + 1} / ${pages.size}",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                    )
+                }
+
+                TextButton(
+                    onClick = onFinished,
+                    modifier = Modifier.height(40.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.skip),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier.weight(1f)
@@ -86,7 +245,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 24.dp),
+                    .padding(vertical = 16.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -115,20 +274,30 @@ fun OnboardingScreen(onFinished: () -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 32.dp),
+                    .padding(horizontal = 24.dp, vertical = 24.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                TextButton(
-                    onClick = onFinished,
-                    modifier = Modifier.height(48.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.skip),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                if (pagerState.currentPage > 0) {
+                    IconButton(
+                        onClick = {
+                            scope.launch {
+                                pagerState.animateScrollToPage(pagerState.currentPage - 1)
+                            }
+                        },
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                } else {
+                    Spacer(modifier = Modifier.size(48.dp))
                 }
 
                 AnimatedContent(
@@ -159,7 +328,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                             )
                         ) {
                             Icon(
-                                imageVector = Icons.Filled.ChevronRight,
+                                imageVector = Icons.Rounded.ChevronRight,
                                 contentDescription = null
                             )
                         }
@@ -175,13 +344,14 @@ fun OnboardingPageItem(page: OnboardingPage) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(32.dp),
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Box(
             modifier = Modifier
-                .size(160.dp)
+                .size(104.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center
@@ -189,29 +359,69 @@ fun OnboardingPageItem(page: OnboardingPage) {
             Icon(
                 imageVector = page.icon,
                 contentDescription = null,
-                modifier = Modifier.size(72.dp),
+                modifier = Modifier.size(48.dp),
                 tint = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
 
-        Spacer(modifier = Modifier.height(40.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = stringResource(page.title),
-            style = MaterialTheme.typography.headlineLarge,
+            text = stringResource(page.titleRes),
+            style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onBackground
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = stringResource(page.description),
-            style = MaterialTheme.typography.bodyLarge,
+            text = stringResource(page.descriptionRes),
+            style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 12.dp)
         )
+
+        Spacer(modifier = Modifier.height(28.dp))
+
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                page.highlights.forEach { item ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        ExpressiveIconBadge(
+                            icon = item.icon,
+                            colors = item.badgeColors,
+                            size = 42.dp
+                        )
+                        Spacer(modifier = Modifier.width(14.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(item.titleRes),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = stringResource(item.descRes),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 }

@@ -1,9 +1,40 @@
 <resources>
     <string name="app_name">SwiftSense</string>
-    <string name="onboarding_title_1">Şeffaf ve Güvenli</string>
-    <string name="onboarding_desc_1">SwiftSense tamamen açık kaynaklı bir projedir. Gizliliğinizi korumak amacıyla uygulama hiçbir şekilde internet bağlantısı kullanmaz; tüm veriler ve işlemler yalnızca cihazınızda gerçekleşir.</string>
-    <string name="onboarding_title_2">Gelişmiş Araçlar</string>
-    <string name="onboarding_desc_2">Sensör hızlarını optimize eden ve sistem ayarlarını yönetmenizi sağlayan tüm araçlara tek noktadan erişin.</string>
+    <string name="onboarding_title_1">Önce Gizlilik</string>
+    <string name="onboarding_desc_1">SwiftSense, GNU GPLv3 lisanslı açık kaynaklı bir araçtır. Reklam ve takipçi içermez; tercihleriniz yalnızca cihazınızda kalır.</string>
+    <string name="onboarding_p1_item1_title">Sıfır Telemetri</string>
+    <string name="onboarding_p1_item1_desc">Analitik SDK, reklam ağı veya hesap zorunluluğu yok.</string>
+    <string name="onboarding_p1_item2_title">Yerel Depolama</string>
+    <string name="onboarding_p1_item2_desc">Tüm ayarlar, makrolar ve uygulama listeleri cihazda kalır.</string>
+    <string name="onboarding_p1_item3_title">Denetlenebilir Kod</string>
+    <string name="onboarding_p1_item3_desc">Topluluk incelemesine açık şeffaf kaynak kodu.</string>
+
+    <string name="onboarding_title_2">Ekran ve Sensörler</string>
+    <string name="onboarding_desc_2">Donanım sensörlerini en yüksek hıza çıkarın ve AMOLED ekranınızı yanmaya karşı koruyun.</string>
+    <string name="onboarding_p2_item1_title">Sensör Optimizasyonu</string>
+    <string name="onboarding_p2_item1_desc">Canlı Hz takibiyle maksimum jiroskop ve ivmeölçer hızı.</string>
+    <string name="onboarding_p2_item2_title">AMOLED ve AOD</string>
+    <string name="onboarding_p2_item2_desc">Alt piksel koruma ızgaraları, piksel kaydırma ve özel AOD.</string>
+    <string name="onboarding_p2_item3_title">Çözünürlük ve DPI</string>
+    <string name="onboarding_p2_item3_desc">Otomatik geri alma korumalı özel ekran profilleri.</string>
+
+    <string name="onboarding_title_3">Sistem ve Uygulamalar</string>
+    <string name="onboarding_desc_3">Yüklü paketleri, arka plan işlemlerini ve sistem tablolarını kontrol altına alın.</string>
+    <string name="onboarding_p3_item1_title">Uygulama Yöneticisi (UAD)</string>
+    <string name="onboarding_p3_item1_desc">UAD-NG risk rozetleriyle sistem uygulamalarını inceleyin.</string>
+    <string name="onboarding_p3_item2_title">Arka Plan Durdurucu</string>
+    <string name="onboarding_p3_item2_desc">Seçilen uygulamaları manuel veya aralıklı durdurun.</string>
+    <string name="onboarding_p3_item3_title">Kayıt ve Gizlilik</string>
+    <string name="onboarding_p3_item3_desc">Dahili sesli ekran kaydı ile kamera ve mikrofon kareleri.</string>
+
+    <string name="onboarding_title_4">Root Gerektirmez</string>
+    <string name="onboarding_desc_4">Root erişimine gerek yok. Ayarlar üzerinden cihazınıza uygun çalışma modunu seçin.</string>
+    <string name="onboarding_p4_item1_title">Shizuku Servisi</string>
+    <string name="onboarding_p4_item1_desc">Tek dokunuşla yetkilendirilen hızlı binder altyapısı.</string>
+    <string name="onboarding_p4_item2_title">Dahili Kablosuz ADB</string>
+    <string name="onboarding_p4_item2_desc">Ek uygulama gerektirmeden doğrudan cihaz üzerinden eşleşin.</string>
+    <string name="onboarding_p4_item3_title">İstediğiniz Zaman Değiştirin</string>
+    <string name="onboarding_p4_item3_desc">Ayarlar ekranından modlar arasında kolayca geçiş yapın.</string>
     <string name="get_started">Başlayalım</string>
     <string name="next">İleri</string>
     <string name="skip">Atla</string>
