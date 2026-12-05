@@ -197,8 +197,8 @@ class AdbPairingService : Service() {
 
         val contentIntent = PendingIntent.getActivity(
             this,
-            0,
-            Intent(this, MainActivity::class.java),
+            NOTIFICATION_ID,
+            MainActivity.createRouteIntent(this, "settings"),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
@@ -246,8 +246,8 @@ class AdbPairingService : Service() {
 
         val contentIntent = PendingIntent.getActivity(
             this,
-            0,
-            Intent(this, MainActivity::class.java),
+            NOTIFICATION_ID,
+            MainActivity.createRouteIntent(this, "settings"),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 

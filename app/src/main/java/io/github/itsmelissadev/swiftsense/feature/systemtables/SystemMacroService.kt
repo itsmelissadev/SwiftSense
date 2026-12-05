@@ -126,9 +126,9 @@ class SystemMacroService : Service() {
         val stopPI = PendingIntent.getService(this, 0, stopIntent, PendingIntent.FLAG_IMMUTABLE)
         val mainPI = PendingIntent.getActivity(
             this,
-            0,
-            Intent(this, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE
+            NOTIFICATION_ID,
+            MainActivity.createRouteIntent(this, "system_tables"),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         val intervalText = if (interval == 500) "500 ms" else "${interval}s"

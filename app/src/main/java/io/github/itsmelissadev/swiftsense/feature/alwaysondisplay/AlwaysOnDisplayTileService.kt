@@ -26,8 +26,8 @@ class AlwaysOnDisplayTileService : TileService() {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
         } else {
-            Intent(this, MainActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            MainActivity.createRouteIntent(this, "always_on_display").apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
         }
 

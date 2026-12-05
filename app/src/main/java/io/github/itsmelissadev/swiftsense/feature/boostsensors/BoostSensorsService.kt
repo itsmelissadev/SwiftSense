@@ -259,9 +259,9 @@ class BoostSensorsService : Service(), SensorEventListener {
         val stopPI = PendingIntent.getService(this, 0, stopIntent, PendingIntent.FLAG_IMMUTABLE)
         val mainPI = PendingIntent.getActivity(
             this,
-            0,
-            Intent(this, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE
+            NOTIFICATION_ID,
+            MainActivity.createRouteIntent(this, "boost_sensors"),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)

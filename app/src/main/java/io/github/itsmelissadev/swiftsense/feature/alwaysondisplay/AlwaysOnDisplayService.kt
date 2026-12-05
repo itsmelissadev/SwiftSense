@@ -152,9 +152,9 @@ class AlwaysOnDisplayService : AccessibilityService() {
     private fun createNotification(isActive: Boolean = false): Notification {
         val mainPI = PendingIntent.getActivity(
             this,
-            0,
-            Intent(this, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE
+            NOTIFICATION_ID,
+            MainActivity.createRouteIntent(this, "always_on_display"),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         val contentText = getString(

@@ -173,12 +173,10 @@ class TurboDownloadService : Service() {
     }
 
     private fun createPendingIntent(): PendingIntent {
-        val intent = Intent(this, MainActivity::class.java).apply {
-            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-        }
+        val intent = MainActivity.createRouteIntent(this, "turbo_downloader")
         return PendingIntent.getActivity(
             this,
-            0,
+            NOTIFICATION_ID,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )

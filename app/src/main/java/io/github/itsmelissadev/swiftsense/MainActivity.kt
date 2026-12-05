@@ -14,6 +14,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalConfiguration
@@ -47,10 +48,25 @@ import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     private lateinit var preferenceManager: PreferenceManager
+    private val pendingRoute = mutableStateOf<String?>(null)
+
+    companion object {
+        const val EXTRA_TARGET_ROUTE = "extra_target_route"
+
+        fun createRouteIntent(context: Context, route: String): Intent {
+            return Intent(context, MainActivity::class.java).apply {
+                putExtra(EXTRA_TARGET_ROUTE, route)
+                flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+        }
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        intent.getStringExtra(EXTRA_TARGET_ROUTE)?.let { route ->
+            pendingRoute.value = route
+        }
         if (intent.action == Intent.ACTION_VIEW || intent.action == "android.intent.action.INSTALL_PACKAGE") {
             val targetUri = intent.data ?: intent.clipData?.getItemAt(0)?.uri
             if (targetUri != null) {
@@ -83,6 +99,7 @@ class MainActivity : ComponentActivity() {
         }
 
         preferenceManager = PreferenceManager(this)
+        pendingRoute.value = intent?.getStringExtra(EXTRA_TARGET_ROUTE)
         io.github.itsmelissadev.swiftsense.service.shell.ShellBridge.init(this)
         AdbManager.init(this)
         enableEdgeToEdge()
@@ -151,6 +168,17 @@ class MainActivity : ComponentActivity() {
                                 isOnboardingCompleted == false -> "onboarding"
                                 !checkAllPermissions(context) -> "permissions"
                                 else -> "main"
+                            }
+                        }
+
+                        val targetRoute by pendingRoute
+                        LaunchedEffect(targetRoute, startDestination) {
+                            val route = targetRoute
+                            if (!route.isNullOrEmpty() && startDestination == "main") {
+                                pendingRoute.value = null
+                                navController.navigate(route) {
+                                    launchSingleTop = true
+                                }
                             }
                         }
 

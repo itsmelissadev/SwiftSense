@@ -747,11 +747,11 @@ class ScreenRecorderService : Service() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
-        val mainIntent = Intent(this, MainActivity::class.java)
+        val mainIntent = MainActivity.createRouteIntent(this, "screen_recorder")
         val mainPendingIntent =
             PendingIntent.getActivity(
                 this,
-                0,
+                notificationId,
                 mainIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
