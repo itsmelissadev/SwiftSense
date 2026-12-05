@@ -20,8 +20,17 @@ releases
 project_context.md
 .agents
 /app/release/
+/app/debug/
 /app/debugPlayStore/
 /app/releasePlayStore/
+build/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.apk
+*.aab
+**/adi-registration.properties
 features.txt
 rules.txt
 /playstore
