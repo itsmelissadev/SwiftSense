@@ -80,6 +80,7 @@ import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveHeroToggleCard
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressivePreferenceItem
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveSearchBar
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveSelectionDialog
+import io.github.itsmelissadev.swiftsense.ui.components.RiskDisclaimerDialog
 import io.github.itsmelissadev.swiftsense.ui.theme.ExpressivePalette
 import io.github.itsmelissadev.swiftsense.utils.UserManagerHelper
 import kotlinx.coroutines.Dispatchers
@@ -137,8 +138,12 @@ fun AppStopperScreen(
     var selectedFilter by remember { mutableStateOf(StopperFilter.ALL) }
 
     val isReady by ShellBridge.ready.collectAsState()
+    val isWarningDismissed by preferenceManager.appStopperWarningDismissed.collectAsState(initial = null)
+    var hasAcceptedInSession by remember { mutableStateOf(false) }
+    val canShowScreen = isWarningDismissed == true || hasAcceptedInSession
 
-    LaunchedEffect(isReady) {
+    LaunchedEffect(isReady, canShowScreen) {
+        if (!canShowScreen) return@LaunchedEffect
         if (isReady) {
             withContext(Dispatchers.IO) {
                 userProfiles = UserManagerHelper.getUserProfiles(context)
@@ -146,7 +151,8 @@ fun AppStopperScreen(
         }
     }
 
-    LaunchedEffect(selectedUserId, isReady) {
+    LaunchedEffect(selectedUserId, isReady, canShowScreen) {
+        if (!canShowScreen) return@LaunchedEffect
         isLoadingApps = true
         withContext(Dispatchers.IO) {
             val pm = context.packageManager
@@ -186,6 +192,31 @@ fun AppStopperScreen(
             apps = appList
             isLoadingApps = false
         }
+    }
+
+    if (!canShowScreen) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+        ) {
+            if (isWarningDismissed == false) {
+                RiskDisclaimerDialog(
+                    title = stringResource(R.string.app_stopper_disclaimer_title),
+                    description = stringResource(R.string.app_stopper_disclaimer_desc),
+                    onAccept = { dontShowAgain ->
+                        if (dontShowAgain) {
+                            scope.launch {
+                                preferenceManager.setAppStopperWarningDismissed(true)
+                            }
+                        }
+                        hasAcceptedInSession = true
+                    },
+                    onDecline = onNavigateBack
+                )
+            }
+        }
+        return
     }
 
     val filteredList = remember(apps, searchQuery, selectedFilter, selectedPackages) {

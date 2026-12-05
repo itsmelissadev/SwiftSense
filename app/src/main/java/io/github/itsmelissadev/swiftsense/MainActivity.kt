@@ -252,13 +252,19 @@ class MainActivity : ComponentActivity() {
                                 SettingsScreen(
                                     preferenceManager = preferenceManager,
                                     onNavigateBack = { navController.popBackStack() },
-                                    onNavigateToUpdates = { navController.navigate("updates") }
+                                    onNavigateToUpdates = {
+                                        if (!BuildConfig.IS_PLAY_STORE) {
+                                            navController.navigate("updates")
+                                        }
+                                    }
                                 )
                             }
-                            composable("updates") {
-                                io.github.itsmelissadev.swiftsense.feature.updates.AppUpdatesScreen(
-                                    onNavigateBack = { navController.popBackStack() }
-                                )
+                            if (!BuildConfig.IS_PLAY_STORE) {
+                                composable("updates") {
+                                    io.github.itsmelissadev.swiftsense.feature.updates.AppUpdatesScreen(
+                                        onNavigateBack = { navController.popBackStack() }
+                                    )
+                                }
                             }
                         }
                     }

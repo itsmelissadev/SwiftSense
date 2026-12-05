@@ -22,7 +22,8 @@ data class RichAppInfo(
     val versionName: String = "",
     val versionCode: Long = 0L,
     val targetSdkVersion: Int = 0,
-    val minSdkVersion: Int = 0
+    val minSdkVersion: Int = 0,
+    val uadEntry: UadPackageEntry? = null
 )
 
 data class AppPackageList(

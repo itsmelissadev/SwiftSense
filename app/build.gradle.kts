@@ -43,6 +43,7 @@ android {
             isShrinkResources = true
             isDebuggable = false
             isJniDebuggable = false
+            buildConfigField("boolean", "IS_PLAY_STORE", "false")
 
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -54,8 +55,21 @@ android {
         debug {
             isDebuggable = true
             isJniDebuggable = true
+            buildConfigField("boolean", "IS_PLAY_STORE", "false")
 
             signingConfig = signingConfigs.getByName("release")
+        }
+        create("releasePlayStore") {
+            initWith(getByName("release"))
+            versionNameSuffix = "-playstore"
+            matchingFallbacks += listOf("release")
+            buildConfigField("boolean", "IS_PLAY_STORE", "true")
+        }
+        create("debugPlayStore") {
+            initWith(getByName("debug"))
+            versionNameSuffix = "-playstore"
+            matchingFallbacks += listOf("debug")
+            buildConfigField("boolean", "IS_PLAY_STORE", "true")
         }
     }
 

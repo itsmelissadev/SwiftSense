@@ -767,4 +767,26 @@
     <string name="adb_err_internal_error">An internal system package manager error occurred.</string>
     <string name="adb_err_aborted">Installation was aborted or cancelled.</string>
     <string name="adb_err_bad_signature">The package signature is corrupted or invalid.</string>
+
+    <string name="risk_dialog_dont_show_again">Do not show this warning again</string>
+    <string name="risk_dialog_accept_responsibility">I understand the risks and take full responsibility</string>
+    <string name="risk_dialog_continue">Continue</string>
+    <string name="risk_dialog_go_back">Go Back</string>
+    <string name="app_manager_disclaimer_title">System App Modification Warning</string>
+    <string name="app_manager_disclaimer_desc">Disabling critical system apps or services can cause permanent bootloops and make your device unusable. In severe cases, the only fix may be a full factory reset. Proceed only if you know what each package does.</string>
+    <string name="app_stopper_disclaimer_title">Background Process Warning</string>
+    <string name="app_stopper_disclaimer_desc">Forcing critical system apps to stop may cause your device to freeze, crash, or become temporarily unresponsive (usually resolved by restarting the device). Select target apps carefully.</string>
+
+    <string name="uad_risk_recommended">Safe</string>
+    <string name="uad_risk_advanced">Advanced</string>
+    <string name="uad_risk_expert">Expert</string>
+    <string name="uad_risk_unsafe">Unsafe</string>
+    <string name="uad_section_title">UAD Removal Safety</string>
+    <string name="uad_category_label">Category: %1$s</string>
+    <string name="uad_dependencies_label">Dependencies</string>
+    <string name="uad_needed_by_label">Needed by</string>
+    <string name="uad_unsafe_warning">Critical package: Disabling or removing this package may break the system or cause a bootloop.</string>
+    <string name="uad_sync_menu">Update UAD Risk List</string>
+    <string name="uad_sync_success">UAD risk database updated (%1$d packages)</string>
+    <string name="uad_sync_failed">Failed to update UAD risk database</string>
 </resources>

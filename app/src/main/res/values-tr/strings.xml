@@ -767,4 +767,26 @@
     <string name="adb_err_internal_error">Android paket yöneticisinde dahili bir sistem hatası oluştu.</string>
     <string name="adb_err_aborted">Kurulum kullanıcı veya sistem tarafından iptal edildi.</string>
     <string name="adb_err_bad_signature">Paket imzası bozuk veya geçersiz.</string>
+
+    <string name="risk_dialog_dont_show_again">Bu uyarıyı bir daha gösterme</string>
+    <string name="risk_dialog_accept_responsibility">Riskleri anladım ve tüm sorumluluğu kabul ediyorum</string>
+    <string name="risk_dialog_continue">Devam Et</string>
+    <string name="risk_dialog_go_back">Geri Dön</string>
+    <string name="app_manager_disclaimer_title">Sistem Uygulamaları Hakkında Uyarı</string>
+    <string name="app_manager_disclaimer_desc">Yanlış sistem uygulamalarını veya temel servisleri devre dışı bırakmak kalıcı bootloop sorunlarına yol açabilir ve cihazın açılmamasına neden olabilir. Bu durumda tek çözüm cihazı fabrika ayarlarına sıfırlamak olabilir. Yalnızca ne yaptığınızdan eminseniz devam edin.</string>
+    <string name="app_stopper_disclaimer_title">Arka Plan Durdurma Uyarısı</string>
+    <string name="app_stopper_disclaimer_desc">Tehlikeli veya kritik sistem uygulamalarını durmaya zorlamak cihazın kilitlenmesine, donmasına ya da sistem arayüzünün çökmesine yol açabilir (genellikle cihazı yeniden başlatınca düzelir). Seçim yaparken dikkatli olun.</string>
+
+    <string name="uad_risk_recommended">Güvenli</string>
+    <string name="uad_risk_advanced">İleri Düzey</string>
+    <string name="uad_risk_expert">Uzman</string>
+    <string name="uad_risk_unsafe">Tehlikeli</string>
+    <string name="uad_section_title">UAD Kaldırma Riski</string>
+    <string name="uad_category_label">Kategori: %1$s</string>
+    <string name="uad_dependencies_label">Bağımlılıklar</string>
+    <string name="uad_needed_by_label">Bunu Kullananlar</string>
+    <string name="uad_unsafe_warning">Kritik paket: Bu bileşeni devre dışı bırakmak sistemi bozabilir veya bootloop sorununa yol açabilir.</string>
+    <string name="uad_sync_menu">UAD Risk Listesini Güncelle</string>
+    <string name="uad_sync_success">UAD risk veritabanı güncellendi (%1$d paket)</string>
+    <string name="uad_sync_failed">UAD risk veritabanı güncellenemedi</string>
 </resources>

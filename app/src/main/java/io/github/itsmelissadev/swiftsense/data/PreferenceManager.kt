@@ -54,6 +54,7 @@ class PreferenceManager(private val context: Context) {
         val APP_MANAGER_TARGET_USER_ID = intPreferencesKey("app_manager_target_user_id")
 
         private val STOPPER_APPS = stringSetPreferencesKey("stopper_apps")
+        val APP_STOPPER_WARNING_DISMISSED = booleanPreferencesKey("app_stopper_warning_dismissed")
         val IS_STOPPER_SERVICE_RUNNING = booleanPreferencesKey("is_stopper_service_running")
         val STOPPER_INTERVAL = intPreferencesKey("stopper_interval")
         val STOPPER_MODE = stringPreferencesKey("stopper_mode")
@@ -247,6 +248,9 @@ class PreferenceManager(private val context: Context) {
 
     val appManagerWarningDismissed: Flow<Boolean> = preferences.map { it[APP_MANAGER_WARNING_DISMISSED] ?: false }
     suspend fun setAppManagerWarningDismissed(dismissed: Boolean) { context.dataStore.edit { it[APP_MANAGER_WARNING_DISMISSED] = dismissed } }
+
+    val appStopperWarningDismissed: Flow<Boolean> = preferences.map { it[APP_STOPPER_WARNING_DISMISSED] ?: false }
+    suspend fun setAppStopperWarningDismissed(dismissed: Boolean) { context.dataStore.edit { it[APP_STOPPER_WARNING_DISMISSED] = dismissed } }
 
     val appManagerCustomListsJson: Flow<Set<String>> = preferences.map { it[APP_MANAGER_CUSTOM_LISTS] ?: emptySet() }
     val appManagerActiveListId: Flow<String?> = preferences.map { it[APP_MANAGER_ACTIVE_LIST_ID] }

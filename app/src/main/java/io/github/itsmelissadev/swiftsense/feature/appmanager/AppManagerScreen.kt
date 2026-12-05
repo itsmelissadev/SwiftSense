@@ -39,16 +39,15 @@ import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -87,6 +86,7 @@ import io.github.itsmelissadev.swiftsense.R
 import io.github.itsmelissadev.swiftsense.data.PreferenceManager
 import io.github.itsmelissadev.swiftsense.service.shell.ShellBridge
 import io.github.itsmelissadev.swiftsense.utils.AndroidUserInfo
+import io.github.itsmelissadev.swiftsense.utils.UadDatabaseHelper
 import io.github.itsmelissadev.swiftsense.utils.UserManagerHelper
 import io.github.itsmelissadev.swiftsense.ui.components.ExecutionStatusWidget
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveButton
@@ -97,6 +97,7 @@ import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveOutlinedButton
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveSearchBar
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveSelectionDialog
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveTextField
+import io.github.itsmelissadev.swiftsense.ui.components.RiskDisclaimerDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -128,7 +129,11 @@ fun AppManagerScreen(
     val storedActiveListId by preferenceManager.appManagerActiveListId.collectAsState(initial = null)
     val storedTargetUserId by preferenceManager.appManagerTargetUserId.collectAsState(initial = UserManagerHelper.getCurrentProcessUserId())
     val legacyDisabledApps by preferenceManager.disabledApps.collectAsState(initial = emptySet())
-    val isWarningDismissed by preferenceManager.appManagerWarningDismissed.collectAsState(initial = false)
+    val isWarningDismissed by preferenceManager.appManagerWarningDismissed.collectAsState(initial = null)
+    var hasAcceptedInSession by remember { mutableStateOf(false) }
+    val canShowScreen = isWarningDismissed == true || hasAcceptedInSession
+
+    var isSyncingUad by remember { mutableStateOf(false) }
 
     var selectedUserId by remember(storedTargetUserId) { mutableIntStateOf(storedTargetUserId) }
     var userProfiles by remember { mutableStateOf(UserManagerHelper.getInitialUserProfiles(context)) }
@@ -221,12 +226,40 @@ fun AppManagerScreen(
         }
     }
 
-    LaunchedEffect(selectedUserId) {
+    LaunchedEffect(selectedUserId, canShowScreen) {
+        if (!canShowScreen) return@LaunchedEffect
         isLoadingApps = true
         withContext(Dispatchers.IO) {
+            val loadedUad = UadDatabaseHelper.loadDatabase(context)
             apps = UserManagerHelper.loadRichAppsForUser(context, selectedUserId)
+                .map { it.copy(uadEntry = loadedUad[it.packageName]) }
             isLoadingApps = false
         }
+    }
+
+    if (!canShowScreen) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+        ) {
+            if (isWarningDismissed == false) {
+                RiskDisclaimerDialog(
+                    title = stringResource(R.string.app_manager_disclaimer_title),
+                    description = stringResource(R.string.app_manager_disclaimer_desc),
+                    onAccept = { dontShowAgain ->
+                        if (dontShowAgain) {
+                            scope.launch {
+                                preferenceManager.setAppManagerWarningDismissed(true)
+                            }
+                        }
+                        hasAcceptedInSession = true
+                    },
+                    onDecline = onNavigateBack
+                )
+            }
+        }
+        return
     }
 
     val filteredApps = remember(searchQuery, selectedFilter, apps) {
@@ -299,6 +332,41 @@ fun AppManagerScreen(
                                 onClick = {
                                     showMenu = false
                                     showImportExportDialog = true
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.uad_sync_menu)) },
+                                enabled = !isSyncingUad,
+                                leadingIcon = {
+                                    Icon(
+                                        Icons.Default.Refresh,
+                                        contentDescription = null
+                                    )
+                                },
+                                onClick = {
+                                    showMenu = false
+                                    scope.launch {
+                                        isSyncingUad = true
+                                        val result = UadDatabaseHelper.syncFromGitHub(context)
+                                        result.onSuccess { updatedMap ->
+                                            apps = apps.map { it.copy(uadEntry = updatedMap[it.packageName]) }
+                                            selectedAppForDetails = selectedAppForDetails?.let { selected ->
+                                                selected.copy(uadEntry = updatedMap[selected.packageName])
+                                            }
+                                            Toast.makeText(
+                                                context,
+                                                context.getString(R.string.uad_sync_success, updatedMap.size),
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        }.onFailure {
+                                            Toast.makeText(
+                                                context,
+                                                context.getString(R.string.uad_sync_failed),
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        }
+                                        isSyncingUad = false
+                                    }
                                 }
                             )
                             DropdownMenuItem(
@@ -505,58 +573,6 @@ fun AppManagerScreen(
 
             if (!isReady) {
                 item { ExecutionStatusWidget() }
-            }
-
-            if (!isWarningDismissed) {
-                item {
-                    Surface(
-                        color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f),
-                        shape = RoundedCornerShape(20.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(16.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                Icons.Default.Warning,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.size(24.dp)
-                            )
-                            Spacer(modifier = Modifier.width(14.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    stringResource(R.string.app_manager_warning_title),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                                Spacer(Modifier.height(4.dp))
-                                Text(
-                                    stringResource(R.string.app_manager_warning_text),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onErrorContainer
-                                )
-                            }
-                            IconButton(
-                                onClick = {
-                                    scope.launch {
-                                        preferenceManager.setAppManagerWarningDismissed(true)
-                                    }
-                                },
-                                modifier = Modifier.size(32.dp)
-                            ) {
-                                Icon(
-                                    Icons.Default.Close,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.error,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
-                    }
-                }
             }
 
             if (isLoadingApps) {
@@ -1111,6 +1127,12 @@ fun AppItem(
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+
+                    app.uadEntry?.let { uad ->
+                        if (uad.removal != UadRemovalLevel.UNLISTED) {
+                            UadRiskBadge(level = uad.removal)
+                        }
+                    }
                 }
             }
 

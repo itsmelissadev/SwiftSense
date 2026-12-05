@@ -348,24 +348,26 @@ fun SettingsScreen(
                 }
             }
 
-            item {
-                Text(
-                    text = stringResource(R.string.system_header),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 12.dp, bottom = 8.dp)
-                )
+            if (!BuildConfig.IS_PLAY_STORE) {
+                item {
+                    Text(
+                        text = stringResource(R.string.system_header),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 12.dp, bottom = 8.dp)
+                    )
 
-                ExpressiveCardGroup {
-                    item {
-                        ExpressivePreferenceItem(
-                            title = stringResource(R.string.check_updates_option),
-                            description = stringResource(R.string.check_updates_desc),
-                            icon = Icons.Rounded.SystemUpdate,
-                            badgeColors = ExpressivePalette.CyanLight,
-                            onClick = onNavigateToUpdates
-                        )
+                    ExpressiveCardGroup {
+                        item {
+                            ExpressivePreferenceItem(
+                                title = stringResource(R.string.check_updates_option),
+                                description = stringResource(R.string.check_updates_desc),
+                                icon = Icons.Rounded.SystemUpdate,
+                                badgeColors = ExpressivePalette.CyanLight,
+                                onClick = onNavigateToUpdates
+                            )
+                        }
                     }
                 }
             }
