@@ -1,0 +1,889 @@
+<resources>
+    <string name="app_name">SwiftSense</string>
+    <string name="onboarding_title_1">Privasi Utama</string>
+    <string name="onboarding_desc_1">SwiftSense bersumber terbuka di bawah lisensi GNU GPLv3. Tanpa iklan, tanpa pelacak, dan preferensi Anda tetap tersimpan hanya di perangkat Anda.</string>
+    <string name="onboarding_p1_item1_title">Nol Telemetri</string>
+    <string name="onboarding_p1_item1_desc">Tanpa SDK analitik, jaringan iklan, atau akun pengguna.</string>
+    <string name="onboarding_p1_item2_title">Penyimpanan Lokal</string>
+    <string name="onboarding_p1_item2_desc">Semua pengaturan, makro, dan daftar aplikasi tetap berada secara lokal.</string>
+    <string name="onboarding_p1_item3_title">Sumber Dapat Diaudit</string>
+    <string name="onboarding_p1_item3_desc">Kode transparan yang terbuka untuk tinjauan komunitas.</string>
+
+    <string name="onboarding_title_2">Layar &amp; Sensor</string>
+    <string name="onboarding_desc_2">Buka laju sensor perangkat keras puncak dan lindungi panel AMOLED Anda dari burn-in.</string>
+    <string name="onboarding_p2_item1_title">Optimasi Sensor</string>
+    <string name="onboarding_p2_item1_desc">Hz giroskop &amp; akselerometer puncak dengan pemantauan langsung.</string>
+    <string name="onboarding_p2_item2_title">AMOLED &amp; AOD</string>
+    <string name="onboarding_p2_item2_desc">Jaring pelindung subpiksel, pergeseran piksel, dan AOD kustom.</string>
+    <string name="onboarding_p2_item3_title">Resolusi &amp; DPI</string>
+    <string name="onboarding_p2_item3_desc">Preset layar kustom dengan pemulihan keamanan otomatis.</string>
+
+    <string name="onboarding_title_3">Sistem &amp; Aplikasi</string>
+    <string name="onboarding_desc_3">Kendalikan paket terpasang, proses latar belakang, dan tabel sistem.</string>
+    <string name="onboarding_p3_item1_title">Manajer Aplikasi &amp; UAD</string>
+    <string name="onboarding_p3_item1_desc">Periksa aplikasi sistem dengan peringkat keamanan UAD-NG.</string>
+    <string name="onboarding_p3_item2_title">Penghenti Latar Belakang</string>
+    <string name="onboarding_p3_item2_desc">Hentikan paksa aplikasi terpilih secara manual atau terjadwal.</string>
+    <string name="onboarding_p3_item3_title">Perekam &amp; Privasi</string>
+    <string name="onboarding_p3_item3_desc">Perekaman layar audio internal serta ubin kamera/mikrofon.</string>
+
+    <string name="onboarding_title_4">Eksekusi Tanpa Root</string>
+    <string name="onboarding_desc_4">Tanpa memerlukan root. Pilih backend berhak istimewa yang sesuai dengan konfigurasi Anda di Pengaturan.</string>
+    <string name="onboarding_p4_item1_title">Layanan Shizuku</string>
+    <string name="onboarding_p4_item1_desc">Eksekusi cepat berbasis binder dengan otorisasi sekali ketuk.</string>
+    <string name="onboarding_p4_item2_title">ADB Nirkabel Bawaan</string>
+    <string name="onboarding_p4_item2_desc">Pasangkan langsung di perangkat tanpa memerlukan aplikasi kedua.</string>
+    <string name="onboarding_p4_item3_title">Ubah Kapan Saja</string>
+    <string name="onboarding_p4_item3_desc">Ganti mode eksekusi kapan pun Anda mau di Pengaturan.</string>
+    <string name="get_started">Mulai</string>
+    <string name="next">Berikutnya</string>
+    <string name="skip">Lewati</string>
+
+    <string name="permission_title">Izin yang Diperlukan</string>
+    <string name="permission_desc">Izin berikut diperlukan agar aplikasi dan layanan latar belakangnya dapat berfungsi dengan baik.</string>
+    <string name="notification_permission">Izin Notifikasi</string>
+    <string name="notification_permission_desc">Diperlukan untuk menjaga layanan latar belakang tetap berjalan tanpa gangguan dan menampilkan pembaruan status waktu nyata.</string>
+    <string name="battery_permission">Pengaturan Baterai</string>
+    <string name="battery_permission_desc">Opsional. Jika optimasi baterai tetap aktif, layanan latar belakang seperti Optimasi Sensor dapat dihentikan oleh sistem setelah beberapa saat.</string>
+    <string name="allow">Izinkan</string>
+    <string name="granted">Diizinkan</string>
+
+    <string name="tab_status">Status</string>
+    <string name="tab_sensors">Sensor</string>
+    <string name="start_service">Mulai</string>
+    <string name="stop_service">Hentikan</string>
+    <string name="status_running">Aktif</string>
+    <string name="status_stopped">Dihentikan</string>
+
+    <string name="settings_title">Pengaturan</string>
+    <string name="appearance_header">Tampilan</string>
+    <string name="language_header">Bahasa</string>
+    <string name="system_header">Sistem</string>
+    <string name="check_updates_option">Periksa Pembaruan</string>
+    <string name="check_updates_desc">Lihat rilis dan unduh APK terbaru</string>
+    <string name="theme_option">Tema</string>
+    <string name="language_option">Bahasa Aplikasi</string>
+    <string name="theme_system">Default Sistem</string>
+    <string name="theme_light">Tema Terang</string>
+    <string name="theme_dark">Tema Gelap</string>
+    <string name="dynamic_color_option">Warna Dinamis</string>
+    <string name="dynamic_color_desc">Gunakan warna berdasarkan wallpaper (Android 12+)</string>
+    <string name="accent_color_option">Warna Aksen</string>
+    <string name="accent_color_desc">Pilih nuansa tema kustom</string>
+    <string name="color_pistachio">Hijau Pistachio</string>
+    <string name="color_ocean">Biru Laut</string>
+    <string name="color_violet">Ungu Violet</string>
+    <string name="color_amber">Jingga Amber</string>
+    <string name="color_rose">Merah Muda Mawar</string>
+    <string name="search_settings">Cari pengaturan</string>
+    <string name="lang_en">English</string>
+    <string name="lang_tr">Türkçe</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_pt_br">Português (Brasil)</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_in">Bahasa Indonesia</string>
+    <string name="lang_de">Deutsch</string>
+
+    <string name="status_on">NYALA</string>
+    <string name="status_off">MATI</string>
+
+    <string name="live_hz_label">Saat ini: %d Hz</string>
+    <string name="notification_title">SwiftSense Sedang Berjalan</string>
+    <string name="notification_text">Optimasi sistem saat ini aktif.</string>
+    <string name="notification_channel_service">Info Layanan</string>
+    <string name="notification_channel_optimization">Mesin Optimasi</string>
+
+    <string name="advanced_header">Lanjutan</string>
+    <string name="show_live_hz_option">Monitor Frekuensi Langsung</string>
+    <string name="show_live_hz_desc">Menampilkan laju pengambilan sampel waktu nyata (Hz) dari setiap sensor.</string>
+    <string name="sensor_fastest_mode_option">Mode Tanpa Jeda</string>
+    <string name="sensor_fastest_mode_desc">Melewati batas nominal perangkat keras untuk meminta tanpa jeda (FASTEST) guna mencapai frekuensi tertinggi yang memungkinkan.</string>
+
+    <string name="sensor_gyroscope">Giroskop</string>
+    <string name="sensor_gyroscope_uncalibrated">Giroskop Tidak Terkalibrasi</string>
+    <string name="sensor_accelerometer">Akselerometer</string>
+    <string name="sensor_magnetic_field">Medan Magnet</string>
+    <string name="sensor_rotation_vector">Vektor Rotasi</string>
+    <string name="sensor_gravity">Gravitasi</string>
+    <string name="sensor_linear_acceleration">Akselerasi Linear</string>
+    <string name="sensor_unknown">Sensor Tidak Dikenal</string>
+
+    <string name="category_performance">Performa &amp; Optimasi</string>
+    <string name="category_display">Layar &amp; Tampilan</string>
+    <string name="category_apps_packages">Aplikasi &amp; Manajemen Paket</string>
+    <string name="category_system_tweaks">Sistem &amp; Otomatisasi</string>
+    <string name="feature_boost_sensors">Optimasi Sensor</string>
+    <string name="feature_boost_sensors_desc">Meningkatkan akurasi dengan memproses data sensor pada laju yang lebih tinggi.</string>
+    <string name="sensor_speed">Kecepatan Optimasi</string>
+    <string name="sensor_speed_desc">Kecepatan lebih tinggi memberikan respons lebih baik tetapi meningkatkan konsumsi baterai.</string>
+    <string name="speed_very_slow">Sangat Lambat</string>
+    <string name="speed_slow">Lambat</string>
+    <string name="speed_medium">Sedang</string>
+    <string name="speed_fast">Cepat</string>
+    <string name="speed_max">Maks</string>
+
+    <string name="category_tools">Alat Sistem</string>
+    <string name="feature_app_manager">Manajer Aplikasi</string>
+    <string name="feature_app_manager_desc">Lihat, aktifkan, atau nonaktifkan aplikasi sistem dan aplikasi yang dipasang pengguna.</string>
+    <string name="feature_screen_resolution">Resolusi Layar</string>
+    <string name="feature_screen_resolution_desc">Sesuaikan resolusi dan kepadatan tampilan perangkat Anda.</string>
+    <string name="feature_system_tables">Makro Tabel Sistem</string>
+    <string name="feature_system_tables_desc">Lihat dan ubah tabel pengaturan sistem Android dengan makro.</string>
+
+    <string name="shizuku_not_installed">Shizuku belum terpasang</string>
+    <string name="shizuku_not_running">Shizuku tidak sedang berjalan</string>
+    <string name="shizuku_not_authorized">Shizuku belum diotorisasi</string>
+    <string name="shizuku_authorized">Shizuku telah diotorisasi</string>
+
+    <string name="menu_import_export">Impor atau Ekspor</string>
+    <string name="import_title">Impor Paket</string>
+    <string name="export_title">Ekspor Paket</string>
+    <string name="import_hint">Masukkan nama paket, satu per baris…</string>
+    <string name="action_import">Impor</string>
+    <string name="action_export">Ekspor</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="toast_import_success">%d item ditambahkan ke daftar.</string>
+    <string name="search_apps">Cari aplikasi…</string>
+
+    <string name="action_enable">Aktifkan</string>
+    <string name="action_disable">Nonaktifkan</string>
+    <string name="action_enabling">Memperbarui…</string>
+    <string name="action_disabling">Memperbarui…</string>
+    <string name="toast_process_complete">%d aplikasi berhasil diperbarui.</string>
+    <string name="app_type_system">Sistem</string>
+    <string name="app_type_user">Pengguna</string>
+    <string name="app_status_enabled">Aktif</string>
+    <string name="app_status_disabled">Nonaktif</string>
+    <string name="installed_apps">Aplikasi Terpasang</string>
+    <string name="common_selected">Dipilih</string>
+
+    <string name="app_manager_warning_title">Pemberitahuan Penting</string>
+    <string name="app_manager_warning_text">Harap berhati-hati saat menonaktifkan aplikasi sistem. Menonaktifkan paket sistem yang penting dapat menyebabkan ketidakstabilan perangkat.</string>
+
+    <string name="filter_all">Semua</string>
+    <string name="filter_user">Pengguna</string>
+    <string name="filter_system">Sistem</string>
+    <string name="filter_disabled">Nonaktif</string>
+    <string name="filter_enabled">Aktif</string>
+
+    <string name="custom_lists">Daftar Kustom</string>
+    <string name="active_list">Daftar Aktif</string>
+    <string name="default_list_name">Daftar Default</string>
+    <string name="create_list">Buat Daftar</string>
+    <string name="new_list">Daftar Baru</string>
+    <string name="rename_list">Ubah Nama Daftar</string>
+    <string name="delete_list">Hapus Daftar</string>
+    <string name="list_name">Nama Daftar</string>
+    <string name="toast_list_created">Daftar berhasil dibuat.</string>
+    <string name="toast_list_deleted">Daftar dihapus.</string>
+    <string name="toast_list_renamed">Nama daftar diubah.</string>
+    <string name="confirm_delete_list_title">Hapus Daftar</string>
+    <string name="confirm_delete_list_desc">Apakah Anda yakin ingin menghapus daftar ini?</string>
+    <string name="select_all">Pilih Semua</string>
+    <string name="deselect_all">Batalkan Semua Pilihan</string>
+
+    <string name="app_details">Detail Aplikasi</string>
+    <string name="open_app">Buka Aplikasi</string>
+    <string name="app_settings">Info Aplikasi</string>
+    <string name="version_info">Versi %1$s (%2$d)</string>
+    <string name="target_sdk_info">Target SDK %d</string>
+    <string name="min_sdk_info">Min SDK %d</string>
+
+    <string name="user_profile_title">Profil Pengguna</string>
+    <string name="user_profile_main">Profil Utama</string>
+    <string name="user_profile_secondary">Profil %d</string>
+    <string name="user_profile_current_tag">(Saat Ini)</string>
+    <string name="user_profile_dual_app">Aplikasi Ganda</string>
+    <string name="user_profile_second_space">Ruang Kedua</string>
+    <string name="select_user_profile">Pilih Profil</string>
+    <string name="copied_to_clipboard">Disalin ke papan klip</string>
+    <string name="add_to_list">Tambahkan ke Daftar</string>
+    <string name="remove_from_list">Hapus dari Daftar</string>
+    <string name="toast_app_status_updated">Status aplikasi berhasil diperbarui.</string>
+    <string name="toast_error_occurred">Terjadi kesalahan.</string>
+
+    <string name="resolution_width">Lebar</string>
+    <string name="resolution_height">Tinggi</string>
+    <string name="resolution_dpi">DPI (Kepadatan)</string>
+    <string name="maintain_aspect_ratio">Pertahankan Rasio Aspek</string>
+    <string name="free_adjustment">Penyesuaian Bebas</string>
+    <string name="current_resolution">Saat ini: %1$d x %2$d, %3$d DPI</string>
+    <string name="physical_resolution">Fisik: %1$d x %2$d, %3$d DPI</string>
+    <string name="display_info">Info Layar</string>
+    <string name="display_current">Resolusi Saat Ini</string>
+    <string name="display_physical">Resolusi Fisik</string>
+    <string name="ratio_locked">Terkunci</string>
+    <string name="ratio_unlocked">Tidak Terkunci</string>
+    <string name="resolution_settings">Pengaturan Resolusi</string>
+    <string name="action_apply">Terapkan</string>
+    <string name="action_reset">Setel Ulang ke Default</string>
+    <string name="shizuku_required_desc">Fitur ini memerlukan izin Shizuku untuk mengubah pengaturan tingkat sistem.</string>
+    <string name="toast_resolution_applied">Resolusi berhasil diperbarui.</string>
+    <string name="toast_invalid_input">Harap masukkan nilai yang valid.</string>
+
+    <string name="confirm_resolution_title">Konfirmasi Pengaturan Layar</string>
+    <string name="confirm_resolution_desc">Pengaturan layar telah diperbarui. Akan dikembalikan ke pengaturan sebelumnya dalam %d detik jika tidak dikonfirmasi.</string>
+    <string name="action_keep_changes">Pertahankan Perubahan</string>
+    <string name="action_revert">Kembalikan</string>
+
+    <string name="resolution_plans">Paket Resolusi</string>
+    <string name="add_plan">Tambah Paket</string>
+    <string name="plan_name">Nama Paket</string>
+    <string name="save_plan">Simpan Paket</string>
+    <string name="no_plans">Belum ada paket yang disimpan.</string>
+    <string name="toast_plan_saved">Paket berhasil disimpan.</string>
+    <string name="toast_plan_deleted">Paket dihapus.</string>
+    <string name="action_delete">Hapus</string>
+
+    <string name="aod_overlay_permission_warning_title">Izin Diperlukan</string>
+    <string name="aod_overlay_permission_warning_desc">Always On Display memerlukan izin \"Tampilkan di atas aplikasi lain\" untuk menampilkan informasi di layar kunci.</string>
+    <string name="aod_dismiss_power_button">Tutup dengan Tombol Daya</string>
+    <string name="aod_dismiss_double_tap">Tutup dengan Ketuk Dua Kali</string>
+    <string name="aod_grant_permission">Berikan Izin</string>
+
+    <string name="feature_app_stopper">Penghenti Latar Belakang</string>
+    <string name="feature_app_stopper_desc">Tutup aplikasi latar belakang untuk mengosongkan memori dan mengurangi penggunaan CPU.</string>
+    <string name="stopper_service_title">Layanan Penghenti Latar Belakang</string>
+    <string name="stopper_service_desc">Menghentikan aplikasi latar belakang terpilih secara terus-menerus pada interval yang ditetapkan.</string>
+    <string name="stopper_service_running">Layanan berjalan (%1$d aplikasi, interval %2$ddtk)</string>
+    <string name="stopper_service_stopped">Layanan dihentikan</string>
+    <string name="stopper_interval">Interval Pemeriksaan</string>
+    <string name="interval_3s">3 Detik (Cepat)</string>
+    <string name="stopper_notif_title">Penghenti Latar Belakang Aktif</string>
+    <string name="stopper_notif_desc">Memantau %1$d aplikasi (interval %2$ddtk)</string>
+    <string name="stopper_notif_channel">Layanan Penghenti Latar Belakang</string>
+    <string name="feature_cache_cleaner">Pembersih Cache</string>
+    <string name="feature_cache_cleaner_desc">Bersihkan cache sistem dan aplikasi untuk mengosongkan ruang penyimpanan.</string>
+
+    <string name="stop_now">Hentikan Aplikasi</string>
+    <string name="clean_now">Bersihkan Cache</string>
+    <string name="closing_apps">Menutup aplikasi latar belakang…</string>
+    <string name="clearing_cache">Membersihkan cache sistem…</string>
+    <string name="optimization_complete">Proses Selesai</string>
+    <string name="apps_closed">%d aplikasi ditutup.</string>
+    <string name="freed_space">Membersihkan %d MB ruang penyimpanan</string>
+
+    <string name="stop_mode">Mode Penghentian</string>
+    <string name="mode_simple">Henti Sederhana</string>
+    <string name="mode_force">Henti Paksa</string>
+    <string name="selected_count">%d aplikasi dipilih</string>
+    <string name="no_apps_found">Tidak ada aplikasi yang ditemukan.</string>
+
+    <string name="table_system">System</string>
+    <string name="table_secure">Secure</string>
+    <string name="table_global">Global</string>
+    <string name="add_macro">Tambah Makro</string>
+    <string name="edit_macro">Edit Makro</string>
+    <string name="macro_name">Nama Makro</string>
+    <string name="setting_key">Kunci Pengaturan</string>
+    <string name="default_value">Nilai Default</string>
+    <string name="target_value">Nilai Target</string>
+    <string name="action_revert_macro">Kembalikan</string>
+    <string name="toast_macro_applied">Makro diterapkan.</string>
+    <string name="toast_macro_reverted">Makro dikembalikan.</string>
+    <string name="macros">Makro</string>
+    <string name="no_macros">Belum ada makro yang dibuat.</string>
+    <string name="edit_setting">Edit Pengaturan</string>
+    <string name="new_value">Nilai Baru</string>
+    <string name="toast_setting_updated">Pengaturan berhasil diperbarui.</string>
+
+    <string name="tab_viewer">Penampil Tabel</string>
+    <string name="select_table">Pilih Tabel</string>
+    <string name="search_table">Cari di tabel…</string>
+    <string name="app_version">Versi %1$s (%2$d)</string>
+    <string name="swift_settings">Pengaturan Cepat</string>
+    <string name="add_new_setting">Tambah Pengaturan Baru</string>
+    <string name="settings">Pengaturan</string>
+
+    <string name="import_macros">Impor Makro</string>
+    <string name="export_macros">Ekspor Makro</string>
+    <string name="import_json_hint">Tempel JSON makro di sini…</string>
+    <string name="copy_to_clipboard">Salin ke Papan Klip</string>
+    <string name="toast_copied">Disalin ke papan klip.</string>
+    <string name="toast_import_invalid">Format JSON tidak valid.</string>
+    <string name="delete_macro_title">Hapus Makro</string>
+    <string name="delete_macro_confirm">Apakah Anda yakin ingin menghapus \"%1$s\"?</string>
+    <string name="duplicate_macro">Duplikat</string>
+    <string name="macro_copy_suffix">%1$s (Salinan)</string>
+    <string name="toast_macro_duplicated">Makro diduplikasi.</string>
+    <string name="macro_settings_count">%1$d Pengaturan</string>
+    <string name="macro_setting_format">%1$s: %2$s \u2192 %3$s</string>
+
+    <string name="feature_amoled_protect">Perlindungan Layar AMOLED</string>
+    <string name="feature_amoled_protect_desc">Mencegah burn-in layar dengan menyebarkan elemen layar statis menggunakan filter piksel hamparan.</string>
+    <string name="service_status">Status Layanan</string>
+    <string name="open_accessibility_settings">Buka Pengaturan Aksesibilitas</string>
+    <string name="amoled_protect_service_desc">Menerapkan jaring piksel hamparan untuk mencegah burn-in layar sehingga memperpanjang masa pakai layar AMOLED.</string>
+    <string name="filter_intensity">Intensitas Filter</string>
+    <string name="amoled_on">Perlindungan Aktif</string>
+    <string name="amoled_off">Perlindungan Dinonaktifkan</string>
+    <string name="amoled_filter_settings">Pengaturan Filter</string>
+
+    <string name="amoled_filter_type">Efek Filter</string>
+    <string name="amoled_filter_checker_grid">Matriks Catur</string>
+    <string name="amoled_filter_dots">Titik Mikro</string>
+    <string name="amoled_filter_pentile">Berlian PenTile</string>
+    <string name="amoled_filter_inversion">Inversi Dinamis</string>
+    <string name="amoled_filter_blue_shield">Perisai Subpiksel Biru</string>
+    <string name="amoled_filter_noise">Noise Dinamis</string>
+    <string name="amoled_filter_pixel_shift">Pergeseran Piksel</string>
+
+    <string name="amoled_pixel_density">Kepadatan Piksel</string>
+    <string name="amoled_pixel_density_desc">Mengontrol ukuran dan jumlah piksel filter. Kepadatan lebih tinggi berarti lebih banyak piksel yang lebih kecil.</string>
+    <string name="amoled_density_low">Rendah</string>
+    <string name="amoled_density_high">Tinggi</string>
+
+    <string name="amoled_filter_opacity">Opasitas Filter</string>
+    <string name="amoled_filter_opacity_desc">Mengontrol transparansi hamparan filter.</string>
+
+    <string name="amoled_cycle_duration">Durasi Siklus</string>
+    <string name="amoled_cycle_duration_desc">Durasi satu siklus pergeseran filter penuh.</string>
+
+    <string name="amoled_refresh_mode">Mode Penyegaran</string>
+    <string name="amoled_mode_smooth">Halus</string>
+    <string name="amoled_mode_jump">Lompat</string>
+    <string name="amoled_mode_smooth_desc">Filter bergerak terus-menerus dan halus dalam putaran diagonal berdasarkan durasi.</string>
+    <string name="amoled_mode_jump_desc">Filter tetap statis dan berpindah ke posisi baru di akhir setiap interval.</string>
+
+    <string name="amoled_service_name">SwiftSense: Perlindungan Layar AMOLED</string>
+    <string name="amoled_service_description">Layanan ini menerapkan hamparan piksel pelindung untuk mencegah burn-in AMOLED. Layanan ini tidak mengumpulkan, menyimpan, atau mengirimkan data pribadi atau konten layar.</string>
+
+    <string name="amoled_health_warning_title">Rekomendasi Penggunaan</string>
+    <string name="amoled_health_warning_desc">Pergerakan filter yang cepat (kurang dari 1 menit) atau kepadatan piksel yang sangat tinggi dapat menyebabkan kelelahan mata atau ketidaknyamanan selama penggunaan jangka panjang. Durasi 1 menit atau lebih disarankan.</string>
+    <string name="amoled_health_warning_dismiss">Jangan tampilkan lagi</string>
+
+    <string name="amoled_duration_10s">10d</string>
+    <string name="amoled_duration_30s">30d</string>
+    <string name="amoled_duration_1m">1m</string>
+    <string name="amoled_duration_2m">2m</string>
+    <string name="amoled_duration_3m">3m</string>
+    <string name="amoled_duration_4m">4m</string>
+    <string name="amoled_duration_5m">5m</string>
+    <string name="amoled_duration_10m">10m</string>
+
+    <string name="amoled_shift_speed">Kecepatan Pergeseran</string>
+    <string name="amoled_shift_speed_desc">Seberapa sering pola filter bergeser posisi untuk mencegah burn-in.</string>
+
+    <string name="amoled_active_regions">Area Aktif</string>
+    <string name="amoled_active_regions_desc">Pilih area layar mana yang harus ditutupi oleh filter.</string>
+    <string name="amoled_region_fullscreen">Layar Penuh</string>
+    <string name="amoled_region_statusbar">Bilah Status</string>
+    <string name="amoled_region_navbar">Bilah Navigasi</string>
+    <string name="amoled_region_custom">Kustom</string>
+    <string name="amoled_custom_settings">Pengaturan Area Kustom</string>
+    <string name="amoled_custom_gap_height">Tinggi Jendela Jernih</string>
+    <string name="amoled_custom_gap_desc">Tinggi jendela tanpa perlindungan untuk konten video atau media.</string>
+    <string name="amoled_custom_position">Posisi Vertikal</string>
+    <string name="amoled_custom_position_desc">Posisi tengah vertikal dari jendela jernih di layar.</string>
+    <string name="amoled_custom_preview">Pratinjau Area Kustom</string>
+    <string name="amoled_custom_video_area">Area Video / Jernih</string>
+    <string name="amoled_custom_protected_area">Lapisan Terlindung</string>
+    <string name="amoled_aspect_ratio">Rasio Aspek</string>
+    <string name="amoled_aspect_ratio_custom">Kustom</string>
+    <string name="amoled_aspect_ratio_16_9">16:9</string>
+    <string name="amoled_aspect_ratio_18_9">18:9</string>
+    <string name="amoled_aspect_ratio_21_9">21:9</string>
+    <string name="amoled_aspect_ratio_4_3">4:3</string>
+    <string name="amoled_aspect_ratio_1_1">1:1</string>
+    <string name="status_locked">TERKUNCI</string>
+    <string name="status_unlocked">TERBUKA</string>
+    <string name="resolution_plan_format">%1$s x %2$s • %3$d DPI</string>
+    <string name="hz_unit">%d HZ</string>
+    <string name="dpi_unit">%d DPI</string>
+
+    <string name="aod_service_name">SwiftSense: Always On Display</string>
+    <string name="aod_service_description">Layanan ini menampilkan informasi jam, baterai, dan notifikasi saat layar terkunci. Layanan ini tidak mengumpulkan, menyimpan, atau mengirimkan data pribadi atau konten layar.</string>
+
+    <string name="feature_screen_recorder">Perekam Layar</string>
+    <string name="feature_screen_recorder_desc">Perekaman layar berperforma tinggi dengan resolusi dan laju bingkai yang dapat disesuaikan.</string>
+    <string name="screen_recorder_resolution">Resolusi</string>
+    <string name="screen_recorder_fps">Laju Bingkai</string>
+    <string name="screen_recorder_bitrate">Bitrate</string>
+    <string name="screen_recorder_audio">Sumber Audio</string>
+    <string name="audio_disabled">Dinonaktifkan</string>
+    <string name="audio_internal">Audio Internal</string>
+    <string name="screen_recorder_permission_denied">Izin perekaman layar ditolak.</string>
+    <string name="screen_recorder_start_service">Mulai Layanan Perekam</string>
+    <string name="screen_recorder_recording">Merekam…</string>
+    <string name="screen_recorder_paused">Dijeda</string>
+    <string name="screen_recorder_stop">Hentikan</string>
+    <string name="screen_recorder_pause">Jeda / Lanjutkan</string>
+    <string name="screen_recorder_notification_channel">Perekam Layar</string>
+    <string name="screen_recorder_permission_required">Izin notifikasi diperlukan untuk memulai perekam.</string>
+    <string name="screen_recorder_saved">Rekaman layar disimpan.</string>
+    <string name="screen_recorder_save_error">Kesalahan saat menyimpan rekaman layar.</string>
+    <string name="screen_recorder_action_pause">Jeda</string>
+    <string name="screen_recorder_action_resume">Lanjutkan</string>
+    <string name="screen_recorder_action_start">Mulai</string>
+    <string name="screen_recorder_ready">Siap merekam</string>
+    <string name="screen_recorder_orientation">Orientasi</string>
+    <string name="orientation_auto">Otomatis</string>
+    <string name="orientation_portrait">Potret</string>
+    <string name="orientation_landscape">Lanskap</string>
+
+    <string name="screen_recorder_res_desc">Resolusi lebih tinggi menghasilkan video yang lebih jernih tetapi meningkatkan beban perangkat keras dan ukuran file.</string>
+    <string name="screen_recorder_fps_desc">Laju bingkai lebih tinggi memastikan pemutaran video lebih halus tetapi meningkatkan penggunaan prosesor dan grafis.</string>
+    <string name="screen_recorder_bitrate_desc">Bitrate lebih tinggi meningkatkan kejernihan video dengan konsekuensi ukuran file yang lebih besar.</string>
+    <string name="screen_recorder_orientation_desc">Mengatur orientasi perekaman video.</string>
+    <string name="screen_recorder_audio_desc">Pilih sumber audio untuk rekaman.</string>
+    <string name="screen_recorder_video_saved_path">Video disimpan ke: %s</string>
+
+    <string name="screen_recorder_video_header">Video</string>
+    <string name="screen_recorder_codec">Kodek Video</string>
+    <string name="codec_auto">Otomatis (Disarankan)</string>
+    <string name="codec_avc">H.264 (AVC)</string>
+    <string name="codec_hevc">H.265 (HEVC)</string>
+    <string name="codec_desc_auto">Memilih encoder perangkat keras terbaik yang tersedia untuk perangkat Anda secara otomatis.</string>
+    <string name="codec_desc_avc">H.264 memberikan kompatibilitas perangkat yang luas dan pengodean video latensi rendah yang stabil.</string>
+    <string name="codec_desc_hevc">H.265 memberikan kualitas visual lebih baik pada bitrate lebih rendah, tetapi dapat meningkatkan suhu perangkat.</string>
+
+    <string name="screen_recorder_audio_header">Audio</string>
+    <string name="screen_recorder_audio_quality">Kualitas Audio</string>
+    <string name="audio_quality_low">Rendah (64 kbps)</string>
+    <string name="audio_quality_medium">Sedang (128 kbps)</string>
+    <string name="audio_quality_high">Tinggi (256 kbps)</string>
+    <string name="audio_quality_desc_low">Ukuran file terkecil dengan kejernihan audio dasar. Cocok untuk perekaman suara.</string>
+    <string name="audio_quality_desc_medium">Kualitas audio standar dengan rasio seimbang antara kejernihan dan ukuran file.</string>
+    <string name="audio_quality_desc_high">Audio fidelitas tinggi. Ideal untuk menangkap audio media dan sistem yang kaya dan mendetail.</string>
+    <string name="screen_recorder_mbps_unit">%d Mbps</string>
+    <string name="screen_recorder_action_start_desc">Mulai</string>
+    <string name="screen_recorder_action_stop_desc">Hentikan</string>
+    <string name="shizuku_not_installed_desc">Silakan pasang Shizuku dari Play Store.</string>
+    <string name="shizuku_not_running_desc">Shizuku terpasang tetapi tidak sedang berjalan.</string>
+    <string name="shizuku_not_authorized_desc">SwiftSense belum diberi otorisasi Shizuku.</string>
+    <string name="shizuku_authorized_desc">Layanan Shizuku aktif dan siap digunakan.</string>
+    <string name="macros_clipboard_label">JSON Makro</string>
+    <string name="auto_apply_title">Terapkan Otomatis Latar Belakang</string>
+    <string name="auto_apply_desc">Menerapkan makro yang dipilih secara berulang di latar belakang.</string>
+    <string name="select_macro_to_apply">Pilih Makro</string>
+    <string name="select_interval">Interval</string>
+    <string name="macro_service_running">Berjalan</string>
+    <string name="macro_service_stopped">Dihentikan</string>
+    <string name="macro_service_notif_title">Pengulangan Makro Otomatis Aktif</string>
+    <string name="macro_service_notif_desc">Menerapkan makro %1$s setiap %2$d detik</string>
+    <string name="macro_service_notif_channel">Saluran Makro Latar Belakang</string>
+    <string name="interval_500ms">500 md</string>
+    <string name="interval_5s">5 Detik</string>
+    <string name="interval_10s">10 Detik</string>
+    <string name="interval_30s">30 Detik</string>
+    <string name="interval_1m">1 Menit</string>
+    <string name="interval_2m">2 Menit</string>
+    <string name="macro_interval_seconds">%1$d Detik</string>
+    <string name="interval_5m">5 Menit</string>
+    <string name="interval_10m">10 Menit</string>
+
+    <string name="feature_always_on_display">Always On Display</string>
+    <string name="feature_always_on_display_desc">Layar hamparan yang dapat disesuaikan untuk menampilkan waktu dan baterai saat perangkat terkunci.</string>
+
+    <string name="aod_section_settings">Pengaturan Tampilan</string>
+    <string name="aod_section_content">Konten</string>
+    <string name="aod_section_behavior">Perilaku</string>
+
+    <string name="aod_clock_style">Gaya Jam</string>
+    <string name="aod_clock_style_digital">Digital Klasik</string>
+    <string name="aod_clock_style_analog">Analog Klasik</string>
+    <string name="aod_clock_style_modern_stacked">Bertumpuk Modern</string>
+    <string name="aod_clock_style_modern_glow">Modern Bercahaya</string>
+
+    <string name="aod_theme">Tema</string>
+    <string name="aod_theme_minimal">Minimal (Gelap)</string>
+    <string name="aod_theme_bold">Tebal</string>
+    <string name="aod_theme_glass">Glassmorphism</string>
+
+    <string name="aod_auto_brightness">Kecerahan Otomatis</string>
+    <string name="aod_auto_brightness_desc">Menyesuaikan kecerahan layar secara otomatis menggunakan sensor cahaya sekitar dan pengaturan sistem</string>
+    <string name="aod_brightness">Kecerahan (Opasitas)</string>
+
+    <string name="aod_show_clock">Tampilkan Jam</string>
+    <string name="aod_show_date">Tampilkan Tanggal</string>
+    <string name="aod_show_battery">Tampilkan Baterai</string>
+    <string name="aod_show_notifications">Tampilkan Lencana Notifikasi</string>
+
+    <string name="aod_activate_on_lock">Aktifkan saat Perangkat Terkunci</string>
+    <string name="aod_timeout">Batas Waktu Mati Otomatis</string>
+    <string name="aod_timeout_never">Tidak Pernah</string>
+    <string name="aod_timeout_10s">10 detik</string>
+    <string name="aod_timeout_30s">30 detik</string>
+    <string name="aod_timeout_1m">1 menit</string>
+
+    <string name="aod_theme_previews">Tema</string>
+    <string name="aod_text_color">Warna Teks</string>
+    <string name="aod_font_family">Keluarga Font</string>
+    <string name="aod_font_default">Default</string>
+    <string name="aod_font_monospace">Monospace</string>
+    <string name="aod_font_serif">Serif</string>
+    <string name="aod_burn_in_protection">Perlindungan Burn-in AMOLED</string>
+    <string name="aod_burn_in_protection_desc">Menggeser elemen sedikit secara berkala untuk mencegah burn-in layar.</string>
+    <string name="aod_burn_in_interval">Interval Pergeseran (Detik)</string>
+    <string name="aod_burn_in_mode">Mode Pergeseran</string>
+    <string name="aod_burn_in_mode_jump">Lompat Acak</string>
+    <string name="aod_burn_in_mode_bounce">Pantulan DVD</string>
+    <string name="aod_burn_in_rgb_shift">Pergeseran Warna RGB</string>
+
+    <string name="aod_overlay_permission">Izin Hamparan</string>
+    <string name="aod_overlay_permission_desc">Diperlukan untuk menampilkan layar Always On Display di atas layar kunci.</string>
+
+    <string name="aod_battery_warning_title">Peringatan Penggunaan Baterai</string>
+    <string name="aod_battery_warning_desc">Always On Display menjaga layar tetap terjaga sebagian dan berjalan di latar belakang. Hal ini dapat meningkatkan konsumsi baterai Anda secara signifikan.</string>
+
+    <string name="aod_status_active">AOD Aktif</string>
+    <string name="aod_status_inactive">AOD Tidak Aktif</string>
+
+    <string name="aod_service_notification_title">Always On Display</string>
+    <string name="aod_service_notification_text">Menunggu perangkat terkunci…</string>
+    <string name="aod_service_channel">Layanan Latar Belakang AOD</string>
+
+    <string name="optional_permission">Opsional</string>
+
+    <string name="aod_clock_styles">Gaya Jam</string>
+    <string name="aod_clock_color">Warna Jam</string>
+    <string name="aod_battery_styles">Gaya Baterai</string>
+    <string name="aod_battery_color">Warna Baterai</string>
+    <string name="aod_show_wattage">Tampilkan Daya Pengisian</string>
+
+    <string name="aod_clock_style_digital_glow_cyan">Digital Neon</string>
+    <string name="aod_clock_style_glow_rose">Cahaya Mawar</string>
+    <string name="aod_clock_style_digital_amber">Digital Retro</string>
+    <string name="aod_clock_style_matrix">Matrix</string>
+    <string name="aod_clock_style_minimal_dot">Titik Minimal</string>
+    <string name="aod_clock_style_dual_tone">Dua Nada</string>
+
+    <string name="aod_battery_style_horizontal_classic">Horizontal Klasik</string>
+    <string name="aod_battery_style_vertical_classic">Vertikal Klasik</string>
+    <string name="aod_battery_style_minimal_bar">Bilah Minimal</string>
+    <string name="aod_battery_style_circular">Melingkar</string>
+    <string name="aod_battery_style_dotted">Bertitik</string>
+    <string name="aod_battery_style_pill">Pil</string>
+    <string name="aod_battery_style_neon_outline">Garis Tepi Neon</string>
+    <string name="aod_battery_style_segmented">Tersegmentasi</string>
+    <string name="aod_battery_style_leaf">Daun</string>
+    <string name="aod_battery_style_text_only">Teks Saja</string>
+
+    <string name="aod_dialog_close">Tutup</string>
+
+    <string name="aod_run_as_foreground_service">Jalankan di Latar Depan</string>
+    <string name="aod_run_as_foreground_service_desc">Jaga layanan tetap berjalan dengan andal dengan menjalankannya sebagai layanan latar depan dengan notifikasi tetap.</string>
+
+    <string name="amoled_tint_section_title">Nuansa Piksel &amp; Pelemahan Putih</string>
+    <string name="amoled_tint_switch_title">Aktifkan Nuansa Warna</string>
+    <string name="amoled_tint_switch_desc">Melemahkan cahaya putih dan biru yang tajam dari piksel yang tidak tertutup untuk perlindungan ekstra.</string>
+    <string name="amoled_tint_preset_amber">Amber Hangat</string>
+    <string name="amoled_tint_preset_red">Merah Tua</string>
+    <string name="amoled_tint_preset_sepia">Sepia / Kertas</string>
+    <string name="amoled_tint_preset_dimmer">Peredup</string>
+    <string name="amoled_tint_preset_custom">Kustom</string>
+    <string name="amoled_tint_intensity">Intensitas Nuansa</string>
+    <string name="amoled_tint_custom_color_title">Pilih Warna Kustom</string>
+    <string name="amoled_preset_colors">Warna Preset</string>
+    <string name="hex_color_label">Hex (#RRGGBB)</string>
+    <string name="tile_camera_access">Akses Kamera</string>
+    <string name="tile_microphone_access">Akses Mikrofon</string>
+    <string name="sensor_privacy_requires_android_12">Fitur ini memerlukan Android 12 atau lebih baru.</string>
+
+    <string name="execution_mode">Mode Eksekusi Perintah</string>
+    <string name="mode_shizuku">Shizuku</string>
+    <string name="mode_swiftsense">SwiftSense</string>
+    <string name="adb_not_connected">Debugging Nirkabel belum terhubung</string>
+    <string name="adb_connected">Debugging Nirkabel terhubung (%d)</string>
+    <string name="adb_dialog_title">Pengaturan Debugging Nirkabel</string>
+    <string name="adb_action_connect">Hubungkan</string>
+    <string name="adb_action_disconnect">Putuskan</string>
+    <string name="adb_open_dev_options">Buka Opsi Pengembang</string>
+    <string name="adb_status_pairing">Memasangkan perangkat…</string>
+    <string name="adb_status_connecting">Menghubungkan…</string>
+    <string name="adb_status_paired">Pemasangan berhasil!</string>
+    <string name="adb_status_connected">Berhasil terhubung!</string>
+    <string name="adb_status_disconnected">Terputus</string>
+    <string name="adb_notification_channel_name">Pemasangan Debugging Nirkabel</string>
+    <string name="adb_notification_channel_desc">Notifikasi untuk pemasangan dan koneksi debugging nirkabel</string>
+    <string name="adb_notif_searching_title">Mencari Debugging Nirkabel…</string>
+    <string name="adb_notif_searching_text">Ketuk \"Pasangkan perangkat dengan kode pemasangan\" di Opsi Pengembang</string>
+    <string name="adb_notif_found_title">Layanan Pemasangan Ditemukan</string>
+    <string name="adb_notif_found_text">Masukkan kode pemasangan 6 digit</string>
+    <string name="adb_notif_input_code_label">Kode Pemasangan</string>
+    <string name="adb_notif_action_submit">Pasangkan</string>
+    <string name="adb_notif_action_cancel">Batal</string>
+    <string name="adb_notif_pairing_title">Memasangkan dengan Debugging Nirkabel…</string>
+    <string name="adb_notif_paired_title">Dipasangkan &amp; Menghubungkan…</string>
+    <string name="adb_notif_connected_title">Debugging Nirkabel Terhubung</string>
+    <string name="adb_notif_connected_text">SwiftSense siap menjalankan perintah.</string>
+    <string name="adb_notif_failed_title">Pemasangan Gagal</string>
+    <string name="adb_auto_pairing_help">SwiftSense akan menampilkan notifikasi saat menemukan dialog pemasangan di Opsi Pengembang. Anda dapat memasukkan kode langsung dari panel notifikasi.</string>
+    <string name="adb_connection_header">Debugging Nirkabel</string>
+    <string name="adb_auto_pairing_step1">1. Ketuk \"Buka Opsi Pengembang\".</string>
+    <string name="adb_auto_pairing_step2">2. Aktifkan \"Debugging Nirkabel\" dan ketuk \"Pasangkan perangkat dengan kode pemasangan\".</string>
+    <string name="adb_auto_pairing_step3">3. Buka panel notifikasi dan masukkan kode pemasangan 6 digit.</string>
+    <string name="swiftsense_service_not_running">Layanan SwiftSense tidak sedang berjalan</string>
+    <string name="swiftsense_service_not_running_desc">Mulai layanan di pengaturan atau pasangkan perangkat untuk mengeksekusi perintah</string>
+    <string name="adb_service_title">Layanan SwiftSense</string>
+    <string name="adb_service_running">Layanan sedang berjalan</string>
+    <string name="adb_service_action_start">Mulai Layanan</string>
+    <string name="adb_service_stop_title">Hentikan Layanan</string>
+    <string name="adb_service_stop_message">Apakah Anda yakin ingin menghentikan layanan daemon latar belakang SwiftSense?</string>
+    <string name="adb_service_stop_confirm">Hentikan</string>
+    <string name="adb_service_stop_failed">Gagal menghentikan layanan</string>
+    <string name="adb_service_auto_start">Mulai Otomatis Layanan</string>
+    <string name="adb_service_auto_start_desc">Mulai layanan SwiftSense secara otomatis saat aplikasi dibuka</string>
+    <string name="adb_enter_connect_port">Masukkan Port Debugging Nirkabel</string>
+    <string name="adb_enter_connect_port_desc">Masukkan port koneksi 5 digit yang ditampilkan di bawah Debugging Nirkabel di Opsi Pengembang.</string>
+    <string name="adb_port_label">Port (mis. 37000)</string>
+    <string name="action_start_service">Mulai Layanan</string>
+    <string name="adb_repair_pairing">Pasangkan Lagi</string>
+    <string name="action_grant_permission">Berikan Izin</string>
+
+    <string name="feature_apk_installer">Pemasang APK / XAPK</string>
+    <string name="feature_apk_installer_desc">Pasang APK, XAPK, dan paket terpisah langsung ke perangkat Anda melalui ADB.</string>
+    <string name="apk_select_file">Pilih File Paket</string>
+    <string name="apk_select_file_desc">Pilih file .apk, .xapk, .apks, atau .apkm dari perangkat Anda untuk dipasang.</string>
+    <string name="apk_select_button">Pilih File</string>
+    <string name="apk_parsing">Menganalisis file paket…</string>
+    <string name="apk_parse_error">Tidak dapat mengurai file paket</string>
+    <string name="apk_invalid_format">Format file tidak valid. File yang dipilih bukan paket APK atau XAPK yang valid.</string>
+    <string name="apk_invalid_package">Paket rusak atau tidak valid. Tidak ditemukan metadata paket Android yang valid.</string>
+    <string name="apk_package_type_split">Paket Terpisah (%1$d APK)</string>
+    <string name="apk_package_type_single">APK Standar</string>
+    <string name="apk_package_obb_badge">+ Data OBB</string>
+    <string name="apk_reinstall_option">Pasang ulang di atas aplikasi yang ada (-r)</string>
+    <string name="apk_reinstall_desc">Pertahankan data aplikasi yang ada selama pemasangan</string>
+    <string name="apk_downgrade_option">Izinkan penurunan versi (-d)</string>
+    <string name="apk_downgrade_desc">Izinkan pemasangan versi yang lebih lama di atas versi yang lebih baru</string>
+    <string name="apk_bypass_sdk_option">Lewati blokir target SDK</string>
+    <string name="apk_bypass_sdk_desc">Lewati pembatasan pemasangan target SDK rendah pada Android 14+</string>
+    <string name="apk_grant_perms_option">Berikan semua izin runtime (-g)</string>
+    <string name="apk_grant_perms_desc">Berikan semua izin yang diminta secara otomatis</string>
+    <string name="apk_action_install">Pasang melalui ADB</string>
+    <string name="apk_installing">Memasang Paket…</string>
+    <string name="apk_install_step_copy">Menyiapkan file paket ke shell ADB…</string>
+    <string name="apk_install_step_exec">Menjalankan pemasangan manajer paket…</string>
+    <string name="apk_install_success_title">Pemasangan Berhasil</string>
+    <string name="apk_install_success_desc">Aplikasi telah berhasil dipasang.</string>
+    <string name="apk_action_open_app">Buka Aplikasi</string>
+    <string name="apk_action_install_another">Pilih File Lain</string>
+    <string name="apk_install_failed_title">Pemasangan Gagal</string>
+    <string name="apk_action_retry">Coba Lagi</string>
+    <string name="apk_service_not_ready_warning">Layanan ADB atau Shizuku harus berjalan untuk memasang paket.</string>
+    <string name="apk_file_size">Ukuran File: %1$s</string>
+    <string name="apk_target_sdk">Target SDK: %1$d</string>
+    <string name="apk_min_sdk">Min SDK: %1$d</string>
+    <string name="apk_version">Versi: %1$s (%2$d)</string>
+    <string name="apk_package">Paket: %1$s</string>
+    <string name="apk_status_new">Aplikasi Baru</string>
+    <string name="apk_status_update">Pembaruan (Terpasang: %1$s)</string>
+    <string name="apk_status_downgrade">Penurunan Versi (Terpasang: %1$s)</string>
+    <string name="apk_status_same">Sudah Terpasang (%1$s)</string>
+    <string name="apk_signature_match">Kecocokan Tanda Tangan Terverifikasi</string>
+    <string name="apk_signature_mismatch">Tanda Tangan Tidak Cocok</string>
+    <string name="apk_signature_sha256">Sertifikat SHA-256: %1$s</string>
+    <string name="apk_permissions_title">Izin yang Diminta (%1$d)</string>
+    <string name="apk_view_permissions">Lihat Izin</string>
+    <string name="apk_test_only_option">Izinkan build uji (-t)</string>
+    <string name="apk_test_only_desc">Izinkan pemasangan paket bertanda khusus uji coba</string>
+    <string name="apk_skip_verification_option">Lewati verifikasi</string>
+    <string name="apk_skip_verification_desc">Lewati pemeriksaan verifikasi Play Protect</string>
+    <string name="apk_history_title">Riwayat Pemasangan</string>
+    <string name="apk_history_empty">Belum ada paket yang dipasang</string>
+    <string name="apk_history_clear">Hapus Riwayat</string>
+    <string name="apk_batch_title">Pemasangan Batch (%1$d / %2$d)</string>
+    <string name="apk_user_profile_option">Pasang untuk Semua Pengguna</string>
+    <string name="apk_user_profile_desc">Pasang paket di semua profil pengguna</string>
+    <string name="apk_warn_grant_perms_title">Risiko Malware: Berikan Izin Otomatis</string>
+    <string name="apk_warn_grant_perms_message">Memberikan semua izin runtime secara otomatis memungkinkan aplikasi mengakses sumber daya perangkat sensitif (kamera, mikrofon, lokasi, penyimpanan, kontak) tanpa meminta persetujuan Anda. Jika APK ini berisi malware atau spyware, data pribadi Anda dapat terancam.</string>
+    <string name="apk_warn_skip_verification_title">Risiko Keamanan: Lewati Verifikasi</string>
+    <string name="apk_warn_skip_verification_message">Melewati verifikasi akan menonaktifkan pemeriksaan keamanan sistem dan Play Protect sebelum pemasangan. Aplikasi berbahaya, yang dimodifikasi, atau jahat dapat terpasang tanpa terdeteksi.</string>
+    <string name="apk_action_accept_risk">Terima Risiko &amp; Aktifkan</string>
+    <string name="common_close">Tutup</string>
+    <string name="updates_screen_title">Rilis &amp; Pembaruan</string>
+    <string name="updates_current_version">Versi Saat Ini</string>
+    <string name="updates_latest_badge">Terbaru</string>
+    <string name="updates_prerelease_badge">Pra-rilis</string>
+    <string name="updates_loading">Memeriksa rilis…</string>
+    <string name="updates_empty">Tidak ada rilis ditemukan.</string>
+    <string name="updates_error">Gagal mengambil rilis: %1$s</string>
+    <string name="updates_retry">Coba Lagi</string>
+    <string name="updates_action_download_apk">Unduh APK (%1$s)</string>
+    <string name="updates_action_downloading">Mengunduh… %%%1$d</string>
+    <string name="updates_action_install">Pasang</string>
+    <string name="updates_action_view_github">Lihat di GitHub</string>
+    <string name="updates_release_notes">Catatan Rilis</string>
+    <string name="updates_no_release_notes">Tidak ada catatan rilis yang disediakan.</string>
+    <string name="updates_no_apk">Tidak ada aset APK yang ditemukan untuk rilis ini.</string>
+    <string name="updates_download_started">Pengunduhan APK dimulai</string>
+    <string name="updates_download_failed">Pengunduhan gagal: %1$s</string>
+    <string name="execution_service_not_ready">Layanan eksekusi perintah belum siap.</string>
+    <string name="execution_service_not_ready_desc">Silakan mulai layanan SwiftSense atau otorisasi Shizuku untuk melanjutkan.</string>
+    <string name="execution_failed">Gagal mengeksekusi perintah: %1$s</string>
+    <string name="feature_turbo_downloader">Pengunduh Turbo</string>
+    <string name="feature_turbo_downloader_desc">Pengunduh paralel multi-segmen yang dirancang untuk pengambilan file dan media yang dipercepat.</string>
+    <string name="downloader_url_hint">Masukkan URL file atau video…</string>
+    <string name="downloader_threads">Koneksi Paralel</string>
+    <string name="downloader_threads_desc">Bagi file menjadi beberapa aliran paralel untuk memaksimalkan efisiensi bandwidth (4, 8, 16).</string>
+    <string name="downloader_action_download">Unduh</string>
+    <string name="downloader_status_connecting">Menghubungkan…</string>
+    <string name="downloader_status_downloading">Mengunduh</string>
+    <string name="downloader_status_paused">Dijeda</string>
+    <string name="downloader_status_completed">Selesai</string>
+    <string name="downloader_status_failed">Gagal</string>
+    <string name="downloader_action_pause">Jeda</string>
+    <string name="downloader_action_resume">Lanjutkan</string>
+    <string name="downloader_action_cancel">Batal</string>
+    <string name="downloader_action_open">Buka File</string>
+    <string name="downloader_action_install_apk">Pasang melalui SwiftSense</string>
+    <string name="downloader_notification_channel">Unduhan Turbo</string>
+    <string name="downloader_notification_channel_desc">Notifikasi untuk pengunduhan file paralel yang aktif</string>
+    <string name="downloader_active_downloads">Unduhan Aktif</string>
+    <string name="downloader_completed_downloads">Unduhan Selesai</string>
+    <string name="downloader_no_downloads">Tidak ada unduhan aktif.</string>
+    <string name="downloader_segments_label">Segmen (%1$d)</string>
+    <string name="downloader_threads_count">%1$d Utas</string>
+    <string name="downloader_cat_video">Video</string>
+    <string name="downloader_cat_audio">Audio</string>
+    <string name="downloader_cat_apk">APK</string>
+    <string name="downloader_cat_archive">Arsip</string>
+    <string name="downloader_cat_document">Dokumen</string>
+    <string name="downloader_cat_file">File</string>
+    <string name="installer_dialog_prompt_install">Apakah Anda ingin memasang aplikasi ini?</string>
+    <string name="installer_dialog_prompt_update">Apakah Anda ingin memasang pembaruan untuk aplikasi yang sudah ada ini? Data Anda yang ada tidak akan hilang.</string>
+    <string name="installer_dialog_prompt_downgrade">Anda mencoba memasang versi yang lebih lama dari aplikasi ini. Memasang versi yang lebih lama dapat menyebabkan hilangnya data aplikasi atau crash. Apakah Anda ingin melanjutkan?</string>
+    <string name="installer_dialog_prompt_reinstall">Apakah Anda ingin memasang ulang aplikasi ini?</string>
+    <string name="installer_dialog_action_update">Perbarui</string>
+    <string name="installer_dialog_action_downgrade">Turunkan Versi</string>
+    <string name="installer_dialog_action_reinstall">Pasang Ulang</string>
+    <string name="installer_dialog_action_install">Pasang</string>
+    <string name="installer_dialog_staging">Menyiapkan aplikasi…</string>
+    <string name="installer_dialog_installing">Memasang…</string>
+    <string name="installer_dialog_installed">Aplikasi terpasang.</string>
+    <string name="installer_dialog_not_installed">Aplikasi tidak terpasang.</string>
+    <string name="installer_dialog_action_done">Selesai</string>
+    <string name="installer_dialog_action_open">Buka</string>
+    <string name="installer_dialog_action_cancel">Batal</string>
+    <string name="installer_dialog_cert_mismatch_warning">Ketidakcocokan tanda tangan terdeteksi. Sertifikat paket tidak cocok dengan versi yang saat ini terpasang. Aplikasi yang ada harus dicopot pemasangannya terlebih dahulu.</string>
+    <string name="installer_dialog_version_transition">%1$s → %2$s</string>
+    <string name="installer_dialog_advanced_options">Opsi Lanjutan</string>
+    <string name="adb_err_already_exists">Aplikasi dengan nama paket ini sudah terpasang.</string>
+    <string name="adb_err_invalid_apk">File paket tidak valid atau rusak.</string>
+    <string name="adb_err_invalid_uri">Lokasi file paket atau URI tidak valid.</string>
+    <string name="adb_err_insufficient_storage">Ruang penyimpanan kosong tidak cukup untuk memasang aplikasi.</string>
+    <string name="adb_err_duplicate_package">Paket dengan nama ini sudah ada dengan konfigurasi yang bertentangan.</string>
+    <string name="adb_err_no_shared_user">ID pengguna bersama yang diminta tidak ada di perangkat ini.</string>
+    <string name="adb_err_update_incompatible">Pembaruan tidak kompatibel dengan versi yang saat ini terpasang karena tanda tangan berbeda. Silakan copot aplikasi yang ada terlebih dahulu.</string>
+    <string name="adb_err_shared_user_incompatible">ID pengguna bersama paket tidak kompatibel dengan versi yang terpasang.</string>
+    <string name="adb_err_missing_shared_library">Pustaka sistem bersama yang diperlukan tidak ada di perangkat ini.</string>
+    <string name="adb_err_replace_couldnt_delete">Aplikasi yang ada tidak dapat dihapus untuk menyelesaikan pembaruan.</string>
+    <string name="adb_err_dexopt">Gagal mengoptimalkan file bytecode/dex. Penyimpanan tidak mencukupi atau bytecode tidak valid.</string>
+    <string name="adb_err_older_sdk">Paket memerlukan versi Android yang lebih lama dan tidak kompatibel dengan sistem ini.</string>
+    <string name="adb_err_newer_sdk">Paket memerlukan versi Android yang lebih baru daripada yang didukung perangkat Anda.</string>
+    <string name="adb_err_conflicting_provider">Content Provider yang dideklarasikan dalam aplikasi ini bertentangan dengan aplikasi yang sudah terpasang.</string>
+    <string name="adb_err_test_only">Paket ini ditandai sebagai build uji coba. Aktifkan tanda khusus uji coba untuk memasang.</string>
+    <string name="adb_err_cpu_abi_incompatible">Aplikasi tidak kompatibel dengan arsitektur prosesor perangkat Anda (CPU ABI).</string>
+    <string name="adb_err_missing_feature">Perangkat Anda tidak memiliki fitur perangkat keras yang diperlukan oleh aplikasi ini.</string>
+    <string name="adb_err_container_error">Terjadi kesalahan penyimpanan kontainer aman selama pemasangan.</string>
+    <string name="adb_err_invalid_install_location">Lokasi pemasangan yang ditentukan tidak valid.</string>
+    <string name="adb_err_media_unavailable">Media penyimpanan target saat ini tidak tersedia.</string>
+    <string name="adb_err_verification_timeout">Waktu verifikasi paket habis.</string>
+    <string name="adb_err_verification_failure">Verifikasi paket gagal atau diblokir oleh Play Protect.</string>
+    <string name="adb_err_package_changed">Konten paket berubah secara tiba-tiba selama pemasangan.</string>
+    <string name="adb_err_uid_changed">ID pengguna (UID) yang ditetapkan berubah secara tiba-tiba.</string>
+    <string name="adb_err_version_downgrade">Tidak dapat menurunkan versi aplikasi ke versi yang lebih lama. Sideloading versi yang lebih lama tanpa izin penurunan versi diblokir.</string>
+    <string name="adb_err_permission_model_downgrade">Tidak dapat menurunkan model izin aplikasi ini.</string>
+    <string name="adb_err_session_invalid">Sesi pemasangan tidak valid atau telah kedaluwarsa.</string>
+    <string name="adb_err_parse_not_apk">File yang ditentukan bukan arsip APK Android yang valid.</string>
+    <string name="adb_err_parse_bad_manifest">AndroidManifest.xml di dalam paket rusak atau tidak dapat dibaca.</string>
+    <string name="adb_err_parse_unexpected_exception">Terjadi kesalahan parser yang tidak terduga saat memeriksa paket.</string>
+    <string name="adb_err_parse_no_certificates">Paket tidak ditandatangani atau tidak berisi sertifikat yang valid.</string>
+    <string name="adb_err_parse_inconsistent_certificates">Paket berisi tanda tangan yang tidak konsisten di seluruh file.</string>
+    <string name="adb_err_parse_certificate_encoding">Pengodean sertifikat penandatanganan tidak valid.</string>
+    <string name="adb_err_parse_bad_package_name">Nama paket yang ditentukan dalam manifes tidak valid.</string>
+    <string name="adb_err_parse_bad_shared_user_id">ID pengguna bersama yang ditentukan dalam manifes tidak valid.</string>
+    <string name="adb_err_parse_manifest_malformed">Format manifes paket rusak.</string>
+    <string name="adb_err_parse_manifest_empty">File manifes paket kosong.</string>
+    <string name="adb_err_duplicate_permission">Paket mencoba mendeklarasikan izin yang sudah ditentukan oleh aplikasi lain.</string>
+    <string name="adb_err_user_restricted">Pemasangan dibatasi untuk pengguna ini oleh kebijakan perangkat atau kontrol orang tua.</string>
+    <string name="adb_err_internal_error">Terjadi kesalahan internal manajer paket sistem.</string>
+    <string name="adb_err_aborted">Pemasangan dihentikan atau dibatalkan.</string>
+    <string name="adb_err_bad_signature">Tanda tangan paket rusak atau tidak valid.</string>
+
+    <string name="risk_dialog_dont_show_again">Jangan tampilkan peringatan ini lagi</string>
+    <string name="risk_dialog_accept_responsibility">Saya memahami risikonya dan bertanggung jawab penuh</string>
+    <string name="risk_dialog_continue">Lanjutkan</string>
+    <string name="risk_dialog_go_back">Kembali</string>
+    <string name="app_manager_disclaimer_title">Peringatan Modifikasi Aplikasi Sistem</string>
+    <string name="app_manager_disclaimer_desc">Menonaktifkan aplikasi atau layanan sistem yang penting dapat menyebabkan bootloop permanen dan membuat perangkat Anda tidak dapat digunakan. Dalam kasus yang parah, satu-satunya perbaikan mungkin adalah reset pabrik penuh. Lanjutkan hanya jika Anda mengetahui fungsi setiap paket.</string>
+    <string name="app_stopper_disclaimer_title">Peringatan Proses Latar Belakang</string>
+    <string name="app_stopper_disclaimer_desc">Menghentikan paksa aplikasi sistem yang penting dapat menyebabkan perangkat Anda macet, crash, atau tidak responsif sementara (biasanya teratasi dengan memulai ulang perangkat). Pilih aplikasi target dengan hati-hati.</string>
+
+    <string name="uad_risk_recommended">Aman</string>
+    <string name="uad_risk_advanced">Lanjutan</string>
+    <string name="uad_risk_expert">Ahli</string>
+    <string name="uad_risk_unsafe">Tidak Aman</string>
+    <string name="uad_section_title">Keamanan Penghapusan UAD</string>
+    <string name="uad_category_label">Kategori: %1$s</string>
+    <string name="uad_dependencies_label">Dependensi</string>
+    <string name="uad_needed_by_label">Dibutuhkan oleh</string>
+    <string name="uad_unsafe_warning">Paket penting: Menonaktifkan atau menghapus paket ini dapat merusak sistem atau menyebabkan bootloop.</string>
+    <string name="uad_sync_menu">Perbarui Daftar Risiko UAD</string>
+    <string name="uad_sync_success">Basis data risiko UAD diperbarui (%1$d paket)</string>
+    <string name="uad_sync_failed">Gagal memperbarui basis data risiko UAD</string>
+
+    <string name="accessibility_disclosure_title">Pengungkapan Layanan Aksesibilitas</string>
+    <string name="accessibility_disclosure_amoled">SwiftSense menggunakan API AccessibilityService Android semata-mata untuk menggambar hamparan visual anti-burn-in di atas bilah sistem (bilah status dan bilah navigasi) guna membantu mengurangi burn-in layar dan ketegangan mata.</string>
+    <string name="accessibility_disclosure_aod">SwiftSense menggunakan API AccessibilityService Android semata-mata untuk menampilkan hamparan layar kunci Always-On Display yang dapat disesuaikan dengan status waktu dan baterai.</string>
+    <string name="accessibility_disclosure_privacy">Tidak ada data pribadi, konten layar, kata sandi, atau ketukan tombol yang pernah dibaca, dikumpulkan, disimpan, atau dibagikan.</string>
+    <string name="accessibility_disclosure_accept">Terima &amp; Lanjutkan</string>
+
+    <string name="about_legal_header">Tentang &amp; Hukum</string>
+    <string name="privacy_policy_option">Kebijakan Privasi</string>
+    <string name="privacy_policy_desc">Pelajari bagaimana SwiftSense melindungi privasi Anda</string>
+    <string name="terms_of_service_option">Ketentuan Layanan</string>
+    <string name="terms_of_service_desc">Tinjau ketentuan sumber terbuka dan panduan penggunaan</string>
+    <string name="open_source_option">Sumber Terbuka (GitHub)</string>
+    <string name="open_source_desc">Periksa kode sumber GNU GPLv3 di GitHub</string>
+    <string name="battery_opt_warning_title">Optimasi Baterai Aktif</string>
+    <string name="battery_opt_warning_desc">Layanan latar belakang seperti Optimasi Sensor dapat dinonaktifkan atau dihentikan oleh Android setelah beberapa saat. Ketuk untuk meninjau pengaturan baterai.</string>
+
+    <string name="feature_command_executor">Pelaksana Perintah</string>
+    <string name="feature_command_executor_desc">Jalankan perintah shell manual melalui Shizuku atau ADB dan periksa log waktu nyata.</string>
+    <string name="command_executor_hint">Masukkan perintah shell...</string>
+    <string name="command_executor_no_output">(tidak ada output)</string>
+    <string name="command_executor_empty_title">Konsol Shell Siap</string>
+    <string name="command_executor_empty_desc">Ketik perintah di bawah atau ketuk chip preset untuk mengeksekusi dan melihat log.</string>
+    <string name="command_executor_disclaimer_title">Peringatan Eksekusi Shell</string>
+    <string name="command_executor_disclaimer_desc">Menjalankan perintah shell dengan hak akses Shizuku atau ADB dapat mengubah pengaturan sistem, menghapus data, atau menyebabkan ketidakstabilan perangkat jika digunakan secara tidak tepat. Lanjutkan hanya jika Anda memahami perintah yang Anda jalankan.</string>
+
+    <string name="downloader_http_blocked_title">HTTP Tidak Terenkripsi Diblokir</string>
+    <string name="downloader_http_blocked_desc">Mengunduh file melalui HTTP tidak terenkripsi (http://) dinonaktifkan di versi Play Store demi keamanan Anda. Silakan gunakan tautan HTTPS (https://).</string>
+    <string name="downloader_http_warning_title">Peringatan HTTP Tidak Terenkripsi</string>
+    <string name="downloader_http_warning_desc">Tautan ini menggunakan HTTP tidak terenkripsi (http://). File yang diunduh tanpa enkripsi dapat disadap atau disisipi malware selama transfer. Apakah Anda tetap ingin melanjutkan?</string>
+    <string name="downloader_http_continue">Tetap Unduh</string>
+
+    <string name="feature_help_content_description">Bantuan fitur</string>
+    <string name="feature_help_got_it">Mengerti</string>
+
+    <string name="help_boost_sensors">Tujuan:\nSwiftSense dapat meningkatkan sensor terpilih hingga 200+ Hz tergantung kecepatan yang Anda pilih (kecepatan standar Android sekitar 50–60 Hz). Hal ini membuat pelacakan gerakan jauh lebih responsif dan membantu mengurangi jeda giroskop—sangat bagus untuk game yang menggunakan bidikan giroskop. Fitur ini bekerja langsung melalui layanan latar belakang SwiftSense tanpa memerlukan Shizuku atau Layanan SwiftSense.\n\nCara Menggunakan:\n• Aktifkan sensor yang didukung perangkat Anda (seperti Giroskop, Akselerometer, Medan Magnet, Vektor Rotasi, Gravitasi, atau Akselerasi Linear).\n• Pilih Kecepatan Optimasi (Sangat Lambat, Lambat, Sedang, Cepat, atau Maks). Saat Maks dipilih dengan Mode Tanpa Jeda aktif, aplikasi meminta laju tertinggi yang diizinkan perangkat keras Anda.\n• Secara opsional, aktifkan Monitor Frekuensi Langsung untuk melihat kecepatan Hz waktu nyata dan nilai pergerakan sensor.\n• Mulai atau hentikan optimasi kapan saja dari sakelar utama, notifikasi, atau ubin Pengaturan Cepat.\n\nPerlu Diketahui:\n• Kecepatan yang lebih tinggi menjaga perangkat lebih aktif, sehingga meningkatkan penggunaan baterai dan prosesor—matikan saat tidak bermain game atau tidak diperlukan.\n• Mengecualikan SwiftSense dari optimasi baterai membantu menjaga layanan tetap berjalan dengan andal di latar belakang.</string>
+
+    <string name="help_app_stopper">Tujuan:\nMenghentikan aplikasi pengguna atau sistem di latar belakang yang diam-diam menggunakan memori, daya prosesor, dan baterai. Bekerja melalui Shizuku atau Layanan SwiftSense, memungkinkan Anda membersihkan sekali dengan satu ketukan atau secara otomatis pada interval yang ditetapkan.\n\nCara Menggunakan:\n• Pilih Mode Penghentian: Henti Paksa menutup aplikasi sepenuhnya, sedangkan Henti Sederhana mengakhiri tugas latar belakang.\n• Jika perangkat Anda memiliki beberapa pengguna atau profil kerja, ganti profil dari ikon profil di kanan atas.\n• Cari atau filter aplikasi (Semua, Pengguna, Sistem, Dipilih) atau ketuk Pilih Semua.\n• Ketuk Hentikan Sekarang di bagian bawah untuk penghentian instan, atau pilih Interval Pengulangan (3 detik hingga 5 menit) dan nyalakan layanan latar belakang melalui sakelar utama atau ubin Pengaturan Cepat.\n\nPerlu Diketahui:\n• Memerlukan Shizuku atau koneksi Layanan SwiftSense yang aktif.\n• Menghentikan aplikasi sistem penting dapat menyebabkan macet sementara (SwiftSense dan Shizuku dilindungi secara otomatis).\n• Aplikasi yang dihentikan tidak akan mengirim notifikasi sampai Anda membukanya lagi atau sistem memulainya ulang.</string>
+
+    <string name="help_cache_cleaner">Tujuan:\nMembersihkan file cache sementara yang menumpuk oleh aplikasi di seluruh perangkat Anda melalui Shizuku atau Layanan SwiftSense, dengan cepat membebaskan ruang penyimpanan.\n\nCara Menggunakan:\n• Pastikan Shizuku atau Layanan SwiftSense terhubung, lalu ketuk Bersihkan Cache.\n• Tunggu sejenak hingga pembersihan selesai; ruang penyimpanan yang dibebaskan (dalam MB) akan muncul di layar.\n\nPerlu Diketahui:\n• Memerlukan Shizuku atau koneksi Layanan SwiftSense yang aktif.\n• File pribadi, pengaturan aplikasi, dan login akun Anda tidak pernah disentuh—hanya file cache sementara yang dihapus.\n• Aplikasi mungkin membutuhkan waktu sesaat lebih lama saat pertama kali dibuka kembali sambil memuat ulang gambar sementara.</string>
+
+    <string name="help_screen_resolution">Tujuan:\nMemungkinkan Anda mengubah resolusi layar dan penskalaan tampilan (DPI) melalui Shizuku atau Layanan SwiftSense. Menurunkan resolusi dapat mengurangi beban grafis untuk performa bermain game yang lebih mulus, sementara menyesuaikan DPI memungkinkan lebih banyak konten muat di layar.\n\nCara Menggunakan:\n• Periksa ukuran tampilan perangkat keras saat ini dan asli Anda di bagian atas (ketuk tombol segarkan di kanan atas kapan saja).\n• Dengan Pertahankan Rasio Aspek aktif, memasukkan Lebar atau Tinggi saja secara otomatis menyesuaikan sisi lainnya dan DPI agar sesuai dengan layar Anda; matikan untuk memasukkan angka kustom secara bebas.\n• Simpan konfigurasi yang Anda sukai dengan Simpan Paket dan muat nanti dari Paket Resolusi.\n• Mengetuk Terapkan memulai hitung mundur keamanan 10 detik—ketuk Pertahankan Perubahan untuk mengonfirmasi, atau tunggu jika ada yang terlihat salah.\n\nPerlu Diketahui:\n• Memerlukan Shizuku atau koneksi Layanan SwiftSense yang aktif.\n• Angka yang ekstrem atau tidak cocok dapat membuat tombol sulit dibaca; jika itu terjadi, cukup tunggu 10 detik dan pengaturan layar asli Anda akan pulih secara otomatis.</string>
+
+    <string name="help_amoled_protect">Tujuan:\nMenempatkan lapisan pelindung halus yang ramah sentuhan di atas layar AMOLED/OLED untuk membantu mengurangi burn-in dan keausan tidak merata yang disebabkan oleh ikon statis, bilah status, bilah navigasi, atau kontrol game yang berada di satu tempat terlalu lama.\n\nCara Menggunakan:\n• Nyalakan sakelar utama dan aktifkan Layanan Aksesibilitas SwiftSense (pada build non-Play-Store, Shizuku atau Layanan SwiftSense dapat mengaktifkannya secara otomatis).\n• Pilih Efek Filter (Matriks Catur, Titik Mikro, Berlian PenTile, Inversi Dinamis, Perisai Subpiksel Biru, Noise Dinamis, atau Pergeseran Piksel), Durasi Siklus (10d hingga 5m), Mode Penyegaran (Halus atau Lompat), Kepadatan Piksel, dan Opasitas.\n• Secara opsional, aktifkan Nuansa Piksel &amp; Pelemahan Putih untuk filter warna hangat (Amber, Merah, Sepia, Peredup, atau warna kustom).\n• Atur Area Aktif ke Layar Penuh, Bilah Status, Bilah Navigasi, atau Kustom (menutupi bagian atas dan bawah sambil menyisakan jendela jernih di tengah dengan rasio aspek preset).\n\nPerlu Diketahui:\n• Memerlukan izin Layanan Aksesibilitas.\n• Siklus yang sangat cepat atau mode penyegaran Halus terus-menerus menganimasikan hamparan, yang dapat menggunakan lebih banyak baterai dan menyebabkan ketegangan mata.</string>
+
+    <string name="help_always_on_display">Tujuan:\nMenampilkan Always-On Display yang dapat disesuaikan dengan jam, tanggal, tingkat baterai, dan kecepatan pengisian opsional (watt) saat layar terkunci—ideal jika ponsel Anda tidak memiliki AOD bawaan atau Anda menginginkan lebih banyak gaya.\n\nCara Menggunakan:\n• Aktifkan AOD dari sakelar utama atau ubin Pengaturan Cepat dan izinkan akses Layanan Aksesibilitas (build non-Play-Store dapat mengaktifkannya secara otomatis melalui Shizuku atau Layanan SwiftSense).\n• Pilih dari 10 gaya jam, 10 gaya baterai, font, warna kustom, serta kecerahan Otomatis atau Manual (10%–100%).\n• Pilih apa yang tampil di layar: Jam, Tanggal, Baterai, dan Daya Pengisian.\n• Aktifkan Perlindungan Burn-in AMOLED (Lompat Acak setiap 10–30d atau gerakan Pantulan DVD, plus perputaran warna RGB opsional).\n• Sesuaikan opsi Perilaku seperti pemicu bangun/kunci, ketuk dua kali atau tombol daya untuk menutup, stabilitas notifikasi tetap, dan pengatur waktu mati otomatis (Tidak Pernah, 30d, atau 1m).\n\nPerlu Diketahui:\n• Memerlukan akses Layanan Aksesibilitas dan menjaga layar tetap terjaga alih-alih menggunakan mode layar tidur perangkat keras, sehingga penggunaan baterai akan lebih tinggi.\n• Pada layar AMOLED area hitam murni tetap mati, sedangkan layar LCD menjaga lampu latar tetap menyala dan lebih cepat menguras baterai; Pantulan DVD juga menggunakan lebih banyak baterai dibandingkan Lompat Acak.</string>
+
+    <string name="help_screen_recorder">Tujuan:\nMerekam layar Anda dalam kualitas tinggi langsung ke video MP4 di folder Movies/SwiftSense Anda, dengan kualitas video yang dapat disesuaikan dan perekaman audio internal perangkat.\n\nCara Menggunakan:\n• Pilih Resolusi Video (1080p, 720p, atau 480p), Laju Bingkai (15–60 FPS), Bitrate (2–15 Mbps), Orientasi (Otomatis, Potret, atau Lanskap), dan Format Video (Otomatis, H.264 standar, atau H.265 efisiensi tinggi jika didukung).\n• Di bawah Audio, pilih Dinonaktifkan atau Audio Internal (merekam suara media dan game di dalam aplikasi) beserta kualitas suara (Rendah, Sedang, atau Tinggi).\n• Ketuk tombol rekam atau ubin Pengaturan Cepat dan izinkan tangkapan layar. Saat notifikasi siap muncul, ketuk Mulai di notifikasi untuk mulai, dan gunakan Jeda/Lanjutkan atau Hentikan di sana.\n\nPerlu Diketahui:\n• Memerlukan izin perekaman layar (ditambah izin notifikasi dan audio).\n• Laju bingkai, bitrate lebih tinggi, dan H.265 meningkatkan beban prosesor, panas, dan ukuran file.\n• Aplikasi yang dilindungi hak cipta mungkin menampilkan layar hitam dalam rekaman, dan beberapa aplikasi memblokir perekaman audio internal.</string>
+
+    <string name="help_app_manager">Tujuan:\nMemungkinkan Anda memeriksa aplikasi pengguna dan sistem yang terpasang, melihat peringkat keamanan komunitas (UAD-NG) sebelum mengubah aplikasi sistem, serta menonaktifkan atau mengaktifkan kembali aplikasi satu per satu atau dalam daftar kustom melalui Shizuku atau Layanan SwiftSense.\n\nTips Bermain Game:\nJika ponsel Anda melambat saat bermain game, Anda dapat memasukkan aplikasi latar belakang yang berat ke dalam daftar kustom dan menonaktifkannya tepat sebelum bermain untuk membantu meningkatkan FPS dalam game. Saat selesai bermain, ketuk Aktifkan untuk mengembalikannya seperti semula—menonaktifkan aplikasi tidak pernah menghapus data atau login Anda.\n\nCara Menggunakan:\n• Cari atau filter aplikasi (Semua, Pengguna, Sistem, Nonaktif, Aktif) dan ganti profil pengguna dari ikon profil di kanan atas jika ponsel Anda memiliki beberapa profil.\n• Ketuk aplikasi untuk menambah atau menghapusnya dari daftar aktif Anda; tekan dan tahan aplikasi untuk melihat versi, peringkat keamanan, deskripsi, dan opsi untuk membuka, mengelola, atau mengalihkannya.\n• Gunakan menu kanan atas untuk membuat daftar kustom, Impor/Ekspor daftar sebagai teks, memperbarui peringkat keamanan secara daring, atau membuka Pemasang APK.\n• Gunakan Aktifkan / Nonaktifkan di bagian bawah untuk memperbarui setiap aplikasi dalam daftar aktif Anda sekaligus.\n\nPerlu Diketahui:\n• Memerlukan Shizuku atau koneksi Layanan SwiftSense yang aktif.\n• Menonaktifkan aplikasi sistem penting yang ditandai Ahli atau Tidak Aman dapat mencegah perangkat Anda menyala dengan benar—selalu periksa info keamanan terlebih dahulu.</string>
+
+    <string name="help_apk_installer">Tujuan:\nMemasang file .apk standar serta bundel aplikasi multi-bagian (.apks, .xapk, .apkm) dan data OBB melalui Shizuku atau Layanan SwiftSense, dengan pemasangan batch multi-file dan pelacakan riwayat.\n\nCara Menggunakan:\n• Pilih satu atau beberapa file pemasang (memilih beberapa akan membuka antrean batch langkah demi langkah) atau buka file paket langsung dari pengelola file Anda.\n• Sebelum memasang, periksa detail aplikasi: apakah itu Pemasangan Baru, Pembaruan, atau Penurunan Versi, apakah tanda tangan aplikasi cocok, izin yang diminta, serta konten split/OBB.\n• Sesuaikan pengaturan opsional jika perlu (Pasang Ulang, Izinkan Penurunan Versi, Lewati Blokir Aplikasi Lama, Izinkan Build Uji, Pasang untuk Semua Pengguna, Berikan Izin, atau Lewati Verifikasi), lalu ketuk Pasang.\n• Lihat 50 pemasangan terakhir dan pesan kesalahan apa pun dari ikon riwayat di kanan atas.\n\nPerlu Diketahui:\n• Memerlukan Shizuku atau koneksi Layanan SwiftSense yang aktif.\n• Ketidakcocokan tanda tangan atau penurunan versi dapat menyebabkan kegagalan atau hilangnya data aplikasi.\n• Opsi seperti Berikan Izin dan Lewati Verifikasi mematikan pemeriksaan keamanan bawaan—hanya gunakan untuk aplikasi dari sumber yang sepenuhnya Anda percayai.</string>
+
+    <string name="help_turbo_downloader">Tujuan:\nMempercepat pengunduhan dengan membagi file ke beberapa koneksi paralel (4, 8, atau 16 aliran) dan menampilkan kemajuan langsung untuk setiap bagian.\n\nCara Menggunakan:\n• Tempel tautan unduhan langsung, pilih jumlah Koneksi Paralel (4, 8, atau 16), lalu ketuk Unduh.\n• File disimpan otomatis ke folder Downloads/SwiftSense Anda dan terus mengunduh dengan andal di latar belakang.\n• Jeda, lanjutkan, atau batalkan unduhan aktif dari kartu atau notifikasi; unduhan APK yang selesai juga menyertakan tombol Pasang cepat.\n\nPerlu Diketahui:\n• Jika server tidak mendukung pengunduhan terpisah, ukuran file tidak diketahui, atau file berukuran di bawah 1 MB, file otomatis diunduh sebagai satu aliran normal.\n• Tautan http:// yang tidak terenkripsi tidak aman: tautan ini diblokir di versi Play Store dan meminta konfirmasi Anda di versi standar.\n• Daftar tugas aktif disimpan selama aplikasi terbuka; menutup paksa aplikasi akan menghapus daftar saat ini.</string>
+
+    <string name="help_system_tables">Tujuan:\nMemungkinkan Anda menelusuri dan mengedit pengaturan Android tersembunyi di tabel System, Secure, dan Global melalui Shizuku atau Layanan SwiftSense, serta mengelompokkan beberapa penyesuaian ke dalam makro sekali ketuk atau yang diterapkan otomatis.\n\nCara Menggunakan:\n• Di tab Makro, ketuk + untuk membuat makro dengan saran pengaturan langsung, nilai asli, dan nilai target, lalu gunakan Terapkan atau Kembalikan kapan saja pada kartu makro.\n• Untuk Terapkan Otomatis Latar Belakang, pilih makro, pilih interval (0,5d hingga 5d), dan aktifkan Status Layanan agar SwiftSense menerapkan ulang pengaturan tersebut secara otomatis.\n• Di tab Penampil Tabel, beralihlah di antara tabel System, Secure, dan Global, cari pengaturan apa pun, dan ketuk untuk mengubah nilainya. Anda juga dapat Mengimpor atau Mengekspor makro dari menu kanan atas.\n\nPerlu Diketahui:\n• Memerlukan Shizuku atau koneksi Layanan SwiftSense yang aktif.\n• Mengubah pengaturan sistem yang tidak Anda yakini dapat menyebabkan perilaku perangkat yang tidak terduga.\n• Interval penerapan otomatis yang sangat cepat (seperti 0,5 detik) menjalankan perintah terus-menerus di latar belakang dan meningkatkan penggunaan baterai.</string>
+
+    <string name="help_command_executor">Tujuan:\nMemungkinkan Anda menjalankan perintah shell secara langsung dengan akses Shizuku atau Layanan SwiftSense serta melihat output langsung dan waktu jalan setiap perintah.\n\nCara Menggunakan:\n• Baca dan terima peringatan keamanan, lalu ketik perintah di bawah atau ketuk chip saran cepat untuk menjalankannya.\n• Ketuk perintah sebelumnya mana pun di log untuk menyalinnya kembali ke kotak input, pilih teks output secara langsung, atau gunakan tombol salin dan hapus.\n\nPerlu Diketahui:\n• Memerlukan Shizuku atau koneksi Layanan SwiftSense yang aktif.\n• Menjalankan perintah dengan akses tingkat tinggi dapat mengubah pengaturan sistem secara permanen atau menghapus data—hanya jalankan perintah yang benar-benar Anda pahami.\n• Setiap perintah berjalan sendiri dengan batas waktu 30 detik; perintah interaktif yang menunggu input pengguna tidak didukung, dan log akan terhapus saat Anda meninggalkan halaman ini.</string>
+
+    <string name="app_manager_unsafe_disable_title">Peringatan Aplikasi Berisiko</string>
+    <string name="app_manager_unsafe_disable_desc">Aplikasi ini ditandai sebagai Ahli atau Tidak Aman. Menonaktifkan aplikasi sistem penting dapat menyebabkan ketidakstabilan perangkat atau mencegah perangkat Anda melakukan boot dengan benar. Apakah Anda yakin ingin menonaktifkannya?</string>
+    <string name="app_manager_unsafe_disable_batch_desc">Pilihan Anda mencakup %1$d aplikasi yang ditandai sebagai Ahli atau Tidak Aman. Menonaktifkan aplikasi sistem penting dapat menyebabkan ketidakstabilan perangkat atau mencegah perangkat Anda melakukan boot dengan benar. Apakah Anda yakin ingin melanjutkan?</string>
+</resources>

@@ -78,6 +78,11 @@
     <string name="search_settings">Search settings</string>
     <string name="lang_en">English</string>
     <string name="lang_tr">Türkçe</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_pt_br">Português (Brasil)</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_in">Bahasa Indonesia</string>
+    <string name="lang_de">Deutsch</string>
 
     <string name="status_on">ON</string>
     <string name="status_off">OFF</string>
@@ -878,4 +883,8 @@
     <string name="help_system_tables">Purpose:\nLets you browse and edit hidden Android System, Secure, and Global settings via Shizuku or the SwiftSense Service, and group multiple tweaks into one-tap or auto-applied macros.\n\nHow to Use:\n• In the Macros tab, tap + to create a macro with live setting suggestions, original values, and target values, then use Apply or Revert anytime on the macro card.\n• For Background Auto-Apply, pick a macro, choose an interval (0.5s to 5s), and turn on Service Status so SwiftSense reapplies those settings automatically.\n• In the Table Viewer tab, switch between System, Secure, and Global tables, search for any setting, and tap it to change its value. You can also Import or Export macros from the top-right menu.\n\nGood to Know:\n• Requires Shizuku or an active SwiftSense Service connection.\n• Changing system settings you are unsure about can cause unexpected device behavior.\n• Very fast auto-apply intervals (such as 0.5 seconds) run commands continuously in the background and increase battery usage.</string>
 
     <string name="help_command_executor">Purpose:\nLets you run shell commands directly with Shizuku or SwiftSense Service access and view each command\'s live output and run time.\n\nHow to Use:\n• Read and accept the safety warning, then type a command below or tap a quick suggestion chip to run it.\n• Tap any previous command in the log to copy it back into the input box, select output text directly, or use the copy and clear buttons.\n\nGood to Know:\n• Requires Shizuku or an active SwiftSense Service connection.\n• Running commands with elevated access can permanently change system settings or remove data—only run commands you clearly understand.\n• Each command runs on its own with a 30-second time limit; interactive commands that wait for user input are not supported, and logs clear when you leave this page.</string>
+
+    <string name="app_manager_unsafe_disable_title">Risky App Warning</string>
+    <string name="app_manager_unsafe_disable_desc">This app is marked as Expert or Unsafe. Disabling critical system apps may cause device instability or prevent your device from booting properly. Are you sure you want to disable it?</string>
+    <string name="app_manager_unsafe_disable_batch_desc">Your selection includes %1$d app(s) marked as Expert or Unsafe. Disabling critical system apps may cause device instability or prevent your device from booting properly. Are you sure you want to continue?</string>
 </resources>

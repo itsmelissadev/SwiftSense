@@ -61,6 +61,7 @@ import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveDialogButton
 import io.github.itsmelissadev.swiftsense.BuildConfig
 import io.github.itsmelissadev.swiftsense.R
 import io.github.itsmelissadev.swiftsense.data.PreferenceManager
+import io.github.itsmelissadev.swiftsense.utils.LocaleUtils
 import io.github.itsmelissadev.swiftsense.ui.components.AdbConnectionDialog
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveCardGroup
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveHeader
@@ -84,6 +85,8 @@ fun SettingsScreen(
     val themeAccentColor by preferenceManager.themeAccentColor.collectAsState(initial = "pistachio")
     val language by preferenceManager.language.collectAsState(initial = "system")
     val shellMode by preferenceManager.shellMode.collectAsState()
+    val supportedLocales = remember { LocaleUtils.getSupportedLocales(context) }
+    val languageOptions = listOf("system" to stringResource(R.string.theme_system)) + supportedLocales
 
     var showThemeDialog by remember { mutableStateOf(false) }
     var showAccentDialog by remember { mutableStateOf(false) }
@@ -202,11 +205,8 @@ fun SettingsScreen(
                     item {
                         ExpressivePreferenceItem(
                             title = stringResource(R.string.language_option),
-                            description = when (language) {
-                                "tr" -> stringResource(R.string.lang_tr)
-                                "en" -> stringResource(R.string.lang_en)
-                                else -> stringResource(R.string.theme_system)
-                            },
+                            description = languageOptions.firstOrNull { it.first == language }?.second
+                                ?: stringResource(R.string.theme_system),
                             icon = Icons.Rounded.Language,
                             badgeColors = ExpressivePalette.OrangeLight,
                             onClick = { showLanguageDialog = true }
@@ -498,11 +498,7 @@ fun SettingsScreen(
     if (showLanguageDialog) {
         ExpressiveSelectionDialog(
             title = stringResource(R.string.language_option),
-            options = listOf(
-                "system" to stringResource(R.string.theme_system),
-                "en" to stringResource(R.string.lang_en),
-                "tr" to stringResource(R.string.lang_tr)
-            ),
+            options = languageOptions,
             selected = language,
             onSelectedChange = { lang ->
                 scope.launch { preferenceManager.setLanguage(lang) }

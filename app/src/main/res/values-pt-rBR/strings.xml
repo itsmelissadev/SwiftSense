@@ -1,0 +1,890 @@
+<resources>
+    <string name="app_name">SwiftSense</string>
+    <string name="onboarding_title_1">Privacidade em Primeiro Lugar</string>
+    <string name="onboarding_desc_1">O SwiftSense é de código aberto sob a licença GNU GPLv3. Sem anúncios, sem rastreadores, e suas preferências permanecem estritamente no seu dispositivo.</string>
+    <string name="onboarding_p1_item1_title">Zero Telemetria</string>
+    <string name="onboarding_p1_item1_desc">Sem SDKs de análise, redes de anúncios ou contas de usuário.</string>
+    <string name="onboarding_p1_item2_title">Armazenamento Local</string>
+    <string name="onboarding_p1_item2_desc">Todas as configurações, macros e listas de apps permanecem no dispositivo.</string>
+    <string name="onboarding_p1_item3_title">Código Auditável</string>
+    <string name="onboarding_p1_item3_desc">Código transparente e aberto à revisão da comunidade.</string>
+
+    <string name="onboarding_title_2">Tela &amp; Sensores</string>
+    <string name="onboarding_desc_2">Libere as taxas máximas dos sensores de hardware e proteja seu painel AMOLED contra burn-in.</string>
+    <string name="onboarding_p2_item1_title">Otimização de Sensores</string>
+    <string name="onboarding_p2_item1_desc">Frequência máxima do giroscópio e acelerômetro em Hz com monitoramento ao vivo.</string>
+    <string name="onboarding_p2_item2_title">AMOLED &amp; AOD</string>
+    <string name="onboarding_p2_item2_desc">Malhas de proteção de subpixels, deslocamento de pixels e AOD personalizado.</string>
+    <string name="onboarding_p2_item3_title">Resolução &amp; DPI</string>
+    <string name="onboarding_p2_item3_desc">Predefinições de tela personalizadas com reversão automática de segurança.</string>
+
+    <string name="onboarding_title_3">Sistema &amp; Apps</string>
+    <string name="onboarding_desc_3">Assuma o controle de pacotes instalados, processos em segundo plano e tabelas do sistema.</string>
+    <string name="onboarding_p3_item1_title">Gerenciador de Apps &amp; UAD</string>
+    <string name="onboarding_p3_item1_desc">Inspecione apps do sistema com classificações de segurança UAD-NG.</string>
+    <string name="onboarding_p3_item2_title">Encerrador em Segundo Plano</string>
+    <string name="onboarding_p3_item2_desc">Force a parada de apps selecionados manualmente ou de forma agendada.</string>
+    <string name="onboarding_p3_item3_title">Gravador &amp; Privacidade</string>
+    <string name="onboarding_p3_item3_desc">Gravação de tela com áudio interno e blocos de câmera/microfone.</string>
+
+    <string name="onboarding_title_4">Execução sem Root</string>
+    <string name="onboarding_desc_4">Sem necessidade de root. Escolha o backend privilegiado adequado à sua configuração nas Configurações.</string>
+    <string name="onboarding_p4_item1_title">Serviço Shizuku</string>
+    <string name="onboarding_p4_item1_desc">Execução rápida baseada em binder com autorização em um toque.</string>
+    <string name="onboarding_p4_item2_title">ADB Sem Fio Integrado</string>
+    <string name="onboarding_p4_item2_desc">Pareie diretamente no dispositivo sem precisar de um segundo app.</string>
+    <string name="onboarding_p4_item3_title">Alterne Quando Quiser</string>
+    <string name="onboarding_p4_item3_desc">Mude o modo de execução sempre que quiser nas Configurações.</string>
+    <string name="get_started">Começar</string>
+    <string name="next">Próximo</string>
+    <string name="skip">Pular</string>
+
+    <string name="permission_title">Permissões Necessárias</string>
+    <string name="permission_desc">As seguintes permissões são necessárias para que o aplicativo e seus serviços em segundo plano funcionem corretamente.</string>
+    <string name="notification_permission">Permissão de Notificação</string>
+    <string name="notification_permission_desc">Necessária para manter os serviços em segundo plano ininterruptos e exibir atualizações de status em tempo real.</string>
+    <string name="battery_permission">Configurações de Bateria</string>
+    <string name="battery_permission_desc">Opcional. Se a otimização de bateria permanecer ativa, serviços em segundo plano como a Otimização de Sensores podem ser encerrados pelo sistema após algum tempo.</string>
+    <string name="allow">Permitir</string>
+    <string name="granted">Concedida</string>
+
+    <string name="tab_status">Status</string>
+    <string name="tab_sensors">Sensores</string>
+    <string name="start_service">Iniciar</string>
+    <string name="stop_service">Parar</string>
+    <string name="status_running">Ativo</string>
+    <string name="status_stopped">Parado</string>
+
+    <string name="settings_title">Configurações</string>
+    <string name="appearance_header">Aparência</string>
+    <string name="language_header">Idioma</string>
+    <string name="system_header">Sistema</string>
+    <string name="check_updates_option">Verificar Atualizações</string>
+    <string name="check_updates_desc">Veja lançamentos e baixe o APK mais recente</string>
+    <string name="theme_option">Tema</string>
+    <string name="language_option">Idioma do App</string>
+    <string name="theme_system">Padrão do Sistema</string>
+    <string name="theme_light">Tema Claro</string>
+    <string name="theme_dark">Tema Escuro</string>
+    <string name="dynamic_color_option">Cor Dinâmica</string>
+    <string name="dynamic_color_desc">Usar cores baseadas no papel de parede (Android 12+)</string>
+    <string name="accent_color_option">Cor de Destaque</string>
+    <string name="accent_color_desc">Escolher tom de tema personalizado</string>
+    <string name="color_pistachio">Verde Pistache</string>
+    <string name="color_ocean">Azul Oceano</string>
+    <string name="color_violet">Roxo Violeta</string>
+    <string name="color_amber">Laranja Âmbar</string>
+    <string name="color_rose">Rosa Rosê</string>
+    <string name="search_settings">Pesquisar configurações</string>
+    <string name="lang_en">English</string>
+    <string name="lang_tr">Türkçe</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_pt_br">Português (Brasil)</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_in">Bahasa Indonesia</string>
+    <string name="lang_de">Deutsch</string>
+
+    <string name="status_on">LIGADO</string>
+    <string name="status_off">DESLIGADO</string>
+
+    <string name="live_hz_label">Atual: %d Hz</string>
+    <string name="notification_title">SwiftSense em Execução</string>
+    <string name="notification_text">As otimizações do sistema estão ativas no momento.</string>
+    <string name="notification_channel_service">Informações do Serviço</string>
+    <string name="notification_channel_optimization">Motor de Otimização</string>
+
+    <string name="advanced_header">Avançado</string>
+    <string name="show_live_hz_option">Monitor de Frequência ao Vivo</string>
+    <string name="show_live_hz_desc">Exibe a taxa de amostragem em tempo real (Hz) de cada sensor.</string>
+    <string name="sensor_fastest_mode_option">Modo Atraso Zero</string>
+    <string name="sensor_fastest_mode_desc">Ignora os limites nominais de hardware para solicitar atraso zero (FASTEST) visando a maior frequência possível.</string>
+
+    <string name="sensor_gyroscope">Giroscópio</string>
+    <string name="sensor_gyroscope_uncalibrated">Giroscópio Não Calibrado</string>
+    <string name="sensor_accelerometer">Acelerômetro</string>
+    <string name="sensor_magnetic_field">Campo Magnético</string>
+    <string name="sensor_rotation_vector">Vetor de Rotação</string>
+    <string name="sensor_gravity">Gravidade</string>
+    <string name="sensor_linear_acceleration">Aceleração Linear</string>
+    <string name="sensor_unknown">Sensor Desconhecido</string>
+
+    <string name="category_performance">Desempenho &amp; Otimização</string>
+    <string name="category_display">Tela &amp; Exibição</string>
+    <string name="category_apps_packages">Apps &amp; Gerenciamento de Pacotes</string>
+    <string name="category_system_tweaks">Sistema &amp; Automação</string>
+    <string name="feature_boost_sensors">Otimização de Sensores</string>
+    <string name="feature_boost_sensors_desc">Melhora a precisão processando dados dos sensores em taxas mais altas.</string>
+    <string name="sensor_speed">Velocidade de Otimização</string>
+    <string name="sensor_speed_desc">Velocidades mais altas oferecem melhor resposta, mas aumentam o consumo de bateria.</string>
+    <string name="speed_very_slow">Muito Lenta</string>
+    <string name="speed_slow">Lenta</string>
+    <string name="speed_medium">Média</string>
+    <string name="speed_fast">Rápida</string>
+    <string name="speed_max">Máxima</string>
+
+    <string name="category_tools">Ferramentas do Sistema</string>
+    <string name="feature_app_manager">Gerenciador de Apps</string>
+    <string name="feature_app_manager_desc">Visualize, ative ou desative aplicativos do sistema e instalados pelo usuário.</string>
+    <string name="feature_screen_resolution">Resolução da Tela</string>
+    <string name="feature_screen_resolution_desc">Ajuste a resolução e a densidade de exibição do seu dispositivo.</string>
+    <string name="feature_system_tables">Macros de Tabelas do Sistema</string>
+    <string name="feature_system_tables_desc">Visualize e modifique tabelas de configurações do sistema Android com macros.</string>
+
+    <string name="shizuku_not_installed">Shizuku não está instalado</string>
+    <string name="shizuku_not_running">Shizuku não está em execução</string>
+    <string name="shizuku_not_authorized">Shizuku não está autorizado</string>
+    <string name="shizuku_authorized">Shizuku está autorizado</string>
+
+    <string name="menu_import_export">Importar ou Exportar</string>
+    <string name="import_title">Importar Pacotes</string>
+    <string name="export_title">Exportar Pacotes</string>
+    <string name="import_hint">Digite os nomes dos pacotes, um por linha…</string>
+    <string name="action_import">Importar</string>
+    <string name="action_export">Exportar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Salvar</string>
+    <string name="toast_import_success">%d itens adicionados à lista.</string>
+    <string name="search_apps">Pesquisar apps…</string>
+
+    <string name="action_enable">Ativar</string>
+    <string name="action_disable">Desativar</string>
+    <string name="action_enabling">Atualizando…</string>
+    <string name="action_disabling">Atualizando…</string>
+    <string name="toast_process_complete">%d apps atualizados com sucesso.</string>
+    <string name="app_type_system">Sistema</string>
+    <string name="app_type_user">Usuário</string>
+    <string name="app_status_enabled">Ativado</string>
+    <string name="app_status_disabled">Desativado</string>
+    <string name="installed_apps">Apps Instalados</string>
+    <string name="common_selected">Selecionados</string>
+
+    <string name="app_manager_warning_title">Aviso Importante</string>
+    <string name="app_manager_warning_text">Tenha cuidado ao desativar apps do sistema. Desativar um pacote crítico do sistema pode causar instabilidade no dispositivo.</string>
+
+    <string name="filter_all">Todos</string>
+    <string name="filter_user">Usuário</string>
+    <string name="filter_system">Sistema</string>
+    <string name="filter_disabled">Desativados</string>
+    <string name="filter_enabled">Ativados</string>
+
+    <string name="custom_lists">Listas Personalizadas</string>
+    <string name="active_list">Lista Ativa</string>
+    <string name="default_list_name">Lista Padrão</string>
+    <string name="create_list">Criar Lista</string>
+    <string name="new_list">Nova Lista</string>
+    <string name="rename_list">Renomear Lista</string>
+    <string name="delete_list">Excluir Lista</string>
+    <string name="list_name">Nome da Lista</string>
+    <string name="toast_list_created">Lista criada com sucesso.</string>
+    <string name="toast_list_deleted">Lista excluída.</string>
+    <string name="toast_list_renamed">Lista renomeada.</string>
+    <string name="confirm_delete_list_title">Excluir Lista</string>
+    <string name="confirm_delete_list_desc">Tem certeza de que deseja excluir esta lista?</string>
+    <string name="select_all">Selecionar Tudo</string>
+    <string name="deselect_all">Desmarcar Tudo</string>
+
+    <string name="app_details">Detalhes do App</string>
+    <string name="open_app">Abrir App</string>
+    <string name="app_settings">Informações do App</string>
+    <string name="version_info">Versão %1$s (%2$d)</string>
+    <string name="target_sdk_info">SDK de Destino %d</string>
+    <string name="min_sdk_info">SDK Mínimo %d</string>
+
+    <string name="user_profile_title">Perfil de Usuário</string>
+    <string name="user_profile_main">Perfil Principal</string>
+    <string name="user_profile_secondary">Perfil %d</string>
+    <string name="user_profile_current_tag">(Atual)</string>
+    <string name="user_profile_dual_app">Dual Apps</string>
+    <string name="user_profile_second_space">Segundo Espaço</string>
+    <string name="select_user_profile">Selecionar Perfil</string>
+    <string name="copied_to_clipboard">Copiado para a área de transferência</string>
+    <string name="add_to_list">Adicionar à Lista</string>
+    <string name="remove_from_list">Remover da Lista</string>
+    <string name="toast_app_status_updated">Status do app atualizado com sucesso.</string>
+    <string name="toast_error_occurred">Ocorreu um erro.</string>
+
+    <string name="resolution_width">Largura</string>
+    <string name="resolution_height">Altura</string>
+    <string name="resolution_dpi">DPI (Densidade)</string>
+    <string name="maintain_aspect_ratio">Manter Proporção</string>
+    <string name="free_adjustment">Ajuste Livre</string>
+    <string name="current_resolution">Atual: %1$d x %2$d, %3$d DPI</string>
+    <string name="physical_resolution">Física: %1$d x %2$d, %3$d DPI</string>
+    <string name="display_info">Informações da Tela</string>
+    <string name="display_current">Resolução Atual</string>
+    <string name="display_physical">Resolução Física</string>
+    <string name="ratio_locked">Bloqueada</string>
+    <string name="ratio_unlocked">Desbloqueada</string>
+    <string name="resolution_settings">Configurações de Resolução</string>
+    <string name="action_apply">Aplicar</string>
+    <string name="action_reset">Restaurar Padrão</string>
+    <string name="shizuku_required_desc">Este recurso requer permissão do Shizuku para modificar configurações no nível do sistema.</string>
+    <string name="toast_resolution_applied">Resolução atualizada com sucesso.</string>
+    <string name="toast_invalid_input">Por favor, insira valores válidos.</string>
+
+    <string name="confirm_resolution_title">Confirmar Configurações de Tela</string>
+    <string name="confirm_resolution_desc">As configurações de tela foram atualizadas. Revertendo para as configurações anteriores em %d segundos se não houver confirmação.</string>
+    <string name="action_keep_changes">Manter Alterações</string>
+    <string name="action_revert">Reverter</string>
+
+    <string name="resolution_plans">Planos de Resolução</string>
+    <string name="add_plan">Adicionar Plano</string>
+    <string name="plan_name">Nome do Plano</string>
+    <string name="save_plan">Salvar Plano</string>
+    <string name="no_plans">Nenhum plano salvo ainda.</string>
+    <string name="toast_plan_saved">Plano salvo com sucesso.</string>
+    <string name="toast_plan_deleted">Plano excluído.</string>
+    <string name="action_delete">Excluir</string>
+
+    <string name="aod_overlay_permission_warning_title">Permissão Necessária</string>
+    <string name="aod_overlay_permission_warning_desc">O Always On Display requer a permissão \"Sobrepor a outros apps\" para exibir informações na tela de bloqueio.</string>
+    <string name="aod_dismiss_power_button">Fechar com Botão Liga/Desliga</string>
+    <string name="aod_dismiss_double_tap">Fechar com Toque Duplo</string>
+    <string name="aod_grant_permission">Conceder Permissão</string>
+
+    <string name="feature_app_stopper">Encerrador em Segundo Plano</string>
+    <string name="feature_app_stopper_desc">Feche aplicativos em segundo plano para liberar memória e reduzir o uso da CPU.</string>
+    <string name="stopper_service_title">Serviço do Encerrador em Segundo Plano</string>
+    <string name="stopper_service_desc">Encerra continuamente os aplicativos em segundo plano selecionados em intervalos definidos.</string>
+    <string name="stopper_service_running">Serviço em execução (%1$d apps, intervalo de %2$ds)</string>
+    <string name="stopper_service_stopped">Serviço parado</string>
+    <string name="stopper_interval">Intervalo de Verificação</string>
+    <string name="interval_3s">3 Segundos (Rápido)</string>
+    <string name="stopper_notif_title">Encerrador em Segundo Plano Ativo</string>
+    <string name="stopper_notif_desc">Monitorando %1$d apps (intervalo de %2$ds)</string>
+    <string name="stopper_notif_channel">Serviço do Encerrador em Segundo Plano</string>
+    <string name="feature_cache_cleaner">Limpador de Cache</string>
+    <string name="feature_cache_cleaner_desc">Limpe o cache do sistema e de apps para liberar espaço de armazenamento.</string>
+
+    <string name="stop_now">Encerrar Apps</string>
+    <string name="clean_now">Limpar Cache</string>
+    <string name="closing_apps">Fechando apps em segundo plano…</string>
+    <string name="clearing_cache">Limpando cache do sistema…</string>
+    <string name="optimization_complete">Processo Concluído</string>
+    <string name="apps_closed">%d apps fechados.</string>
+    <string name="freed_space">%d MB de espaço de armazenamento limpos</string>
+
+    <string name="stop_mode">Modo de Parada</string>
+    <string name="mode_simple">Parada Simples</string>
+    <string name="mode_force">Forçar Parada</string>
+    <string name="selected_count">%d apps selecionados</string>
+    <string name="no_apps_found">Nenhum app encontrado.</string>
+
+    <string name="table_system">System</string>
+    <string name="table_secure">Secure</string>
+    <string name="table_global">Global</string>
+    <string name="add_macro">Adicionar Macro</string>
+    <string name="edit_macro">Editar Macro</string>
+    <string name="macro_name">Nome do Macro</string>
+    <string name="setting_key">Chave da Configuração</string>
+    <string name="default_value">Valor Padrão</string>
+    <string name="target_value">Valor Alvo</string>
+    <string name="action_revert_macro">Reverter</string>
+    <string name="toast_macro_applied">Macro aplicado.</string>
+    <string name="toast_macro_reverted">Macro revertido.</string>
+    <string name="macros">Macros</string>
+    <string name="no_macros">Nenhum macro criado ainda.</string>
+    <string name="edit_setting">Editar Configuração</string>
+    <string name="new_value">Novo Valor</string>
+    <string name="toast_setting_updated">Configuração atualizada com sucesso.</string>
+
+    <string name="tab_viewer">Visualizador de Tabelas</string>
+    <string name="select_table">Selecionar Tabela</string>
+    <string name="search_table">Pesquisar na tabela…</string>
+    <string name="app_version">Versão %1$s (%2$d)</string>
+    <string name="swift_settings">Configurações Rápidas</string>
+    <string name="add_new_setting">Adicionar Nova Configuração</string>
+    <string name="settings">Configurações</string>
+
+    <string name="import_macros">Importar Macros</string>
+    <string name="export_macros">Exportar Macros</string>
+    <string name="import_json_hint">Cole o JSON dos macros aqui…</string>
+    <string name="copy_to_clipboard">Copiar para Área de Transferência</string>
+    <string name="toast_copied">Copiado para a área de transferência.</string>
+    <string name="toast_import_invalid">Formato JSON inválido.</string>
+    <string name="delete_macro_title">Excluir Macro</string>
+    <string name="delete_macro_confirm">Tem certeza de que deseja excluir \"%1$s\"?</string>
+    <string name="duplicate_macro">Duplicar</string>
+    <string name="macro_copy_suffix">%1$s (Cópia)</string>
+    <string name="toast_macro_duplicated">Macro duplicado.</string>
+    <string name="macro_settings_count">%1$d Configurações</string>
+    <string name="macro_setting_format">%1$s: %2$s \u2192 %3$s</string>
+
+    <string name="feature_amoled_protect">Proteção de Tela AMOLED</string>
+    <string name="feature_amoled_protect_desc">Previne o burn-in da tela difundindo elementos estáticos com um filtro de pixels em sobreposição.</string>
+    <string name="service_status">Status do Serviço</string>
+    <string name="open_accessibility_settings">Abrir Configurações de Acessibilidade</string>
+    <string name="amoled_protect_service_desc">Aplica uma malha de pixels em sobreposição para evitar burn-in, prolongando a vida útil de telas AMOLED.</string>
+    <string name="filter_intensity">Intensidade do Filtro</string>
+    <string name="amoled_on">Proteção Ativa</string>
+    <string name="amoled_off">Proteção Desativada</string>
+    <string name="amoled_filter_settings">Configurações do Filtro</string>
+
+    <string name="amoled_filter_type">Efeito do Filtro</string>
+    <string name="amoled_filter_checker_grid">Matriz Quadriculada</string>
+    <string name="amoled_filter_dots">Micropontos</string>
+    <string name="amoled_filter_pentile">Diamante PenTile</string>
+    <string name="amoled_filter_inversion">Inversão Dinâmica</string>
+    <string name="amoled_filter_blue_shield">Escudo de Subpixel Azul</string>
+    <string name="amoled_filter_noise">Ruído Dinâmico</string>
+    <string name="amoled_filter_pixel_shift">Deslocamento de Pixels</string>
+
+    <string name="amoled_pixel_density">Densidade de Pixels</string>
+    <string name="amoled_pixel_density_desc">Controla o tamanho e a quantidade de pixels do filtro. Densidade maior significa mais pixels menores.</string>
+    <string name="amoled_density_low">Baixa</string>
+    <string name="amoled_density_high">Alta</string>
+
+    <string name="amoled_filter_opacity">Opacidade do Filtro</string>
+    <string name="amoled_filter_opacity_desc">Controla a transparência da sobreposição do filtro.</string>
+
+    <string name="amoled_cycle_duration">Duração do Ciclo</string>
+    <string name="amoled_cycle_duration_desc">Duração de um ciclo completo de deslocamento do filtro.</string>
+
+    <string name="amoled_refresh_mode">Modo de Atualização</string>
+    <string name="amoled_mode_smooth">Suave</string>
+    <string name="amoled_mode_jump">Salto</string>
+    <string name="amoled_mode_smooth_desc">O filtro se move de forma contínua e suave em um loop diagonal com base na duração.</string>
+    <string name="amoled_mode_jump_desc">O filtro permanece estático e muda para uma nova posição ao final de cada intervalo.</string>
+
+    <string name="amoled_service_name">SwiftSense: Proteção de Tela AMOLED</string>
+    <string name="amoled_service_description">Este serviço aplica uma sobreposição protetora de pixels para evitar burn-in em telas AMOLED. Ele não coleta, armazena ou transmite dados pessoais nem conteúdo da tela.</string>
+
+    <string name="amoled_health_warning_title">Recomendação de Uso</string>
+    <string name="amoled_health_warning_desc">Movimentos rápidos do filtro (menos de 1 minuto) ou densidade de pixels muito alta podem causar fadiga ocular ou desconforto durante o uso prolongado. Recomenda-se duração de 1 minuto ou mais.</string>
+    <string name="amoled_health_warning_dismiss">Não mostrar novamente</string>
+
+    <string name="amoled_duration_10s">10s</string>
+    <string name="amoled_duration_30s">30s</string>
+    <string name="amoled_duration_1m">1m</string>
+    <string name="amoled_duration_2m">2m</string>
+    <string name="amoled_duration_3m">3m</string>
+    <string name="amoled_duration_4m">4m</string>
+    <string name="amoled_duration_5m">5m</string>
+    <string name="amoled_duration_10m">10m</string>
+
+    <string name="amoled_shift_speed">Velocidade de Deslocamento</string>
+    <string name="amoled_shift_speed_desc">Frequência com que o padrão do filtro muda de posição para evitar burn-in.</string>
+
+    <string name="amoled_active_regions">Regiões Ativas</string>
+    <string name="amoled_active_regions_desc">Escolha quais áreas da tela o filtro deve cobrir.</string>
+    <string name="amoled_region_fullscreen">Tela Cheia</string>
+    <string name="amoled_region_statusbar">Barra de Status</string>
+    <string name="amoled_region_navbar">Barra de Navegação</string>
+    <string name="amoled_region_custom">Personalizado</string>
+    <string name="amoled_custom_settings">Configurações de Região Personalizada</string>
+    <string name="amoled_custom_gap_height">Altura da Janela Livre</string>
+    <string name="amoled_custom_gap_desc">Altura da janela desprotegida para conteúdo de vídeo ou mídia.</string>
+    <string name="amoled_custom_position">Posição Vertical</string>
+    <string name="amoled_custom_position_desc">Posição vertical central da janela livre na tela.</string>
+    <string name="amoled_custom_preview">Pré-visualização da Área Personalizada</string>
+    <string name="amoled_custom_video_area">Vídeo / Área Livre</string>
+    <string name="amoled_custom_protected_area">Camada Protegida</string>
+    <string name="amoled_aspect_ratio">Proporção</string>
+    <string name="amoled_aspect_ratio_custom">Personalizada</string>
+    <string name="amoled_aspect_ratio_16_9">16:9</string>
+    <string name="amoled_aspect_ratio_18_9">18:9</string>
+    <string name="amoled_aspect_ratio_21_9">21:9</string>
+    <string name="amoled_aspect_ratio_4_3">4:3</string>
+    <string name="amoled_aspect_ratio_1_1">1:1</string>
+    <string name="status_locked">BLOQUEADA</string>
+    <string name="status_unlocked">DESBLOQUEADA</string>
+    <string name="resolution_plan_format">%1$s x %2$s • %3$d DPI</string>
+    <string name="hz_unit">%d HZ</string>
+    <string name="dpi_unit">%d DPI</string>
+
+    <string name="aod_service_name">SwiftSense: Always On Display</string>
+    <string name="aod_service_description">Este serviço exibe informações de relógio, bateria e notificações quando a tela está bloqueada. Ele não coleta, armazena ou transmite dados pessoais nem conteúdo da tela.</string>
+
+    <string name="feature_screen_recorder">Gravador de Tela</string>
+    <string name="feature_screen_recorder_desc">Gravação de tela de alto desempenho com resolução e taxas de quadros personalizáveis.</string>
+    <string name="screen_recorder_resolution">Resolução</string>
+    <string name="screen_recorder_fps">Taxa de Quadros</string>
+    <string name="screen_recorder_bitrate">Taxa de Bits</string>
+    <string name="screen_recorder_audio">Fonte de Áudio</string>
+    <string name="audio_disabled">Desativado</string>
+    <string name="audio_internal">Áudio Interno</string>
+    <string name="screen_recorder_permission_denied">Permissão de gravação de tela negada.</string>
+    <string name="screen_recorder_start_service">Iniciar Serviço do Gravador</string>
+    <string name="screen_recorder_recording">Gravando…</string>
+    <string name="screen_recorder_paused">Pausado</string>
+    <string name="screen_recorder_stop">Parar</string>
+    <string name="screen_recorder_pause">Pausar / Retomar</string>
+    <string name="screen_recorder_notification_channel">Gravador de Tela</string>
+    <string name="screen_recorder_permission_required">Permissão de notificação necessária para iniciar o gravador.</string>
+    <string name="screen_recorder_saved">Gravação de tela salva.</string>
+    <string name="screen_recorder_save_error">Erro ao salvar gravação de tela.</string>
+    <string name="screen_recorder_action_pause">Pausar</string>
+    <string name="screen_recorder_action_resume">Retomar</string>
+    <string name="screen_recorder_action_start">Iniciar</string>
+    <string name="screen_recorder_ready">Pronto para gravar</string>
+    <string name="screen_recorder_orientation">Orientação</string>
+    <string name="orientation_auto">Automática</string>
+    <string name="orientation_portrait">Retrato</string>
+    <string name="orientation_landscape">Paisagem</string>
+
+    <string name="screen_recorder_res_desc">Resoluções mais altas oferecem vídeo mais nítido, mas aumentam a carga de hardware e o tamanho do arquivo.</string>
+    <string name="screen_recorder_fps_desc">Taxas de quadros mais altas garantem reprodução mais fluida, mas aumentam o uso do processador e dos gráficos.</string>
+    <string name="screen_recorder_bitrate_desc">Taxas de bits mais altas melhoram a nitidez do vídeo, gerando arquivos maiores.</string>
+    <string name="screen_recorder_orientation_desc">Define a orientação da gravação de vídeo.</string>
+    <string name="screen_recorder_audio_desc">Selecione a fonte de áudio para a gravação.</string>
+    <string name="screen_recorder_video_saved_path">Vídeo salvo em: %s</string>
+
+    <string name="screen_recorder_video_header">Vídeo</string>
+    <string name="screen_recorder_codec">Codec de Vídeo</string>
+    <string name="codec_auto">Automático (Recomendado)</string>
+    <string name="codec_avc">H.264 (AVC)</string>
+    <string name="codec_hevc">H.265 (HEVC)</string>
+    <string name="codec_desc_auto">Seleciona automaticamente o melhor codificador de hardware disponível no seu dispositivo.</string>
+    <string name="codec_desc_avc">H.264 oferece ampla compatibilidade entre dispositivos e codificação de vídeo estável de baixa latência.</string>
+    <string name="codec_desc_hevc">H.265 oferece melhor qualidade visual em taxas de bits menores, mas pode aumentar a temperatura do dispositivo.</string>
+
+    <string name="screen_recorder_audio_header">Áudio</string>
+    <string name="screen_recorder_audio_quality">Qualidade do Áudio</string>
+    <string name="audio_quality_low">Baixa (64 kbps)</string>
+    <string name="audio_quality_medium">Média (128 kbps)</string>
+    <string name="audio_quality_high">Alta (256 kbps)</string>
+    <string name="audio_quality_desc_low">Menor tamanho de arquivo com fidelidade de áudio básica. Adequado para gravação de voz.</string>
+    <string name="audio_quality_desc_medium">Qualidade de áudio padrão com equilíbrio entre clareza e tamanho de arquivo.</string>
+    <string name="audio_quality_desc_high">Áudio de alta fidelidade. Ideal para capturar mídia e áudio do sistema ricos e detalhados.</string>
+    <string name="screen_recorder_mbps_unit">%d Mbps</string>
+    <string name="screen_recorder_action_start_desc">Iniciar</string>
+    <string name="screen_recorder_action_stop_desc">Parar</string>
+    <string name="shizuku_not_installed_desc">Por favor, instale o Shizuku pela Play Store.</string>
+    <string name="shizuku_not_running_desc">O Shizuku está instalado, mas não está em execução.</string>
+    <string name="shizuku_not_authorized_desc">O SwiftSense não recebeu autorização do Shizuku.</string>
+    <string name="shizuku_authorized_desc">O serviço Shizuku está ativo e pronto para uso.</string>
+    <string name="macros_clipboard_label">JSON de Macros</string>
+    <string name="auto_apply_title">Aplicação Automática em Segundo Plano</string>
+    <string name="auto_apply_desc">Aplica repetidamente o macro selecionado em segundo plano.</string>
+    <string name="select_macro_to_apply">Selecionar Macro</string>
+    <string name="select_interval">Intervalo</string>
+    <string name="macro_service_running">Em execução</string>
+    <string name="macro_service_stopped">Parado</string>
+    <string name="macro_service_notif_title">Repetição Automática de Macro Ativa</string>
+    <string name="macro_service_notif_desc">Aplicando o macro %1$s a cada %2$d segundos</string>
+    <string name="macro_service_notif_channel">Canal de Macros em Segundo Plano</string>
+    <string name="interval_500ms">500 ms</string>
+    <string name="interval_5s">5 Segundos</string>
+    <string name="interval_10s">10 Segundos</string>
+    <string name="interval_30s">30 Segundos</string>
+    <string name="interval_1m">1 Minuto</string>
+    <string name="interval_2m">2 Minutos</string>
+    <string name="macro_interval_seconds">%1$d Segundos</string>
+    <string name="interval_5m">5 Minutos</string>
+    <string name="interval_10m">10 Minutos</string>
+    
+    <string name="feature_always_on_display">Always On Display</string>
+    <string name="feature_always_on_display_desc">Tela de sobreposição personalizável exibindo hora e bateria quando o dispositivo está bloqueado.</string>
+    
+    <string name="aod_section_settings">Configurações de Exibição</string>
+    <string name="aod_section_content">Conteúdo</string>
+    <string name="aod_section_behavior">Comportamento</string>
+    
+    <string name="aod_clock_style">Estilo do Relógio</string>
+    <string name="aod_clock_style_digital">Digital Clássico</string>
+    <string name="aod_clock_style_analog">Analógico Clássico</string>
+    <string name="aod_clock_style_modern_stacked">Moderno Empilhado</string>
+    <string name="aod_clock_style_modern_glow">Moderno Brilhante</string>
+    
+    <string name="aod_theme">Tema</string>
+    <string name="aod_theme_minimal">Minimalista (Escuro)</string>
+    <string name="aod_theme_bold">Negrito</string>
+    <string name="aod_theme_glass">Glassmorphism</string>
+    
+    <string name="aod_auto_brightness">Brilho Automático</string>
+    <string name="aod_auto_brightness_desc">Ajusta automaticamente o brilho da tela usando o sensor de luz ambiente e as configurações do sistema</string>
+    <string name="aod_brightness">Brilho (Opacidade)</string>
+    
+    <string name="aod_show_clock">Mostrar Relógio</string>
+    <string name="aod_show_date">Mostrar Data</string>
+    <string name="aod_show_battery">Mostrar Bateria</string>
+    <string name="aod_show_notifications">Mostrar Selo de Notificação</string>
+    
+    <string name="aod_activate_on_lock">Ativar ao Bloquear o Dispositivo</string>
+    <string name="aod_timeout">Tempo Limite para Desligamento Automático</string>
+    <string name="aod_timeout_never">Nunca</string>
+    <string name="aod_timeout_10s">10 segundos</string>
+    <string name="aod_timeout_30s">30 segundos</string>
+    <string name="aod_timeout_1m">1 minuto</string>
+
+    <string name="aod_theme_previews">Temas</string>
+    <string name="aod_text_color">Cor do Texto</string>
+    <string name="aod_font_family">Família da Fonte</string>
+    <string name="aod_font_default">Padrão</string>
+    <string name="aod_font_monospace">Monoespaçada</string>
+    <string name="aod_font_serif">Serifa</string>
+    <string name="aod_burn_in_protection">Proteção contra Burn-in AMOLED</string>
+    <string name="aod_burn_in_protection_desc">Desloca os elementos levemente em intervalos periódicos para evitar burn-in na tela.</string>
+    <string name="aod_burn_in_interval">Intervalo de Deslocamento (Segundos)</string>
+    <string name="aod_burn_in_mode">Modo de Deslocamento</string>
+    <string name="aod_burn_in_mode_jump">Salto Aleatório</string>
+    <string name="aod_burn_in_mode_bounce">Ricochete DVD</string>
+    <string name="aod_burn_in_rgb_shift">Alternância de Cores RGB</string>
+    
+
+    <string name="aod_overlay_permission">Permissão de Sobreposição</string>
+    <string name="aod_overlay_permission_desc">Necessária para exibir a tela do Always On Display sobre a tela de bloqueio.</string>
+    
+    <string name="aod_battery_warning_title">Aviso de Uso de Bateria</string>
+    <string name="aod_battery_warning_desc">O Always On Display mantém a tela parcialmente ativa e em execução em segundo plano. Isso pode aumentar visivelmente o consumo de bateria.</string>
+    
+    <string name="aod_status_active">AOD Ativo</string>
+    <string name="aod_status_inactive">AOD Inativo</string>
+    
+    <string name="aod_service_notification_title">Always On Display</string>
+    <string name="aod_service_notification_text">Aguardando o bloqueio do dispositivo…</string>
+    <string name="aod_service_channel">Serviço em Segundo Plano do AOD</string>
+    
+    <string name="optional_permission">Opcional</string>
+
+    <string name="aod_clock_styles">Estilos de Relógio</string>
+    <string name="aod_clock_color">Cor do Relógio</string>
+    <string name="aod_battery_styles">Estilos de Bateria</string>
+    <string name="aod_battery_color">Cor da Bateria</string>
+    <string name="aod_show_wattage">Mostrar Potência de Carga</string>
+
+    <string name="aod_clock_style_digital_glow_cyan">Digital Neon</string>
+    <string name="aod_clock_style_glow_rose">Brilho Rosê</string>
+    <string name="aod_clock_style_digital_amber">Digital Retrô</string>
+    <string name="aod_clock_style_matrix">Matrix</string>
+    <string name="aod_clock_style_minimal_dot">Ponto Minimalista</string>
+    <string name="aod_clock_style_dual_tone">Dois Tons</string>
+
+    <string name="aod_battery_style_horizontal_classic">Horizontal Clássica</string>
+    <string name="aod_battery_style_vertical_classic">Vertical Clássica</string>
+    <string name="aod_battery_style_minimal_bar">Barra Minimalista</string>
+    <string name="aod_battery_style_circular">Circular</string>
+    <string name="aod_battery_style_dotted">Pontilhada</string>
+    <string name="aod_battery_style_pill">Pílula</string>
+    <string name="aod_battery_style_neon_outline">Contorno Neon</string>
+    <string name="aod_battery_style_segmented">Segmentada</string>
+    <string name="aod_battery_style_leaf">Folha</string>
+    <string name="aod_battery_style_text_only">Apenas Texto</string>
+
+    <string name="aod_dialog_close">Fechar</string>
+
+    <string name="aod_run_as_foreground_service">Executar em Primeiro Plano</string>
+    <string name="aod_run_as_foreground_service_desc">Mantenha o serviço funcionando de forma confiável executando-o em primeiro plano com uma notificação persistente.</string>
+
+    <string name="amoled_tint_section_title">Tonalidade de Pixels &amp; Atenuação de Branco</string>
+    <string name="amoled_tint_switch_title">Ativar Tonalidade de Cor</string>
+    <string name="amoled_tint_switch_desc">Atenua a luz branca e azul intensa emitida por pixels não mascarados para proteção extra.</string>
+    <string name="amoled_tint_preset_amber">Âmbar Quente</string>
+    <string name="amoled_tint_preset_red">Vermelho Profundo</string>
+    <string name="amoled_tint_preset_sepia">Sépia / Papel</string>
+    <string name="amoled_tint_preset_dimmer">Redutor de Brilho</string>
+    <string name="amoled_tint_preset_custom">Personalizado</string>
+    <string name="amoled_tint_intensity">Intensidade da Tonalidade</string>
+    <string name="amoled_tint_custom_color_title">Selecionar Cor Personalizada</string>
+    <string name="amoled_preset_colors">Cores Predefinidas</string>
+    <string name="hex_color_label">Hex (#RRGGBB)</string>
+    <string name="tile_camera_access">Acesso à Câmera</string>
+    <string name="tile_microphone_access">Acesso ao Microfone</string>
+    <string name="sensor_privacy_requires_android_12">Este recurso requer Android 12 ou superior.</string>
+
+    <string name="execution_mode">Modo de Execução de Comandos</string>
+    <string name="mode_shizuku">Shizuku</string>
+    <string name="mode_swiftsense">SwiftSense</string>
+    <string name="adb_not_connected">A Depuração sem fio não está conectada</string>
+    <string name="adb_connected">Depuração sem fio conectada (%d)</string>
+    <string name="adb_dialog_title">Configuração da Depuração sem Fio</string>
+    <string name="adb_action_connect">Conectar</string>
+    <string name="adb_action_disconnect">Desconectar</string>
+    <string name="adb_open_dev_options">Abrir Opções do Desenvolvedor</string>
+    <string name="adb_status_pairing">Pareando dispositivo…</string>
+    <string name="adb_status_connecting">Conectando…</string>
+    <string name="adb_status_paired">Pareamento bem-sucedido!</string>
+    <string name="adb_status_connected">Conectado com sucesso!</string>
+    <string name="adb_status_disconnected">Desconectado</string>
+    <string name="adb_notification_channel_name">Pareamento de Depuração sem Fio</string>
+    <string name="adb_notification_channel_desc">Notificações para pareamento e conexão de depuração sem fio</string>
+    <string name="adb_notif_searching_title">Procurando Depuração sem Fio…</string>
+    <string name="adb_notif_searching_text">Toque em \"Parear dispositivo com código de pareamento\" nas Opções do desenvolvedor</string>
+    <string name="adb_notif_found_title">Serviço de Pareamento Encontrado</string>
+    <string name="adb_notif_found_text">Digite o código de pareamento de 6 dígitos</string>
+    <string name="adb_notif_input_code_label">Código de Pareamento</string>
+    <string name="adb_notif_action_submit">Parear</string>
+    <string name="adb_notif_action_cancel">Cancelar</string>
+    <string name="adb_notif_pairing_title">Pareando com a Depuração sem Fio…</string>
+    <string name="adb_notif_paired_title">Pareado &amp; Conectando…</string>
+    <string name="adb_notif_connected_title">Depuração sem Fio Conectada</string>
+    <string name="adb_notif_connected_text">O SwiftSense está pronto para executar comandos.</string>
+    <string name="adb_notif_failed_title">Falha no Pareamento</string>
+    <string name="adb_auto_pairing_help">O SwiftSense exibirá uma notificação quando encontrar a caixa de diálogo de pareamento nas Opções do desenvolvedor. Você pode inserir o código diretamente pela barra de notificações.</string>
+    <string name="adb_connection_header">Depuração sem Fio</string>
+    <string name="adb_auto_pairing_step1">1. Toque em \"Abrir Opções do Desenvolvedor\".</string>
+    <string name="adb_auto_pairing_step2">2. Ative \"Depuração sem fio\" e toque em \"Parear dispositivo com código de pareamento\".</string>
+    <string name="adb_auto_pairing_step3">3. Abra a barra de notificações e digite o código de pareamento de 6 dígitos.</string>
+    <string name="swiftsense_service_not_running">O Serviço SwiftSense não está em execução</string>
+    <string name="swiftsense_service_not_running_desc">Inicie o serviço nas configurações ou pareie o dispositivo para executar comandos</string>
+    <string name="adb_service_title">Serviço SwiftSense</string>
+    <string name="adb_service_running">O serviço está em execução</string>
+    <string name="adb_service_action_start">Iniciar Serviço</string>
+    <string name="adb_service_stop_title">Parar Serviço</string>
+    <string name="adb_service_stop_message">Tem certeza de que deseja parar o serviço em segundo plano do SwiftSense?</string>
+    <string name="adb_service_stop_confirm">Parar</string>
+    <string name="adb_service_stop_failed">Falha ao parar o serviço</string>
+    <string name="adb_service_auto_start">Iniciar Serviço Automaticamente</string>
+    <string name="adb_service_auto_start_desc">Inicia automaticamente o Serviço SwiftSense ao abrir o app</string>
+    <string name="adb_enter_connect_port">Inserir Porta da Depuração sem Fio</string>
+    <string name="adb_enter_connect_port_desc">Digite a porta de conexão de 5 dígitos exibida em Depuração sem fio nas Opções do desenvolvedor.</string>
+    <string name="adb_port_label">Porta (ex.: 37000)</string>
+    <string name="action_start_service">Iniciar Serviço</string>
+    <string name="adb_repair_pairing">Parear Novamente</string>
+    <string name="action_grant_permission">Conceder Permissão</string>
+
+    <string name="feature_apk_installer">Instalador de APK / XAPK</string>
+    <string name="feature_apk_installer_desc">Instale pacotes APK, XAPK e divididos diretamente no seu dispositivo via ADB.</string>
+    <string name="apk_select_file">Selecionar Arquivo de Pacote</string>
+    <string name="apk_select_file_desc">Escolha um arquivo .apk, .xapk, .apks ou .apkm do seu dispositivo para instalar.</string>
+    <string name="apk_select_button">Escolher Arquivo</string>
+    <string name="apk_parsing">Analisando arquivo do pacote…</string>
+    <string name="apk_parse_error">Não foi possível analisar o arquivo do pacote</string>
+    <string name="apk_invalid_format">Formato de arquivo inválido. O arquivo selecionado não é um pacote APK ou XAPK válido.</string>
+    <string name="apk_invalid_package">Pacote corrompido ou inválido. Nenhum metadado de pacote Android válido encontrado.</string>
+    <string name="apk_package_type_split">Pacote Dividido (%1$d APKs)</string>
+    <string name="apk_package_type_single">APK Padrão</string>
+    <string name="apk_package_obb_badge">+ Dados OBB</string>
+    <string name="apk_reinstall_option">Reinstalar sobre o aplicativo existente (-r)</string>
+    <string name="apk_reinstall_desc">Manter dados do aplicativo existente durante a instalação</string>
+    <string name="apk_downgrade_option">Permitir downgrade de versão (-d)</string>
+    <string name="apk_downgrade_desc">Permitir instalar uma versão mais antiga sobre uma mais recente</string>
+    <string name="apk_bypass_sdk_option">Ignorar bloqueio de SDK de destino</string>
+    <string name="apk_bypass_sdk_desc">Ignorar restrições de instalação de SDK de destino baixo no Android 14+</string>
+    <string name="apk_grant_perms_option">Conceder todas as permissões de execução (-g)</string>
+    <string name="apk_grant_perms_desc">Conceder automaticamente todas as permissões solicitadas</string>
+    <string name="apk_action_install">Instalar via ADB</string>
+    <string name="apk_installing">Instalando Pacote…</string>
+    <string name="apk_install_step_copy">Preparando arquivos do pacote no shell ADB…</string>
+    <string name="apk_install_step_exec">Executando instalação no gerenciador de pacotes…</string>
+    <string name="apk_install_success_title">Instalação Concluída</string>
+    <string name="apk_install_success_desc">O aplicativo foi instalado com sucesso.</string>
+    <string name="apk_action_open_app">Abrir App</string>
+    <string name="apk_action_install_another">Selecionar Outro Arquivo</string>
+    <string name="apk_install_failed_title">Falha na Instalação</string>
+    <string name="apk_action_retry">Tentar Novamente</string>
+    <string name="apk_service_not_ready_warning">O serviço ADB ou Shizuku deve estar em execução para instalar pacotes.</string>
+    <string name="apk_file_size">Tamanho do Arquivo: %1$s</string>
+    <string name="apk_target_sdk">SDK de Destino: %1$d</string>
+    <string name="apk_min_sdk">SDK Mínimo: %1$d</string>
+    <string name="apk_version">Versão: %1$s (%2$d)</string>
+    <string name="apk_package">Pacote: %1$s</string>
+    <string name="apk_status_new">Novo App</string>
+    <string name="apk_status_update">Atualização (Instalado: %1$s)</string>
+    <string name="apk_status_downgrade">Downgrade (Instalado: %1$s)</string>
+    <string name="apk_status_same">Já Instalado (%1$s)</string>
+    <string name="apk_signature_match">Correspondência de Assinatura Verificada</string>
+    <string name="apk_signature_mismatch">Incompatibilidade de Assinatura</string>
+    <string name="apk_signature_sha256">Cert SHA-256: %1$s</string>
+    <string name="apk_permissions_title">Permissões Solicitadas (%1$d)</string>
+    <string name="apk_view_permissions">Ver Permissões</string>
+    <string name="apk_test_only_option">Permitir compilações de teste (-t)</string>
+    <string name="apk_test_only_desc">Permitir a instalação de pacotes marcados apenas para teste</string>
+    <string name="apk_skip_verification_option">Ignorar verificação</string>
+    <string name="apk_skip_verification_desc">Ignorar verificações de segurança do Play Protect</string>
+    <string name="apk_history_title">Histórico de Instalações</string>
+    <string name="apk_history_empty">Nenhum pacote instalado ainda</string>
+    <string name="apk_history_clear">Limpar Histórico</string>
+    <string name="apk_batch_title">Instalação em Lote (%1$d / %2$d)</string>
+    <string name="apk_user_profile_option">Instalar para Todos os Usuários</string>
+    <string name="apk_user_profile_desc">Instalar o pacote em todos os perfis de usuário</string>
+    <string name="apk_warn_grant_perms_title">Risco de Malware: Conceder Permissões Automaticamente</string>
+    <string name="apk_warn_grant_perms_message">Conceder todas as permissões de execução automaticamente permite que o aplicativo acesse recursos sensíveis do dispositivo (câmera, microfone, localização, armazenamento, contatos) sem perguntar a você. Se este APK contiver malware ou spyware, poderá comprometer seus dados pessoais.</string>
+    <string name="apk_warn_skip_verification_title">Risco de Segurança: Ignorar Verificação</string>
+    <string name="apk_warn_skip_verification_message">Ignorar a verificação desativa as checagens de segurança do sistema e do Play Protect antes da instalação. Aplicativos prejudiciais, adulterados ou maliciosos podem ser instalados sem detecção.</string>
+    <string name="apk_action_accept_risk">Aceitar Risco &amp; Ativar</string>
+    <string name="common_close">Fechar</string>
+    <string name="updates_screen_title">Lançamentos &amp; Atualizações</string>
+    <string name="updates_current_version">Versão Atual</string>
+    <string name="updates_latest_badge">Mais recente</string>
+    <string name="updates_prerelease_badge">Pré-lançamento</string>
+    <string name="updates_loading">Verificando lançamentos…</string>
+    <string name="updates_empty">Nenhum lançamento encontrado.</string>
+    <string name="updates_error">Falha ao buscar lançamentos: %1$s</string>
+    <string name="updates_retry">Tentar Novamente</string>
+    <string name="updates_action_download_apk">Baixar APK (%1$s)</string>
+    <string name="updates_action_downloading">Baixando… %%%1$d</string>
+    <string name="updates_action_install">Instalar</string>
+    <string name="updates_action_view_github">Ver no GitHub</string>
+    <string name="updates_release_notes">Notas de Lançamento</string>
+    <string name="updates_no_release_notes">Nenhuma nota de lançamento fornecida.</string>
+    <string name="updates_no_apk">Nenhum arquivo APK encontrado para este lançamento.</string>
+    <string name="updates_download_started">Download do APK iniciado</string>
+    <string name="updates_download_failed">Falha no download: %1$s</string>
+    <string name="execution_service_not_ready">O serviço de execução de comandos não está pronto.</string>
+    <string name="execution_service_not_ready_desc">Inicie o Serviço SwiftSense ou autorize o Shizuku para continuar.</string>
+    <string name="execution_failed">Falha ao executar comando: %1$s</string>
+    <string name="feature_turbo_downloader">Turbo Downloader</string>
+    <string name="feature_turbo_downloader_desc">Downloader paralelo multissegmento projetado para obtenção acelerada de arquivos e mídia.</string>
+    <string name="downloader_url_hint">Insira a URL do arquivo ou vídeo…</string>
+    <string name="downloader_threads">Conexões Paralelas</string>
+    <string name="downloader_threads_desc">Segmente o arquivo em múltiplos fluxos paralelos para maximizar a eficiência da largura de banda (4, 8, 16).</string>
+    <string name="downloader_action_download">Baixar</string>
+    <string name="downloader_status_connecting">Conectando…</string>
+    <string name="downloader_status_downloading">Baixando</string>
+    <string name="downloader_status_paused">Pausado</string>
+    <string name="downloader_status_completed">Concluído</string>
+    <string name="downloader_status_failed">Falhou</string>
+    <string name="downloader_action_pause">Pausar</string>
+    <string name="downloader_action_resume">Retomar</string>
+    <string name="downloader_action_cancel">Cancelar</string>
+    <string name="downloader_action_open">Abrir Arquivo</string>
+    <string name="downloader_action_install_apk">Instalar via SwiftSense</string>
+    <string name="downloader_notification_channel">Downloads Turbo</string>
+    <string name="downloader_notification_channel_desc">Notificações para downloads paralelos ativos de arquivos</string>
+    <string name="downloader_active_downloads">Downloads Ativos</string>
+    <string name="downloader_completed_downloads">Downloads Concluídos</string>
+    <string name="downloader_no_downloads">Nenhum download ativo.</string>
+    <string name="downloader_segments_label">Segmentos (%1$d)</string>
+    <string name="downloader_threads_count">%1$d Threads</string>
+    <string name="downloader_cat_video">Vídeo</string>
+    <string name="downloader_cat_audio">Áudio</string>
+    <string name="downloader_cat_apk">APK</string>
+    <string name="downloader_cat_archive">Arquivo Compactado</string>
+    <string name="downloader_cat_document">Documento</string>
+    <string name="downloader_cat_file">Arquivo</string>
+    <string name="installer_dialog_prompt_install">Deseja instalar este aplicativo?</string>
+    <string name="installer_dialog_prompt_update">Deseja instalar uma atualização para este aplicativo existente? Seus dados atuais não serão perdidos.</string>
+    <string name="installer_dialog_prompt_downgrade">Você está tentando instalar uma versão mais antiga deste aplicativo. Instalar uma versão mais antiga pode causar perda de dados do app ou falhas. Deseja continuar?</string>
+    <string name="installer_dialog_prompt_reinstall">Deseja reinstalar este aplicativo?</string>
+    <string name="installer_dialog_action_update">Atualizar</string>
+    <string name="installer_dialog_action_downgrade">Fazer Downgrade</string>
+    <string name="installer_dialog_action_reinstall">Reinstalar</string>
+    <string name="installer_dialog_action_install">Instalar</string>
+    <string name="installer_dialog_staging">Preparando aplicativo…</string>
+    <string name="installer_dialog_installing">Instalando…</string>
+    <string name="installer_dialog_installed">App instalado.</string>
+    <string name="installer_dialog_not_installed">App não instalado.</string>
+    <string name="installer_dialog_action_done">Concluído</string>
+    <string name="installer_dialog_action_open">Abrir</string>
+    <string name="installer_dialog_action_cancel">Cancelar</string>
+    <string name="installer_dialog_cert_mismatch_warning">Incompatibilidade de assinatura detectada. O certificado do pacote não corresponde à versão instalada atualmente. O aplicativo existente deve ser desinstalado primeiro.</string>
+    <string name="installer_dialog_version_transition">%1$s → %2$s</string>
+    <string name="installer_dialog_advanced_options">Opções Avançadas</string>
+    <string name="adb_err_already_exists">Já existe um aplicativo instalado com este nome de pacote.</string>
+    <string name="adb_err_invalid_apk">O arquivo do pacote é inválido ou está corrompido.</string>
+    <string name="adb_err_invalid_uri">Localização ou URI do arquivo de pacote inválido.</string>
+    <string name="adb_err_insufficient_storage">Não há espaço de armazenamento livre suficiente para instalar o aplicativo.</string>
+    <string name="adb_err_duplicate_package">Já existe um pacote com este nome com configurações conflitantes.</string>
+    <string name="adb_err_no_shared_user">O ID de usuário compartilhado solicitado não existe neste dispositivo.</string>
+    <string name="adb_err_update_incompatible">A atualização é incompatível com a versão instalada atualmente devido a assinaturas diferentes. Desinstale o app existente primeiro.</string>
+    <string name="adb_err_shared_user_incompatible">O ID de usuário compartilhado do pacote é incompatível com a versão instalada.</string>
+    <string name="adb_err_missing_shared_library">Uma biblioteca compartilhada do sistema necessária está ausente neste dispositivo.</string>
+    <string name="adb_err_replace_couldnt_delete">Não foi possível remover o aplicativo existente para concluir a atualização.</string>
+    <string name="adb_err_dexopt">Falha ao otimizar arquivos bytecode/dex. Armazenamento insuficiente ou bytecode inválido.</string>
+    <string name="adb_err_older_sdk">O pacote requer uma versão mais antiga do Android e é incompatível com este sistema.</string>
+    <string name="adb_err_newer_sdk">O pacote requer uma versão mais recente do Android do que seu dispositivo suporta.</string>
+    <string name="adb_err_conflicting_provider">Um Content Provider declarado neste aplicativo entra em conflito com um app já instalado.</string>
+    <string name="adb_err_test_only">Este pacote está marcado como compilação de teste. Ative a opção apenas-teste para instalar.</string>
+    <string name="adb_err_cpu_abi_incompatible">O aplicativo não é compatível com a arquitetura do processador do seu dispositivo (CPU ABI).</string>
+    <string name="adb_err_missing_feature">Seu dispositivo não possui um recurso de hardware exigido por este aplicativo.</string>
+    <string name="adb_err_container_error">Ocorreu um erro de armazenamento em contêiner seguro durante a instalação.</string>
+    <string name="adb_err_invalid_install_location">O local de instalação especificado é inválido.</string>
+    <string name="adb_err_media_unavailable">A mídia de armazenamento de destino está indisponível no momento.</string>
+    <string name="adb_err_verification_timeout">A verificação do pacote atingiu o tempo limite.</string>
+    <string name="adb_err_verification_failure">A verificação do pacote falhou ou foi bloqueada pelo Play Protect.</string>
+    <string name="adb_err_package_changed">O conteúdo do pacote foi alterado inesperadamente durante a instalação.</string>
+    <string name="adb_err_uid_changed">O ID de usuário (UID) atribuído foi alterado inesperadamente.</string>
+    <string name="adb_err_version_downgrade">Não é possível fazer downgrade do aplicativo para uma versão mais antiga. O sideload de versões antigas sem permissão de downgrade está bloqueado.</string>
+    <string name="adb_err_permission_model_downgrade">Não é possível fazer downgrade do modelo de permissões deste aplicativo.</string>
+    <string name="adb_err_session_invalid">A sessão de instalação é inválida ou expirou.</string>
+    <string name="adb_err_parse_not_apk">O arquivo especificado não é um arquivo APK do Android válido.</string>
+    <string name="adb_err_parse_bad_manifest">O arquivo AndroidManifest.xml dentro do pacote está malformado ou ilegível.</string>
+    <string name="adb_err_parse_unexpected_exception">Ocorreu um erro inesperado do analisador ao examinar o pacote.</string>
+    <string name="adb_err_parse_no_certificates">O pacote não está assinado ou não contém certificados válidos.</string>
+    <string name="adb_err_parse_inconsistent_certificates">O pacote contém assinaturas inconsistentes entre os arquivos.</string>
+    <string name="adb_err_parse_certificate_encoding">A codificação do certificado de assinatura é inválida.</string>
+    <string name="adb_err_parse_bad_package_name">O nome do pacote especificado no manifesto é inválido.</string>
+    <string name="adb_err_parse_bad_shared_user_id">O ID de usuário compartilhado especificado no manifesto é inválido.</string>
+    <string name="adb_err_parse_manifest_malformed">O formato do manifesto do pacote está malformado.</string>
+    <string name="adb_err_parse_manifest_empty">O arquivo de manifesto do pacote está vazio.</string>
+    <string name="adb_err_duplicate_permission">O pacote tenta declarar uma permissão já definida por outro aplicativo.</string>
+    <string name="adb_err_user_restricted">A instalação está restrita para este usuário por política do dispositivo ou controle dos pais.</string>
+    <string name="adb_err_internal_error">Ocorreu um erro interno do gerenciador de pacotes do sistema.</string>
+    <string name="adb_err_aborted">A instalação foi abortada ou cancelada.</string>
+    <string name="adb_err_bad_signature">A assinatura do pacote está corrompida ou é inválida.</string>
+
+    <string name="risk_dialog_dont_show_again">Não mostrar este aviso novamente</string>
+    <string name="risk_dialog_accept_responsibility">Entendo os riscos e assumo total responsabilidade</string>
+    <string name="risk_dialog_continue">Continuar</string>
+    <string name="risk_dialog_go_back">Voltar</string>
+    <string name="app_manager_disclaimer_title">Aviso de Modificação de Apps do Sistema</string>
+    <string name="app_manager_disclaimer_desc">Desativar apps ou serviços críticos do sistema pode causar bootloops permanentes e inutilizar o dispositivo. Em casos graves, a única solução pode ser uma restauração completa de fábrica. Prossiga apenas se souber o que cada pacote faz.</string>
+    <string name="app_stopper_disclaimer_title">Aviso sobre Processos em Segundo Plano</string>
+    <string name="app_stopper_disclaimer_desc">Forçar a parada de apps críticos do sistema pode fazer seu dispositivo travar, fechar apps inesperadamente ou ficar temporariamente sem resposta (geralmente resolvido ao reiniciar o dispositivo). Selecione os apps com cuidado.</string>
+
+    <string name="uad_risk_recommended">Seguro</string>
+    <string name="uad_risk_advanced">Avançado</string>
+    <string name="uad_risk_expert">Especialista</string>
+    <string name="uad_risk_unsafe">Inseguro</string>
+    <string name="uad_section_title">Segurança de Remoção UAD</string>
+    <string name="uad_category_label">Categoria: %1$s</string>
+    <string name="uad_dependencies_label">Dependências</string>
+    <string name="uad_needed_by_label">Necessário para</string>
+    <string name="uad_unsafe_warning">Pacote crítico: Desativar ou remover este pacote pode quebrar o sistema ou causar bootloop.</string>
+    <string name="uad_sync_menu">Atualizar Lista de Riscos UAD</string>
+    <string name="uad_sync_success">Banco de dados de riscos UAD atualizado (%1$d pacotes)</string>
+    <string name="uad_sync_failed">Falha ao atualizar o banco de dados de riscos UAD</string>
+
+    <string name="accessibility_disclosure_title">Divulgação do Serviço de Acessibilidade</string>
+    <string name="accessibility_disclosure_amoled">O SwiftSense usa a API AccessibilityService do Android exclusivamente para desenhar uma sobreposição visual anti-burn-in sobre as barras do sistema (barra de status e barra de navegação) para ajudar a reduzir o burn-in da tela e o cansaço visual.</string>
+    <string name="accessibility_disclosure_aod">O SwiftSense usa a API AccessibilityService do Android exclusivamente para exibir uma sobreposição personalizável de Always-On Display na tela de bloqueio com hora e status da bateria.</string>
+    <string name="accessibility_disclosure_privacy">Nenhum dado pessoal, conteúdo da tela, senhas ou toques de tecla são lidos, coletados, armazenados ou compartilhados.</string>
+    <string name="accessibility_disclosure_accept">Aceitar &amp; Continuar</string>
+
+    <string name="about_legal_header">Sobre &amp; Jurídico</string>
+    <string name="privacy_policy_option">Política de Privacidade</string>
+    <string name="privacy_policy_desc">Saiba como o SwiftSense protege sua privacidade</string>
+    <string name="terms_of_service_option">Termos de Serviço</string>
+    <string name="terms_of_service_desc">Revise os termos de código aberto e diretrizes de uso</string>
+    <string name="open_source_option">Código Aberto (GitHub)</string>
+    <string name="open_source_desc">Inspecione o código-fonte GNU GPLv3 no GitHub</string>
+    <string name="battery_opt_warning_title">Otimização de Bateria Ativa</string>
+    <string name="battery_opt_warning_desc">Serviços em segundo plano como a Otimização de Sensores podem ser desativados ou encerrados pelo Android após algum tempo. Toque para revisar as configurações de bateria.</string>
+
+    <string name="feature_command_executor">Executor de Comandos</string>
+    <string name="feature_command_executor_desc">Execute comandos shell manuais via Shizuku ou ADB e inspecione registros em tempo real.</string>
+    <string name="command_executor_hint">Digite o comando shell...</string>
+    <string name="command_executor_no_output">(sem saída)</string>
+    <string name="command_executor_empty_title">Console Shell Pronto</string>
+    <string name="command_executor_empty_desc">Digite um comando abaixo ou toque em um atalho predefinido para executar e ver os registros.</string>
+    <string name="command_executor_disclaimer_title">Aviso de Execução no Shell</string>
+    <string name="command_executor_disclaimer_desc">Executar comandos shell com privilégios Shizuku ou ADB pode alterar configurações do sistema, apagar dados ou causar instabilidade no dispositivo se usados incorretamente. Prossiga apenas se você compreender os comandos que executa.</string>
+
+    <string name="downloader_http_blocked_title">HTTP Não Criptografado Bloqueado</string>
+    <string name="downloader_http_blocked_desc">Baixar arquivos por HTTP não criptografado (http://) está desativado na versão da Play Store para sua segurança. Use um link HTTPS (https://).</string>
+    <string name="downloader_http_warning_title">Aviso de HTTP Não Criptografado</string>
+    <string name="downloader_http_warning_desc">Este link usa HTTP não criptografado (http://). Arquivos baixados sem criptografia podem ser interceptados ou ter malware injetado durante a transferência. Deseja continuar mesmo assim?</string>
+    <string name="downloader_http_continue">Baixar Mesmo Assim</string>
+
+    <string name="feature_help_content_description">Ajuda do recurso</string>
+    <string name="feature_help_got_it">Entendi</string>
+
+    <string name="help_boost_sensors">Finalidade:\nO SwiftSense pode acelerar sensores selecionados para mais de 200 Hz dependendo da velocidade escolhida (a velocidade padrão do Android fica em torno de 50–60 Hz). Isso torna o rastreamento de movimento muito mais responsivo e ajuda a reduzir o atraso do giroscópio — excelente especialmente para jogos que usam mira por giroscópio. Funciona diretamente pelo serviço em segundo plano do SwiftSense sem precisar do Shizuku ou do Serviço SwiftSense.\n\nComo Usar:\n• Ative os sensores suportados pelo seu dispositivo (como Giroscópio, Acelerômetro, Campo Magnético, Vetor de Rotação, Gravidade ou Aceleração Linear).\n• Escolha uma Velocidade de Otimização (Muito Lenta, Lenta, Média, Rápida ou Máxima). Quando Máxima está selecionada com o Modo Atraso Zero ativado, o app solicita a maior taxa permitida pelo hardware.\n• Opcionalmente, ative o Monitor de Frequência ao Vivo para acompanhar a velocidade em Hz em tempo real e os valores de movimento do sensor.\n• Inicie ou pare a otimização a qualquer momento pelo interruptor principal, notificação ou bloco das Configurações Rápidas.\n\nBom Saber:\n• Velocidades maiores mantêm seu dispositivo mais ativo, aumentando o uso de bateria e processador — desative quando não estiver jogando ou precisando.\n• Isentar o SwiftSense da otimização de bateria ajuda a manter o serviço rodando de forma confiável em segundo plano.</string>
+
+    <string name="help_app_stopper">Finalidade:\nEncerra apps de usuário ou do sistema em segundo plano que consomem memória, processamento e bateria silenciosamente. Funciona via Shizuku ou Serviço SwiftSense, permitindo limpar uma vez com um toque ou automaticamente em intervalos definidos.\n\nComo Usar:\n• Escolha um Modo de Parada: Forçar Parada fecha o app completamente, enquanto Parada Simples encerra tarefas em segundo plano.\n• Se seu dispositivo tiver vários usuários ou perfil de trabalho, alterne perfis pelo ícone de perfil no canto superior direito.\n• Pesquise ou filtre apps (Todos, Usuário, Sistema, Selecionados) ou toque em Selecionar Tudo.\n• Toque em Encerrar Apps na parte inferior para uma parada imediata, ou escolha um Intervalo de Repetição (3 segundos a 5 minutos) e ligue o serviço em segundo plano pelo interruptor principal ou bloco das Configurações Rápidas.\n\nBom Saber:\n• Requer Shizuku ou uma conexão ativa do Serviço SwiftSense.\n• Encerrar apps essenciais do sistema pode causar travamentos temporários (SwiftSense e Shizuku são protegidos automaticamente).\n• Apps encerrados não enviarão notificações até que você os abra novamente ou o sistema os reinicie.</string>
+
+    <string name="help_cache_cleaner">Finalidade:\nLimpa arquivos temporários de cache acumulados pelos apps em todo o dispositivo via Shizuku ou Serviço SwiftSense, liberando espaço de armazenamento rapidamente.\n\nComo Usar:\n• Certifique-se de que o Shizuku ou o Serviço SwiftSense esteja conectado e toque em Limpar Cache.\n• Aguarde um momento até a limpeza terminar; o espaço de armazenamento liberado (em MB) aparecerá na tela.\n\nBom Saber:\n• Requer Shizuku ou uma conexão ativa do Serviço SwiftSense.\n• Seus arquivos pessoais, configurações de apps e logins de contas nunca são tocados — apenas arquivos temporários de cache são removidos.\n• Os apps podem levar um instante a mais na próxima vez que forem abertos enquanto recarregam imagens temporárias.</string>
+
+    <string name="help_screen_resolution">Finalidade:\nPermite alterar a resolução da tela e a escala de exibição (DPI) via Shizuku ou Serviço SwiftSense. Reduzir a resolução pode diminuir a carga gráfica para um desempenho mais fluido em jogos, enquanto ajustar o DPI permite exibir mais conteúdo na tela.\n\nComo Usar:\n• Confira o tamanho atual e o tamanho físico original da tela no topo (toque no botão de atualizar no canto superior direito a qualquer momento).\n• Com Manter Proporção ativado, inserir apenas Largura ou Altura ajusta automaticamente o outro lado e o DPI para combinar com sua tela; desative para inserir números personalizados livremente.\n• Salve configurações de que gostar com Salvar Plano e carregue-as depois em Planos de Resolução.\n• Tocar em Aplicar inicia uma contagem regressiva de segurança de 10 segundos — toque em Manter Alterações para confirmar, ou aguarde se algo parecer errado.\n\nBom Saber:\n• Requer Shizuku ou uma conexão ativa do Serviço SwiftSense.\n• Números extremos ou desproporcionais podem dificultar a leitura dos botões; se isso acontecer, apenas aguarde 10 segundos e suas configurações originais de tela serão restauradas automaticamente.</string>
+
+    <string name="help_amoled_protect">Finalidade:\nAplica uma camada protetora sutil e responsiva ao toque sobre telas AMOLED/OLED para ajudar a reduzir o burn-in e o desgaste desigual causados por ícones estáticos, barras de status, barras de navegação ou controles de jogos que ficam no mesmo lugar por muito tempo.\n\nComo Usar:\n• Ligue o interruptor principal e ative o Serviço de Acessibilidade do SwiftSense (em compilações fora da Play Store, o Shizuku ou o Serviço SwiftSense pode ativá-lo automaticamente).\n• Escolha um Efeito do Filtro (Matriz Quadriculada, Micropontos, Diamante PenTile, Inversão Dinâmica, Escudo de Subpixel Azul, Ruído Dinâmico ou Deslocamento de Pixels), Duração do Ciclo (10s a 5m), Modo de Atualização (Suave ou Salto), Densidade de Pixels e Opacidade.\n• Opcionalmente, ative Tonalidade de Pixels &amp; Atenuação de Branco para filtros de cor quentes (Âmbar, Vermelho, Sépia, Redutor de Brilho ou cor personalizada).\n• Defina Regiões Ativas como Tela Cheia, Barra de Status, Barra de Navegação ou Personalizado (cobre a parte superior e inferior deixando uma janela livre no meio com proporções predefinidas).\n\nBom Saber:\n• Requer permissão do Serviço de Acessibilidade.\n• Ciclos muito rápidos ou o modo de atualização Suave animam a sobreposição constantemente, o que pode consumir mais bateria e causar cansaço visual.</string>
+
+    <string name="help_always_on_display">Finalidade:\nExibe um Always-On Display personalizável com relógio, data, nível de bateria e velocidade de carregamento opcional (wattage) quando sua tela bloqueia — ideal se o seu celular não tiver AOD integrado ou se você quiser mais estilos.\n\nComo Usar:\n• Ligue o AOD pelo interruptor principal ou bloco das Configurações Rápidas e permita o acesso ao Serviço de Acessibilidade (compilações fora da Play Store podem ativá-lo automaticamente via Shizuku ou Serviço SwiftSense).\n• Escolha entre 10 estilos de relógio, 10 estilos de bateria, fontes, cores personalizadas e brilho Automático ou Manual (10%–100%).\n• Escolha o que aparece na tela: Relógio, Data, Bateria e Potência de Carga.\n• Ative a Proteção contra Burn-in AMOLED (Salto Aleatório a cada 10–30s ou movimento Ricochete DVD, além da alternância opcional de cores RGB).\n• Ajuste opções de Comportamento como ativação ao bloquear, toque duplo ou botão liga/desliga para fechar, estabilidade com notificação persistente e temporizador de desligamento automático (Nunca, 30s ou 1m).\n\nBom Saber:\n• Requer acesso ao Serviço de Acessibilidade e mantém a tela desperta em vez de usar o modo de suspensão por hardware, portanto o uso de bateria será maior.\n• Em telas AMOLED áreas pretas puras permanecem desligadas, enquanto telas LCD mantêm a luz de fundo acesa e descarregam mais rápido; o modo Ricochete DVD também usa mais bateria do que o Salto Aleatório.</string>
+
+    <string name="help_screen_recorder">Finalidade:\nGrava sua tela em alta qualidade diretamente para vídeos MP4 na pasta Movies/SwiftSense, com qualidade de vídeo personalizável e gravação de áudio interno do dispositivo.\n\nComo Usar:\n• Escolha Resolução de Vídeo (1080p, 720p ou 480p), Taxa de Quadros (15–60 FPS), Taxa de Bits (2–15 Mbps), Orientação (Automática, Retrato ou Paisagem) e Formato de Vídeo (Automático, padrão H.264 ou H.265 de alta eficiência se suportado).\n• Em Áudio, selecione Desativado ou Áudio Interno (grava sons de mídia e jogos dentro dos apps) junto com a qualidade do som (Baixa, Média ou Alta).\n• Toque no botão de gravar ou no bloco das Configurações Rápidas e permita a captura de tela. Quando a notificação de pronto aparecer, toque em Iniciar na notificação para começar e use Pausar/Retomar ou Parar por lá.\n\nBom Saber:\n• Requer permissão de gravação de tela (além das permissões de notificação e áudio).\n• Taxas de quadros, taxas de bits mais altas e H.265 aumentam a carga do processador, o aquecimento e o tamanho do arquivo.\n• Apps protegidos contra cópia podem exibir uma tela preta nas gravações, e alguns apps bloqueiam a captura de áudio interno.</string>
+
+    <string name="help_app_manager">Finalidade:\nPermite inspecionar apps instalados de usuário e do sistema, consultar classificações de segurança da comunidade (UAD-NG) antes de alterar apps do sistema e desativar ou reativar apps individualmente ou em listas personalizadas via Shizuku ou Serviço SwiftSense.\n\nDica para Jogos:\nSe o seu celular ficar lento em jogos, você pode colocar apps pesados em segundo plano em uma lista personalizada e desativá-los logo antes de jogar para ajudar a aumentar o FPS nos jogos. Quando terminar de jogar, toque em Ativar para trazê-los de volta — desativar um app nunca apaga seus dados nem seus logins.\n\nComo Usar:\n• Pesquise ou filtre apps (Todos, Usuário, Sistema, Desativados, Ativados) e alterne perfis de usuário pelo ícone de perfil no canto superior direito se seu celular tiver vários perfis.\n• Toque em um app para adicioná-lo ou removê-lo da lista ativa; pressione e segure um app para ver versão, classificação de segurança, descrição e opções para abrir, gerenciar ou alternar.\n• Use o menu no canto superior direito para criar listas personalizadas, Importar/Exportar listas como texto, atualizar classificações de segurança online ou abrir o Instalador de APK.\n• Use Ativar / Desativar na parte inferior para atualizar todos os apps da lista ativa de uma só vez.\n\nBom Saber:\n• Requer Shizuku ou uma conexão ativa do Serviço SwiftSense.\n• Desativar apps críticos do sistema marcados como Especialista ou Inseguro pode impedir que seu dispositivo inicialize corretamente — sempre verifique as informações de segurança primeiro.</string>
+
+    <string name="help_apk_installer">Finalidade:\nInstala arquivos .apk padrão, bem como pacotes de apps divididos (.apks, .xapk, .apkm) e dados OBB via Shizuku ou Serviço SwiftSense, com instalação em lote de vários arquivos e rastreamento de histórico.\n\nComo Usar:\n• Selecione um ou mais arquivos de instalação (escolher vários abre uma fila passo a passo em lote) ou abra arquivos de pacote diretamente pelo gerenciador de arquivos.\n• Antes de instalar, confira os detalhes do app: se é uma Nova Instalação, Atualização ou Downgrade, se a assinatura do app coincide, permissões solicitadas e conteúdo dividido/OBB.\n• Ajuste opções extras se necessário (Reinstalar, Permitir Downgrade, Ignorar Bloqueio de App Antigo, Permitir Compilações de Teste, Instalar para Todos os Usuários, Conceder Permissões ou Ignorar Verificação) e toque em Instalar.\n• Veja as últimas 50 instalações e quaisquer mensagens de erro pelo ícone de histórico no canto superior direito.\n\nBom Saber:\n• Requer Shizuku ou uma conexão ativa do Serviço SwiftSense.\n• Incompatibilidades de assinatura ou downgrades de versão podem causar falhas ou perda de dados do app.\n• Opções como Conceder Permissões e Ignorar Verificação desativam verificações de segurança integradas — use-as apenas para apps de fontes em que você confia totalmente.</string>
+
+    <string name="help_turbo_downloader">Finalidade:\nAcelera downloads dividindo os arquivos em múltiplas conexões paralelas (4, 8 ou 16 fluxos) e exibindo o progresso ao vivo de cada parte.\n\nComo Usar:\n• Cole um link direto de download, escolha o número de Conexões Paralelas (4, 8 ou 16) e toque em Baixar.\n• Os arquivos são salvos automaticamente na pasta Downloads/SwiftSense e continuam baixando de forma confiável em segundo plano.\n• Pause, retome ou cancele downloads ativos pelo cartão ou pela notificação; downloads de APK concluídos também incluem um botão rápido de Instalar.\n\nBom Saber:\n• Se um servidor não suportar download dividido, o tamanho do arquivo for desconhecido ou o arquivo for menor que 1 MB, ele será baixado automaticamente como um fluxo único normal.\n• Links http:// não criptografados são inseguros: são bloqueados na versão da Play Store e pedem sua confirmação na versão padrão.\n• As listas de tarefas ativas são mantidas enquanto o app está aberto; forçar o fechamento do app limpa a lista atual.</string>
+
+    <string name="help_system_tables">Finalidade:\nPermite navegar e editar configurações ocultas do Android nas tabelas System, Secure e Global via Shizuku ou Serviço SwiftSense, além de agrupar vários ajustes em macros aplicados com um toque ou automaticamente.\n\nComo Usar:\n• Na aba Macros, toque em + para criar um macro com sugestões de configuração ao vivo, valores originais e valores alvo, e use Aplicar ou Reverter a qualquer momento no cartão do macro.\n• Para Aplicação Automática em Segundo Plano, escolha um macro, defina um intervalo (0,5s a 5s) e ligue Status do Serviço para que o SwiftSense reaplique essas configurações automaticamente.\n• Na aba Visualizador de Tabelas, alterne entre as tabelas System, Secure e Global, pesquise qualquer configuração e toque nela para alterar seu valor. Você também pode Importar ou Exportar macros pelo menu no canto superior direito.\n\nBom Saber:\n• Requer Shizuku ou uma conexão ativa do Serviço SwiftSense.\n• Alterar configurações do sistema sobre as quais você não tem certeza pode causar comportamento inesperado no dispositivo.\n• Intervalos de aplicação automática muito rápidos (como 0,5 segundos) executam comandos continuamente em segundo plano e aumentam o consumo de bateria.</string>
+
+    <string name="help_command_executor">Finalidade:\nPermite executar comandos shell diretamente com acesso Shizuku ou Serviço SwiftSense e visualizar a saída ao vivo e o tempo de execução de cada comando.\n\nComo Usar:\n• Leia e aceite o aviso de segurança, depois digite um comando abaixo ou toque em um chip de sugestão rápida para executá-lo.\n• Toque em qualquer comando anterior no registro para copiá-lo de volta para a caixa de entrada, selecione o texto de saída diretamente ou use os botões de copiar e limpar.\n\nBom Saber:\n• Requer Shizuku ou uma conexão ativa do Serviço SwiftSense.\n• Executar comandos com acesso elevado pode alterar configurações do sistema permanentemente ou apagar dados — execute apenas comandos que você entenda claramente.\n• Cada comando roda de forma independente com limite de tempo de 30 segundos; comandos interativos que aguardam entrada do usuário não são suportados, e os registros são limpos ao sair desta página.</string>
+
+    <string name="app_manager_unsafe_disable_title">Aviso de App Arriscado</string>
+    <string name="app_manager_unsafe_disable_desc">Este app está marcado como Especialista ou Inseguro. Desativar apps críticos do sistema pode causar instabilidade ou impedir que seu dispositivo inicialize corretamente. Tem certeza de que deseja desativá-lo?</string>
+    <string name="app_manager_unsafe_disable_batch_desc">Sua seleção inclui %1$d app(s) marcado(s) como Especialista ou Inseguro. Desativar apps críticos do sistema pode causar instabilidade ou impedir que seu dispositivo inicialize corretamente. Tem certeza de que deseja continuar?</string>
+</resources>

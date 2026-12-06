@@ -78,6 +78,11 @@
     <string name="search_settings">Ayarlarda ara</string>
     <string name="lang_en">English</string>
     <string name="lang_tr">Türkçe</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_pt_br">Português (Brasil)</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_in">Bahasa Indonesia</string>
+    <string name="lang_de">Deutsch</string>
 
     <string name="status_on">AÇIK</string>
     <string name="status_off">KAPALI</string>
@@ -878,4 +883,8 @@
     <string name="help_system_tables">Amaç:\nShizuku veya SwiftSense Servisi üzerinden Android\'in gizli Sistem, Güvenli ve Genel ayar tablolarını inceleyip düzenlemenize ve birden fazla ayarı tek dokunuşla uygulanabilen makrolara dönüştürmenize olanak tanır.\n\nNasıl Kullanılır?\n• Makrolar sekmesinde sağ üstteki + butonuyla yeni makro oluşturun; düzenleyicide ayar arama önerilerinden yararlanarak varsayılan ve hedef değerleri ekleyin. Makro kartlarından tek dokunuşla Uygula veya Geri Al işlemini kullanın.\n• Arka Plan Otomatik Uygulama bölümünden bir makro ve süre aralığı (0.5 saniye ile 5 saniye arası) seçip Servis Durumu\'nu açarak bu ayarların arka planda otomatik olarak yenilenmesini sağlayabilirsiniz.\n• Tablo Görüntüleyici sekmesinde Sistem, Güvenli veya Genel tablolarında arama yapıp istediğiniz ayara dokunarak değerini doğrudan değiştirebilirsiniz. Sağ üst menüden makroları yedekleyip geri yükleyebilirsiniz.\n\nDikkat Edilmesi Gerekenler:\n• Aktif Shizuku veya SwiftSense Servisi bağlantısı gerektirir.\n• Ne işe yaradığını bilmediğiniz sistem ayarlarını değiştirmek cihazda beklenmedik sorunlara yol açabilir.\n• 0.5 saniye gibi çok kısa otomatik uygulama aralıkları arka planda sürekli işlem yapacağından pil tüketimini artırabilir.</string>
 
     <string name="help_command_executor">Amaç:\nShizuku veya SwiftSense Servisi yetkisiyle doğrudan kabuk (shell) komutları çalıştırmanızı, çıktıları ve işlem sürelerini anlık olarak görmenizi sağlar.\n\nNasıl Kullanılır?\n• İlk açılışta güvenlik uyarısını onayladıktan sonra alt alana komut yazın veya hazır öneri butonlarından birine dokunup çalıştırın.\n• Geçmişteki bir komuta dokunarak komutu tekrar yazma alanına alabilir, çıktı metnini seçebilir ya da kopyalama ve temizleme butonlarını kullanabilirsiniz.\n\nDikkat Edilmesi Gerekenler:\n• Aktif Shizuku veya SwiftSense Servisi bağlantısı gerektirir.\n• Yetkili komutlar sistem ayarlarında veya verilerde kalıcı değişiklik yapabilir; yalnızca ne yaptığını bildiğiniz komutları çalıştırın.\n• Her komut tek başına çalışır ve 30 saniye sınırı vardır; kullanıcıdan ek girdi bekleyen etkileşimli komutlar desteklenmez ve sayfadan çıkıldığında geçmiş temizlenir.</string>
+
+    <string name="app_manager_unsafe_disable_title">Riskli Uygulama Uyarısı</string>
+    <string name="app_manager_unsafe_disable_desc">Bu uygulama Uzman veya Güvensiz olarak işaretlenmiştir. Kritik sistem uygulamalarını devre dışı bırakmak cihazda kararsızlığa veya cihazın açılmamasına yol açabilir. Devre dışı bırakmak istediğinize emin misiniz?</string>
+    <string name="app_manager_unsafe_disable_batch_desc">Seçili listenizde Uzman veya Güvensiz olarak işaretlenmiş %1$d adet uygulama bulunuyor. Kritik sistem uygulamalarını devre dışı bırakmak cihazda kararsızlığa veya cihazın açılmamasına yol açabilir. Devam etmek istediğinize emin misiniz?</string>
 </resources>

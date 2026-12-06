@@ -1,0 +1,889 @@
+<resources>
+    <string name="app_name">SwiftSense</string>
+    <string name="onboarding_title_1">Конфиденциальность прежде всего</string>
+    <string name="onboarding_desc_1">SwiftSense — приложение с открытым исходным кодом под лицензией GNU GPLv3. Без рекламы, без трекеров — ваши настройки остаются строго на вашем устройстве.</string>
+    <string name="onboarding_p1_item1_title">Ноль телеметрии</string>
+    <string name="onboarding_p1_item1_desc">Никаких аналитических SDK, рекламных сетей или учётных записей.</string>
+    <string name="onboarding_p1_item2_title">Локальное хранение</string>
+    <string name="onboarding_p1_item2_desc">Все настройки, макросы и списки приложений остаются на устройстве.</string>
+    <string name="onboarding_p1_item3_title">Открытый для проверки код</string>
+    <string name="onboarding_p1_item3_desc">Прозрачный исходный код, открытый для проверки сообществом.</string>
+
+    <string name="onboarding_title_2">Экран и датчики</string>
+    <string name="onboarding_desc_2">Раскройте максимальную частоту аппаратных датчиков и защитите AMOLED-экран от выгорания.</string>
+    <string name="onboarding_p2_item1_title">Оптимизация датчиков</string>
+    <string name="onboarding_p2_item1_desc">Максимальная частота (Гц) гироскопа и акселерометра с мониторингом в реальном времени.</string>
+    <string name="onboarding_p2_item2_title">AMOLED и AOD</string>
+    <string name="onboarding_p2_item2_desc">Защитные субпиксельные сетки, сдвиг пикселей и настраиваемый AOD.</string>
+    <string name="onboarding_p2_item3_title">Разрешение и DPI</string>
+    <string name="onboarding_p2_item3_desc">Пользовательские профили экрана с автоматическим безопасным откатом.</string>
+
+    <string name="onboarding_title_3">Система и приложения</string>
+    <string name="onboarding_desc_3">Управляйте установленными пакетами, фоновыми процессами и системными таблицами.</string>
+    <string name="onboarding_p3_item1_title">Менеджер приложений и UAD</string>
+    <string name="onboarding_p3_item1_desc">Проверяйте системные приложения с оценками безопасности UAD-NG.</string>
+    <string name="onboarding_p3_item2_title">Остановка фоновых процессов</string>
+    <string name="onboarding_p3_item2_desc">Принудительно останавливайте выбранные приложения вручную или по расписанию.</string>
+    <string name="onboarding_p3_item3_title">Запись и приватность</string>
+    <string name="onboarding_p3_item3_desc">Запись экрана с внутренним звуком и плитки камеры и микрофона.</string>
+
+    <string name="onboarding_title_4">Работа без root</string>
+    <string name="onboarding_desc_4">Root-права не требуются. Выберите привилегированный режим работы в настройках.</string>
+    <string name="onboarding_p4_item1_title">Служба Shizuku</string>
+    <string name="onboarding_p4_item1_desc">Быстрое выполнение через Binder с авторизацией в одно касание.</string>
+    <string name="onboarding_p4_item2_title">Встроенный беспроводной ADB</string>
+    <string name="onboarding_p4_item2_desc">Выполняйте сопряжение прямо на устройстве без второго приложения.</string>
+    <string name="onboarding_p4_item3_title">Переключение в любой момент</string>
+    <string name="onboarding_p4_item3_desc">Меняйте режим выполнения в настройках когда угодно.</string>
+    <string name="get_started">Начать</string>
+    <string name="next">Далее</string>
+    <string name="skip">Пропустить</string>
+
+    <string name="permission_title">Необходимые разрешения</string>
+    <string name="permission_desc">Следующие разрешения необходимы для корректной работы приложения и его фоновых служб.</string>
+    <string name="notification_permission">Разрешение на уведомления</string>
+    <string name="notification_permission_desc">Требуется для бесперебойной работы фоновых служб и отображения состояния в реальном времени.</string>
+    <string name="battery_permission">Настройки батареи</string>
+    <string name="battery_permission_desc">Необязательно. Если оптимизация батареи останется включённой, система может через некоторое время остановить фоновые службы, такие как «Оптимизация датчиков».</string>
+    <string name="allow">Разрешить</string>
+    <string name="granted">Предоставлено</string>
+
+    <string name="tab_status">Статус</string>
+    <string name="tab_sensors">Датчики</string>
+    <string name="start_service">Запустить</string>
+    <string name="stop_service">Остановить</string>
+    <string name="status_running">Активно</string>
+    <string name="status_stopped">Остановлено</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="appearance_header">Внешний вид</string>
+    <string name="language_header">Язык</string>
+    <string name="system_header">Система</string>
+    <string name="check_updates_option">Проверить обновления</string>
+    <string name="check_updates_desc">Просмотреть выпуски и скачать последний APK</string>
+    <string name="theme_option">Тема</string>
+    <string name="language_option">Язык приложения</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая тема</string>
+    <string name="theme_dark">Тёмная тема</string>
+    <string name="dynamic_color_option">Динамические цвета</string>
+    <string name="dynamic_color_desc">Использовать цвета на основе обоев (Android 12+)</string>
+    <string name="accent_color_option">Акцентный цвет</string>
+    <string name="accent_color_desc">Выбрать оттенок темы</string>
+    <string name="color_pistachio">Фисташковый зелёный</string>
+    <string name="color_ocean">Океанический синий</string>
+    <string name="color_violet">Фиолетовый</string>
+    <string name="color_amber">Янтарный оранжевый</string>
+    <string name="color_rose">Розовый</string>
+    <string name="search_settings">Поиск настроек</string>
+    <string name="lang_en">English</string>
+    <string name="lang_tr">Türkçe</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_pt_br">Português (Brasil)</string>
+    <string name="lang_ru">Русский</string>
+    <string name="lang_in">Bahasa Indonesia</string>
+    <string name="lang_de">Deutsch</string>
+
+    <string name="status_on">ВКЛ</string>
+    <string name="status_off">ВЫКЛ</string>
+
+    <string name="live_hz_label">Текущая: %d Гц</string>
+    <string name="notification_title">SwiftSense запущен</string>
+    <string name="notification_text">Системные оптимизации сейчас активны.</string>
+    <string name="notification_channel_service">Информация о службе</string>
+    <string name="notification_channel_optimization">Модуль оптимизации</string>
+
+    <string name="advanced_header">Дополнительно</string>
+    <string name="show_live_hz_option">Монитор частоты</string>
+    <string name="show_live_hz_desc">Отображает текущую частоту опроса (Гц) каждого датчика в реальном времени.</string>
+    <string name="sensor_fastest_mode_option">Режим нулевой задержки</string>
+    <string name="sensor_fastest_mode_desc">Обходит номинальные аппаратные ограничения, запрашивая нулевую задержку (FASTEST) для максимально возможной частоты.</string>
+
+    <string name="sensor_gyroscope">Гироскоп</string>
+    <string name="sensor_gyroscope_uncalibrated">Некалиброванный гироскоп</string>
+    <string name="sensor_accelerometer">Акселерометр</string>
+    <string name="sensor_magnetic_field">Магнитное поле</string>
+    <string name="sensor_rotation_vector">Вектор вращения</string>
+    <string name="sensor_gravity">Гравитация</string>
+    <string name="sensor_linear_acceleration">Линейное ускорение</string>
+    <string name="sensor_unknown">Неизвестный датчик</string>
+
+    <string name="category_performance">Производительность и оптимизация</string>
+    <string name="category_display">Дисплей и экран</string>
+    <string name="category_apps_packages">Приложения и управление пакетами</string>
+    <string name="category_system_tweaks">Система и автоматизация</string>
+    <string name="feature_boost_sensors">Оптимизация датчиков</string>
+    <string name="feature_boost_sensors_desc">Повышает точность за счёт обработки данных датчиков на повышенной частоте.</string>
+    <string name="sensor_speed">Скорость оптимизации</string>
+    <string name="sensor_speed_desc">Высокая скорость обеспечивает лучший отклик, но увеличивает расход батареи.</string>
+    <string name="speed_very_slow">Очень медленно</string>
+    <string name="speed_slow">Медленно</string>
+    <string name="speed_medium">Средне</string>
+    <string name="speed_fast">Быстро</string>
+    <string name="speed_max">Макс.</string>
+
+    <string name="category_tools">Системные инструменты</string>
+    <string name="feature_app_manager">Менеджер приложений</string>
+    <string name="feature_app_manager_desc">Просмотр, включение и отключение системных и пользовательских приложений.</string>
+    <string name="feature_screen_resolution">Разрешение экрана</string>
+    <string name="feature_screen_resolution_desc">Настройка разрешения и плотности пикселей дисплея устройства.</string>
+    <string name="feature_system_tables">Макросы системных таблиц</string>
+    <string name="feature_system_tables_desc">Просмотр и изменение таблиц системных настроек Android с помощью макросов.</string>
+
+    <string name="shizuku_not_installed">Shizuku не установлен</string>
+    <string name="shizuku_not_running">Shizuku не запущен</string>
+    <string name="shizuku_not_authorized">Shizuku не авторизован</string>
+    <string name="shizuku_authorized">Shizuku авторизован</string>
+
+    <string name="menu_import_export">Импорт или экспорт</string>
+    <string name="import_title">Импорт пакетов</string>
+    <string name="export_title">Экспорт пакетов</string>
+    <string name="import_hint">Введите имена пакетов, по одному в строке…</string>
+    <string name="action_import">Импорт</string>
+    <string name="action_export">Экспорт</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="toast_import_success">Элементов добавлено в список: %d.</string>
+    <string name="search_apps">Поиск приложений…</string>
+
+    <string name="action_enable">Включить</string>
+    <string name="action_disable">Отключить</string>
+    <string name="action_enabling">Обновление…</string>
+    <string name="action_disabling">Обновление…</string>
+    <string name="toast_process_complete">Успешно обновлено приложений: %d.</string>
+    <string name="app_type_system">Системное</string>
+    <string name="app_type_user">Пользовательское</string>
+    <string name="app_status_enabled">Включено</string>
+    <string name="app_status_disabled">Отключено</string>
+    <string name="installed_apps">Установленные приложения</string>
+    <string name="common_selected">Выбрано</string>
+
+    <string name="app_manager_warning_title">Важное уведомление</string>
+    <string name="app_manager_warning_text">Будьте осторожны при отключении системных приложений. Отключение критически важного системного пакета может нарушить стабильность работы устройства.</string>
+
+    <string name="filter_all">Все</string>
+    <string name="filter_user">Пользовательские</string>
+    <string name="filter_system">Системные</string>
+    <string name="filter_disabled">Отключённые</string>
+    <string name="filter_enabled">Включённые</string>
+
+    <string name="custom_lists">Пользовательские списки</string>
+    <string name="active_list">Активный список</string>
+    <string name="default_list_name">Список по умолчанию</string>
+    <string name="create_list">Создать список</string>
+    <string name="new_list">Новый список</string>
+    <string name="rename_list">Переименовать список</string>
+    <string name="delete_list">Удалить список</string>
+    <string name="list_name">Название списка</string>
+    <string name="toast_list_created">Список успешно создан.</string>
+    <string name="toast_list_deleted">Список удалён.</string>
+    <string name="toast_list_renamed">Список переименован.</string>
+    <string name="confirm_delete_list_title">Удалить список</string>
+    <string name="confirm_delete_list_desc">Вы уверены, что хотите удалить этот список?</string>
+    <string name="select_all">Выбрать все</string>
+    <string name="deselect_all">Снять выделение</string>
+
+    <string name="app_details">Сведения о приложении</string>
+    <string name="open_app">Открыть приложение</string>
+    <string name="app_settings">О приложении</string>
+    <string name="version_info">Версия %1$s (%2$d)</string>
+    <string name="target_sdk_info">Target SDK %d</string>
+    <string name="min_sdk_info">Min SDK %d</string>
+
+    <string name="user_profile_title">Профиль пользователя</string>
+    <string name="user_profile_main">Основной профиль</string>
+    <string name="user_profile_secondary">Профиль %d</string>
+    <string name="user_profile_current_tag">(Текущий)</string>
+    <string name="user_profile_dual_app">Двойные приложения</string>
+    <string name="user_profile_second_space">Второе пространство</string>
+    <string name="select_user_profile">Выбрать профиль</string>
+    <string name="copied_to_clipboard">Скопировано в буфер обмена</string>
+    <string name="add_to_list">Добавить в список</string>
+    <string name="remove_from_list">Удалить из списка</string>
+    <string name="toast_app_status_updated">Статус приложения успешно обновлён.</string>
+    <string name="toast_error_occurred">Произошла ошибка.</string>
+
+    <string name="resolution_width">Ширина</string>
+    <string name="resolution_height">Высота</string>
+    <string name="resolution_dpi">DPI (плотность)</string>
+    <string name="maintain_aspect_ratio">Сохранять пропорции</string>
+    <string name="free_adjustment">Свободная настройка</string>
+    <string name="current_resolution">Текущее: %1$d x %2$d, %3$d DPI</string>
+    <string name="physical_resolution">Физическое: %1$d x %2$d, %3$d DPI</string>
+    <string name="display_info">Сведения о дисплее</string>
+    <string name="display_current">Текущее разрешение</string>
+    <string name="display_physical">Физическое разрешение</string>
+    <string name="ratio_locked">Заблокировано</string>
+    <string name="ratio_unlocked">Разблокировано</string>
+    <string name="resolution_settings">Настройки разрешения</string>
+    <string name="action_apply">Применить</string>
+    <string name="action_reset">Сбросить по умолчанию</string>
+    <string name="shizuku_required_desc">Для изменения системных настроек этой функции требуется разрешение Shizuku.</string>
+    <string name="toast_resolution_applied">Разрешение успешно обновлено.</string>
+    <string name="toast_invalid_input">Пожалуйста, введите корректные значения.</string>
+
+    <string name="confirm_resolution_title">Подтвердите настройки дисплея</string>
+    <string name="confirm_resolution_desc">Настройки дисплея обновлены. Если не подтвердить, через %d сек. вернутся предыдущие настройки.</string>
+    <string name="action_keep_changes">Сохранить изменения</string>
+    <string name="action_revert">Отменить</string>
+
+    <string name="resolution_plans">Профили разрешения</string>
+    <string name="add_plan">Добавить профиль</string>
+    <string name="plan_name">Название профиля</string>
+    <string name="save_plan">Сохранить профиль</string>
+    <string name="no_plans">Сохранённых профилей пока нет.</string>
+    <string name="toast_plan_saved">Профиль успешно сохранён.</string>
+    <string name="toast_plan_deleted">Профиль удалён.</string>
+    <string name="action_delete">Удалить</string>
+
+    <string name="aod_overlay_permission_warning_title">Требуется разрешение</string>
+    <string name="aod_overlay_permission_warning_desc">Для работы Always On Display требуется разрешение \"Поверх других приложений\", чтобы отображать информацию на экране блокировки.</string>
+    <string name="aod_dismiss_power_button">Закрывать кнопкой питания</string>
+    <string name="aod_dismiss_double_tap">Закрывать двойным касанием</string>
+    <string name="aod_grant_permission">Предоставить разрешение</string>
+
+    <string name="feature_app_stopper">Остановка фоновых процессов</string>
+    <string name="feature_app_stopper_desc">Закрывает фоновые приложения для освобождения памяти и снижения нагрузки на процессор.</string>
+    <string name="stopper_service_title">Служба остановки фоновых процессов</string>
+    <string name="stopper_service_desc">Регулярно останавливает выбранные фоновые приложения через заданные интервалы.</string>
+    <string name="stopper_service_running">Служба запущена (%1$d прилож., интервал %2$d с)</string>
+    <string name="stopper_service_stopped">Служба остановлена</string>
+    <string name="stopper_interval">Интервал проверки</string>
+    <string name="interval_3s">3 секунды (быстро)</string>
+    <string name="stopper_notif_title">Остановка фоновых процессов активна</string>
+    <string name="stopper_notif_desc">Отслеживание %1$d прилож. (интервал %2$d с)</string>
+    <string name="stopper_notif_channel">Служба остановки фоновых процессов</string>
+    <string name="feature_cache_cleaner">Очистка кэша</string>
+    <string name="feature_cache_cleaner_desc">Очистка системного кэша и кэша приложений для освобождения места.</string>
+
+    <string name="stop_now">Остановить приложения</string>
+    <string name="clean_now">Очистить кэш</string>
+    <string name="closing_apps">Закрытие фоновых приложений…</string>
+    <string name="clearing_cache">Очистка системного кэша…</string>
+    <string name="optimization_complete">Процесс завершён</string>
+    <string name="apps_closed">Закрыто приложений: %d.</string>
+    <string name="freed_space">Очищено %d МБ дискового пространства</string>
+
+    <string name="stop_mode">Режим остановки</string>
+    <string name="mode_simple">Обычная остановка</string>
+    <string name="mode_force">Принудительная остановка</string>
+    <string name="selected_count">Выбрано приложений: %d</string>
+    <string name="no_apps_found">Приложения не найдены.</string>
+
+    <string name="table_system">System</string>
+    <string name="table_secure">Secure</string>
+    <string name="table_global">Global</string>
+    <string name="add_macro">Добавить макрос</string>
+    <string name="edit_macro">Редактировать макрос</string>
+    <string name="macro_name">Название макроса</string>
+    <string name="setting_key">Ключ параметра</string>
+    <string name="default_value">Значение по умолчанию</string>
+    <string name="target_value">Целевое значение</string>
+    <string name="action_revert_macro">Откатить</string>
+    <string name="toast_macro_applied">Макрос применён.</string>
+    <string name="toast_macro_reverted">Макрос откачен.</string>
+    <string name="macros">Макросы</string>
+    <string name="no_macros">Макросы пока не созданы.</string>
+    <string name="edit_setting">Изменить параметр</string>
+    <string name="new_value">Новое значение</string>
+    <string name="toast_setting_updated">Параметр успешно обновлён.</string>
+
+    <string name="tab_viewer">Просмотр таблиц</string>
+    <string name="select_table">Выбрать таблицу</string>
+    <string name="search_table">Поиск в таблице…</string>
+    <string name="app_version">Версия %1$s (%2$d)</string>
+    <string name="swift_settings">Быстрые настройки</string>
+    <string name="add_new_setting">Добавить параметр</string>
+    <string name="settings">Настройки</string>
+
+    <string name="import_macros">Импорт макросов</string>
+    <string name="export_macros">Экспорт макросов</string>
+    <string name="import_json_hint">Вставьте сюда JSON макросов…</string>
+    <string name="copy_to_clipboard">Копировать в буфер обмена</string>
+    <string name="toast_copied">Скопировано в буфер обмена.</string>
+    <string name="toast_import_invalid">Некорректный формат JSON.</string>
+    <string name="delete_macro_title">Удалить макрос</string>
+    <string name="delete_macro_confirm">Вы уверены, что хотите удалить \"%1$s\"?</string>
+    <string name="duplicate_macro">Дублировать</string>
+    <string name="macro_copy_suffix">%1$s (копия)</string>
+    <string name="toast_macro_duplicated">Макрос продублирован.</string>
+    <string name="macro_settings_count">Параметров: %1$d</string>
+    <string name="macro_setting_format">%1$s: %2$s \u2192 %3$s</string>
+
+    <string name="feature_amoled_protect">Защита экрана AMOLED</string>
+    <string name="feature_amoled_protect_desc">Предотвращает выгорание дисплея, рассеивая статические элементы с помощью наложенного пиксельного фильтра.</string>
+    <string name="service_status">Состояние службы</string>
+    <string name="open_accessibility_settings">Открыть настройки спец. возможностей</string>
+    <string name="amoled_protect_service_desc">Накладывает защитную пиксельную сетку для предотвращения выгорания и продления срока службы AMOLED-дисплеев.</string>
+    <string name="filter_intensity">Интенсивность фильтра</string>
+    <string name="amoled_on">Защита активна</string>
+    <string name="amoled_off">Защита отключена</string>
+    <string name="amoled_filter_settings">Настройки фильтра</string>
+
+    <string name="amoled_filter_type">Эффект фильтра</string>
+    <string name="amoled_filter_checker_grid">Шахматная сетка</string>
+    <string name="amoled_filter_dots">Микроточки</string>
+    <string name="amoled_filter_pentile">Ромбовидный PenTile</string>
+    <string name="amoled_filter_inversion">Динамическая инверсия</string>
+    <string name="amoled_filter_blue_shield">Защита синих субпикселей</string>
+    <string name="amoled_filter_noise">Динамический шум</string>
+    <string name="amoled_filter_pixel_shift">Сдвиг пикселей</string>
+
+    <string name="amoled_pixel_density">Плотность пикселей</string>
+    <string name="amoled_pixel_density_desc">Управляет размером и количеством пикселей фильтра. Чем выше плотность, тем больше более мелких пикселей.</string>
+    <string name="amoled_density_low">Низкая</string>
+    <string name="amoled_density_high">Высокая</string>
+
+    <string name="amoled_filter_opacity">Непрозрачность фильтра</string>
+    <string name="amoled_filter_opacity_desc">Управляет прозрачностью наложенного фильтра.</string>
+
+    <string name="amoled_cycle_duration">Длительность цикла</string>
+    <string name="amoled_cycle_duration_desc">Длительность одного полного цикла сдвига фильтра.</string>
+
+    <string name="amoled_refresh_mode">Режим обновления</string>
+    <string name="amoled_mode_smooth">Плавный</string>
+    <string name="amoled_mode_jump">Скачкообразный</string>
+    <string name="amoled_mode_smooth_desc">Фильтр непрерывно и плавно движется по диагональному циклу в течение заданного времени.</string>
+    <string name="amoled_mode_jump_desc">Фильтр остаётся неподвижным и переходит на новую позицию в конце каждого интервала.</string>
+
+    <string name="amoled_service_name">SwiftSense: Защита экрана AMOLED</string>
+    <string name="amoled_service_description">Эта служба накладывает защитный пиксельный фильтр для предотвращения выгорания AMOLED. Она не собирает, не хранит и не передаёт личные данные или содержимое экрана.</string>
+
+    <string name="amoled_health_warning_title">Рекомендация по использованию</string>
+    <string name="amoled_health_warning_desc">Быстрое движение фильтра (менее 1 минуты) или очень высокая плотность пикселей могут вызывать усталость или дискомфорт глаз при длительном использовании. Рекомендуется выбирать длительность от 1 минуты и более.</string>
+    <string name="amoled_health_warning_dismiss">Больше не показывать</string>
+
+    <string name="amoled_duration_10s">10 с</string>
+    <string name="amoled_duration_30s">30 с</string>
+    <string name="amoled_duration_1m">1 мин</string>
+    <string name="amoled_duration_2m">2 мин</string>
+    <string name="amoled_duration_3m">3 мин</string>
+    <string name="amoled_duration_4m">4 мин</string>
+    <string name="amoled_duration_5m">5 мин</string>
+    <string name="amoled_duration_10m">10 мин</string>
+
+    <string name="amoled_shift_speed">Скорость сдвига</string>
+    <string name="amoled_shift_speed_desc">Как часто шаблон фильтра меняет положение для предотвращения выгорания.</string>
+
+    <string name="amoled_active_regions">Активные области</string>
+    <string name="amoled_active_regions_desc">Выберите, какие области экрана должен покрывать фильтр.</string>
+    <string name="amoled_region_fullscreen">Весь экран</string>
+    <string name="amoled_region_statusbar">Строка состояния</string>
+    <string name="amoled_region_navbar">Панель навигации</string>
+    <string name="amoled_region_custom">Выборочно</string>
+    <string name="amoled_custom_settings">Настройки пользовательской области</string>
+    <string name="amoled_custom_gap_height">Высота чистого окна</string>
+    <string name="amoled_custom_gap_desc">Высота незащищённого окна для видео или медиаконтента.</string>
+    <string name="amoled_custom_position">Вертикальная позиция</string>
+    <string name="amoled_custom_position_desc">Положение вертикального центра чистого окна на экране.</string>
+    <string name="amoled_custom_preview">Предпросмотр области</string>
+    <string name="amoled_custom_video_area">Видео / Чистая область</string>
+    <string name="amoled_custom_protected_area">Защищённый слой</string>
+    <string name="amoled_aspect_ratio">Соотношение сторон</string>
+    <string name="amoled_aspect_ratio_custom">Своё</string>
+    <string name="amoled_aspect_ratio_16_9">16:9</string>
+    <string name="amoled_aspect_ratio_18_9">18:9</string>
+    <string name="amoled_aspect_ratio_21_9">21:9</string>
+    <string name="amoled_aspect_ratio_4_3">4:3</string>
+    <string name="amoled_aspect_ratio_1_1">1:1</string>
+    <string name="status_locked">ЗАБЛОКИРОВАНО</string>
+    <string name="status_unlocked">РАЗБЛОКИРОВАНО</string>
+    <string name="resolution_plan_format">%1$s x %2$s • %3$d DPI</string>
+    <string name="hz_unit">%d ГЦ</string>
+    <string name="dpi_unit">%d DPI</string>
+
+    <string name="aod_service_name">SwiftSense: Always On Display</string>
+    <string name="aod_service_description">Эта служба отображает часы, заряд батареи и уведомления при заблокированном экране. Она не собирает, не хранит и не передаёт личные данные или содержимое экрана.</string>
+
+    <string name="feature_screen_recorder">Запись экрана</string>
+    <string name="feature_screen_recorder_desc">Высокопроизводительная запись экрана с настраиваемым разрешением и частотой кадров.</string>
+    <string name="screen_recorder_resolution">Разрешение</string>
+    <string name="screen_recorder_fps">Частота кадров</string>
+    <string name="screen_recorder_bitrate">Битрейт</string>
+    <string name="screen_recorder_audio">Источник звука</string>
+    <string name="audio_disabled">Отключён</string>
+    <string name="audio_internal">Внутренний звук</string>
+    <string name="screen_recorder_permission_denied">Отказано в разрешении на запись экрана.</string>
+    <string name="screen_recorder_start_service">Запустить службу записи</string>
+    <string name="screen_recorder_recording">Идёт запись…</string>
+    <string name="screen_recorder_paused">Пауза</string>
+    <string name="screen_recorder_stop">Стоп</string>
+    <string name="screen_recorder_pause">Пауза / Продолжить</string>
+    <string name="screen_recorder_notification_channel">Запись экрана</string>
+    <string name="screen_recorder_permission_required">Для запуска записи требуется разрешение на уведомления.</string>
+    <string name="screen_recorder_saved">Запись экрана сохранена.</string>
+    <string name="screen_recorder_save_error">Ошибка при сохранении записи экрана.</string>
+    <string name="screen_recorder_action_pause">Пауза</string>
+    <string name="screen_recorder_action_resume">Продолжить</string>
+    <string name="screen_recorder_action_start">Начать</string>
+    <string name="screen_recorder_ready">Готово к записи</string>
+    <string name="screen_recorder_orientation">Ориентация</string>
+    <string name="orientation_auto">Авто</string>
+    <string name="orientation_portrait">Портретная</string>
+    <string name="orientation_landscape">Альбомная</string>
+
+    <string name="screen_recorder_res_desc">Более высокое разрешение даёт более чёткое видео, но увеличивает нагрузку на устройство и размер файла.</string>
+    <string name="screen_recorder_fps_desc">Более высокая частота кадров обеспечивает более плавное воспроизведение, но повышает нагрузку на процессор и графику.</string>
+    <string name="screen_recorder_bitrate_desc">Более высокий битрейт повышает чёткость видео за счёт увеличения размера файла.</string>
+    <string name="screen_recorder_orientation_desc">Задаёт ориентацию видеозаписи.</string>
+    <string name="screen_recorder_audio_desc">Выберите источник звука для записи.</string>
+    <string name="screen_recorder_video_saved_path">Видео сохранено в: %s</string>
+
+    <string name="screen_recorder_video_header">Видео</string>
+    <string name="screen_recorder_codec">Видеокодек</string>
+    <string name="codec_auto">Авто (рекомендуется)</string>
+    <string name="codec_avc">H.264 (AVC)</string>
+    <string name="codec_hevc">H.265 (HEVC)</string>
+    <string name="codec_desc_auto">Автоматически выбирает лучший доступный аппаратный кодировщик для вашего устройства.</string>
+    <string name="codec_desc_avc">H.264 обеспечивает широкую совместимость с устройствами и стабильное кодирование с низкой задержкой.</string>
+    <string name="codec_desc_hevc">H.265 обеспечивает лучшее качество изображения при более низком битрейте, но может вызывать больший нагрев устройства.</string>
+
+    <string name="screen_recorder_audio_header">Аудио</string>
+    <string name="screen_recorder_audio_quality">Качество звука</string>
+    <string name="audio_quality_low">Низкое (64 кбит/с)</string>
+    <string name="audio_quality_medium">Среднее (128 кбит/с)</string>
+    <string name="audio_quality_high">Высокое (256 кбит/с)</string>
+    <string name="audio_quality_desc_low">Минимальный размер файла при базовом качестве звука. Подходит для записи голоса.</string>
+    <string name="audio_quality_desc_medium">Стандартное качество звука со сбалансированным соотношением чистоты и размера файла.</string>
+    <string name="audio_quality_desc_high">Звук высокой точности. Идеально подходит для записи насыщенного, детализированного медиа- и системного звука.</string>
+    <string name="screen_recorder_mbps_unit">%d Мбит/с</string>
+    <string name="screen_recorder_action_start_desc">Начать</string>
+    <string name="screen_recorder_action_stop_desc">Остановить</string>
+    <string name="shizuku_not_installed_desc">Пожалуйста, установите Shizuku из Play Store.</string>
+    <string name="shizuku_not_running_desc">Shizuku установлен, но не запущен.</string>
+    <string name="shizuku_not_authorized_desc">Приложению SwiftSense не предоставлена авторизация Shizuku.</string>
+    <string name="shizuku_authorized_desc">Служба Shizuku активна и готова к работе.</string>
+    <string name="macros_clipboard_label">JSON макросов</string>
+    <string name="auto_apply_title">Автоприменение в фоне</string>
+    <string name="auto_apply_desc">Повторно применять выбранный макрос в фоновом режиме.</string>
+    <string name="select_macro_to_apply">Выбрать макрос</string>
+    <string name="select_interval">Интервал</string>
+    <string name="macro_service_running">Запущено</string>
+    <string name="macro_service_stopped">Остановлено</string>
+    <string name="macro_service_notif_title">Автоповтор макроса активен</string>
+    <string name="macro_service_notif_desc">Применение макроса %1$s каждые %2$d с</string>
+    <string name="macro_service_notif_channel">Канал фоновых макросов</string>
+    <string name="interval_500ms">500 мс</string>
+    <string name="interval_5s">5 секунд</string>
+    <string name="interval_10s">10 секунд</string>
+    <string name="interval_30s">30 секунд</string>
+    <string name="interval_1m">1 минута</string>
+    <string name="interval_2m">2 минуты</string>
+    <string name="macro_interval_seconds">%1$d с</string>
+    <string name="interval_5m">5 минут</string>
+    <string name="interval_10m">10 минут</string>
+
+    <string name="feature_always_on_display">Always On Display</string>
+    <string name="feature_always_on_display_desc">Настраиваемый экран поверх блокировки, отображающий время и заряд батареи при заблокированном устройстве.</string>
+
+    <string name="aod_section_settings">Настройки экрана</string>
+    <string name="aod_section_content">Содержимое</string>
+    <string name="aod_section_behavior">Поведение</string>
+
+    <string name="aod_clock_style">Стиль часов</string>
+    <string name="aod_clock_style_digital">Классические цифровые</string>
+    <string name="aod_clock_style_analog">Классические аналоговые</string>
+    <string name="aod_clock_style_modern_stacked">Современные двухстрочные</string>
+    <string name="aod_clock_style_modern_glow">Светящиеся современные</string>
+
+    <string name="aod_theme">Тема</string>
+    <string name="aod_theme_minimal">Минимализм (тёмная)</string>
+    <string name="aod_theme_bold">Жирный шрифт</string>
+    <string name="aod_theme_glass">Глассморфизм</string>
+
+    <string name="aod_auto_brightness">Автояркость</string>
+    <string name="aod_auto_brightness_desc">Автоматически регулирует яркость экрана с помощью датчика освещённости и системных настроек</string>
+    <string name="aod_brightness">Яркость (непрозрачность)</string>
+
+    <string name="aod_show_clock">Показывать часы</string>
+    <string name="aod_show_date">Показывать дату</string>
+    <string name="aod_show_battery">Показывать батарею</string>
+    <string name="aod_show_notifications">Показывать значок уведомлений</string>
+
+    <string name="aod_activate_on_lock">Активировать при блокировке устройства</string>
+    <string name="aod_timeout">Таймаут автоотключения</string>
+    <string name="aod_timeout_never">Никогда</string>
+    <string name="aod_timeout_10s">10 секунд</string>
+    <string name="aod_timeout_30s">30 секунд</string>
+    <string name="aod_timeout_1m">1 минута</string>
+
+    <string name="aod_theme_previews">Темы</string>
+    <string name="aod_text_color">Цвет текста</string>
+    <string name="aod_font_family">Шрифт</string>
+    <string name="aod_font_default">По умолчанию</string>
+    <string name="aod_font_monospace">Моноширинный</string>
+    <string name="aod_font_serif">С засечками</string>
+    <string name="aod_burn_in_protection">Защита от выгорания AMOLED</string>
+    <string name="aod_burn_in_protection_desc">Периодически слегка сдвигает элементы, чтобы предотвратить выгорание экрана.</string>
+    <string name="aod_burn_in_interval">Интервал сдвига (секунды)</string>
+    <string name="aod_burn_in_mode">Режим сдвига</string>
+    <string name="aod_burn_in_mode_jump">Случайный скачок</string>
+    <string name="aod_burn_in_mode_bounce">Отскок (DVD)</string>
+    <string name="aod_burn_in_rgb_shift">Сдвиг цветов RGB</string>
+
+    <string name="aod_overlay_permission">Разрешение на наложение</string>
+    <string name="aod_overlay_permission_desc">Необходимо для отображения экрана Always On Display поверх экрана блокировки.</string>
+
+    <string name="aod_battery_warning_title">Предупреждение о расходе батареи</string>
+    <string name="aod_battery_warning_desc">Always On Display удерживает экран частично активным и работает в фоне. Это может заметно увеличить расход заряда батареи.</string>
+
+    <string name="aod_status_active">AOD активен</string>
+    <string name="aod_status_inactive">AOD неактивен</string>
+
+    <string name="aod_service_notification_title">Always On Display</string>
+    <string name="aod_service_notification_text">Ожидание блокировки устройства…</string>
+    <string name="aod_service_channel">Фоновая служба AOD</string>
+
+    <string name="optional_permission">Необязательно</string>
+
+    <string name="aod_clock_styles">Стили часов</string>
+    <string name="aod_clock_color">Цвет часов</string>
+    <string name="aod_battery_styles">Стили батареи</string>
+    <string name="aod_battery_color">Цвет батареи</string>
+    <string name="aod_show_wattage">Показывать мощность зарядки</string>
+
+    <string name="aod_clock_style_digital_glow_cyan">Неоновые цифровые</string>
+    <string name="aod_clock_style_glow_rose">Розовое свечение</string>
+    <string name="aod_clock_style_digital_amber">Ретро-цифровые</string>
+    <string name="aod_clock_style_matrix">Матрица</string>
+    <string name="aod_clock_style_minimal_dot">Минимальная точка</string>
+    <string name="aod_clock_style_dual_tone">Двухцветные</string>
+
+    <string name="aod_battery_style_horizontal_classic">Горизонтальная классическая</string>
+    <string name="aod_battery_style_vertical_classic">Вертикальная классическая</string>
+    <string name="aod_battery_style_minimal_bar">Минимальная полоса</string>
+    <string name="aod_battery_style_circular">Круговая</string>
+    <string name="aod_battery_style_dotted">Точечная</string>
+    <string name="aod_battery_style_pill">Капсула</string>
+    <string name="aod_battery_style_neon_outline">Неоновый контур</string>
+    <string name="aod_battery_style_segmented">Сегментированная</string>
+    <string name="aod_battery_style_leaf">Лист</string>
+    <string name="aod_battery_style_text_only">Только текст</string>
+
+    <string name="aod_dialog_close">Закрыть</string>
+
+    <string name="aod_run_as_foreground_service">Запуск на переднем плане</string>
+    <string name="aod_run_as_foreground_service_desc">Обеспечивает надёжную работу службы в режиме переднего плана с постоянным уведомлением.</string>
+
+    <string name="amoled_tint_section_title">Оттенок пикселей и ослабление белого</string>
+    <string name="amoled_tint_switch_title">Включить цветовой оттенок</string>
+    <string name="amoled_tint_switch_desc">Ослабляет резкий белый и синий свет немаскированных пикселей для дополнительной защиты.</string>
+    <string name="amoled_tint_preset_amber">Тёплый янтарный</string>
+    <string name="amoled_tint_preset_red">Глубокий красный</string>
+    <string name="amoled_tint_preset_sepia">Сепия / Бумага</string>
+    <string name="amoled_tint_preset_dimmer">Затемнение</string>
+    <string name="amoled_tint_preset_custom">Свой</string>
+    <string name="amoled_tint_intensity">Интенсивность оттенка</string>
+    <string name="amoled_tint_custom_color_title">Выбрать свой цвет</string>
+    <string name="amoled_preset_colors">Предустановленные цвета</string>
+    <string name="hex_color_label">Hex (#RRGGBB)</string>
+    <string name="tile_camera_access">Доступ к камере</string>
+    <string name="tile_microphone_access">Доступ к микрофону</string>
+    <string name="sensor_privacy_requires_android_12">Для этой функции требуется Android 12 или выше.</string>
+
+    <string name="execution_mode">Режим выполнения команд</string>
+    <string name="mode_shizuku">Shizuku</string>
+    <string name="mode_swiftsense">SwiftSense</string>
+    <string name="adb_not_connected">Беспроводная отладка не подключена</string>
+    <string name="adb_connected">Беспроводная отладка подключена (%d)</string>
+    <string name="adb_dialog_title">Настройка беспроводной отладки</string>
+    <string name="adb_action_connect">Подключить</string>
+    <string name="adb_action_disconnect">Отключить</string>
+    <string name="adb_open_dev_options">Открыть параметры разработчика</string>
+    <string name="adb_status_pairing">Сопряжение с устройством…</string>
+    <string name="adb_status_connecting">Подключение…</string>
+    <string name="adb_status_paired">Сопряжение успешно!</string>
+    <string name="adb_status_connected">Успешно подключено!</string>
+    <string name="adb_status_disconnected">Отключено</string>
+    <string name="adb_notification_channel_name">Сопряжение по беспроводной отладке</string>
+    <string name="adb_notification_channel_desc">Уведомления о сопряжении и подключении беспроводной отладки</string>
+    <string name="adb_notif_searching_title">Поиск беспроводной отладки…</string>
+    <string name="adb_notif_searching_text">Нажмите \"Подключить устройство с помощью кода подключения\" в параметрах разработчика</string>
+    <string name="adb_notif_found_title">Обнаружена служба сопряжения</string>
+    <string name="adb_notif_found_text">Введите 6-значный код сопряжения</string>
+    <string name="adb_notif_input_code_label">Код сопряжения</string>
+    <string name="adb_notif_action_submit">Сопряжение</string>
+    <string name="adb_notif_action_cancel">Отмена</string>
+    <string name="adb_notif_pairing_title">Сопряжение с беспроводной отладкой…</string>
+    <string name="adb_notif_paired_title">Сопряжено и подключается…</string>
+    <string name="adb_notif_connected_title">Беспроводная отладка подключена</string>
+    <string name="adb_notif_connected_text">SwiftSense готов к выполнению команд.</string>
+    <string name="adb_notif_failed_title">Ошибка сопряжения</string>
+    <string name="adb_auto_pairing_help">SwiftSense покажет уведомление, когда обнаружит окно сопряжения в параметрах разработчика. Вы сможете ввести код прямо из шторки уведомлений.</string>
+    <string name="adb_connection_header">Беспроводная отладка</string>
+    <string name="adb_auto_pairing_step1">1. Нажмите \"Открыть параметры разработчика\".</string>
+    <string name="adb_auto_pairing_step2">2. Включите \"Беспроводную отладку\" и нажмите \"Подключить устройство с помощью кода подключения\".</string>
+    <string name="adb_auto_pairing_step3">3. Откройте шторку уведомлений и введите 6-значный код сопряжения.</string>
+    <string name="swiftsense_service_not_running">Служба SwiftSense не запущена</string>
+    <string name="swiftsense_service_not_running_desc">Запустите службу в настройках или выполните сопряжение устройства для выполнения команд</string>
+    <string name="adb_service_title">Служба SwiftSense</string>
+    <string name="adb_service_running">Служба запущена</string>
+    <string name="adb_service_action_start">Запустить службу</string>
+    <string name="adb_service_stop_title">Остановить службу</string>
+    <string name="adb_service_stop_message">Вы уверены, что хотите остановить фоновую службу SwiftSense?</string>
+    <string name="adb_service_stop_confirm">Остановить</string>
+    <string name="adb_service_stop_failed">Не удалось остановить службу</string>
+    <string name="adb_service_auto_start">Автозапуск службы</string>
+    <string name="adb_service_auto_start_desc">Автоматически запускать службу SwiftSense при запуске приложения</string>
+    <string name="adb_enter_connect_port">Введите порт беспроводной отладки</string>
+    <string name="adb_enter_connect_port_desc">Введите 5-значный порт подключения, указанный в разделе «Беспроводная отладка» в параметрах разработчика.</string>
+    <string name="adb_port_label">Порт (напр., 37000)</string>
+    <string name="action_start_service">Запустить службу</string>
+    <string name="adb_repair_pairing">Повторить сопряжение</string>
+    <string name="action_grant_permission">Предоставить разрешение</string>
+
+    <string name="feature_apk_installer">Установщик APK / XAPK</string>
+    <string name="feature_apk_installer_desc">Устанавливайте APK, XAPK и составные пакеты прямо на устройство через ADB.</string>
+    <string name="apk_select_file">Выбрать файл пакета</string>
+    <string name="apk_select_file_desc">Выберите файл .apk, .xapk, .apks или .apkm на устройстве для установки.</string>
+    <string name="apk_select_button">Выбрать файл</string>
+    <string name="apk_parsing">Анализ файла пакета…</string>
+    <string name="apk_parse_error">Не удалось разобрать файл пакета</string>
+    <string name="apk_invalid_format">Неверный формат файла. Выбранный файл не является корректным пакетом APK или XAPK.</string>
+    <string name="apk_invalid_package">Повреждённый или некорректный пакет. Не найдены действительные метаданные пакета Android.</string>
+    <string name="apk_package_type_split">Составной пакет (%1$d APK)</string>
+    <string name="apk_package_type_single">Стандартный APK</string>
+    <string name="apk_package_obb_badge">+ Данные OBB</string>
+    <string name="apk_reinstall_option">Переустановить поверх существующего приложения (-r)</string>
+    <string name="apk_reinstall_desc">Сохранить существующие данные приложения при установке</string>
+    <string name="apk_downgrade_option">Разрешить понижение версии (-d)</string>
+    <string name="apk_downgrade_desc">Разрешить установку более старой версии поверх новой</string>
+    <string name="apk_bypass_sdk_option">Обойти блокировку Target SDK</string>
+    <string name="apk_bypass_sdk_desc">Обойти ограничения установки приложений с низким Target SDK в Android 14+</string>
+    <string name="apk_grant_perms_option">Выдать все разрешения времени выполнения (-g)</string>
+    <string name="apk_grant_perms_desc">Автоматически предоставлять все запрашиваемые разрешения</string>
+    <string name="apk_action_install">Установить через ADB</string>
+    <string name="apk_installing">Установка пакета…</string>
+    <string name="apk_install_step_copy">Копирование файлов пакета в оболочку ADB…</string>
+    <string name="apk_install_step_exec">Выполнение установки через менеджер пакетов…</string>
+    <string name="apk_install_success_title">Установка завершена успешно</string>
+    <string name="apk_install_success_desc">Приложение успешно установлено.</string>
+    <string name="apk_action_open_app">Открыть приложение</string>
+    <string name="apk_action_install_another">Выбрать другой файл</string>
+    <string name="apk_install_failed_title">Ошибка установки</string>
+    <string name="apk_action_retry">Повторить</string>
+    <string name="apk_service_not_ready_warning">Для установки пакетов должна быть запущена служба ADB или Shizuku.</string>
+    <string name="apk_file_size">Размер файла: %1$s</string>
+    <string name="apk_target_sdk">Target SDK: %1$d</string>
+    <string name="apk_min_sdk">Min SDK: %1$d</string>
+    <string name="apk_version">Версия: %1$s (%2$d)</string>
+    <string name="apk_package">Пакет: %1$s</string>
+    <string name="apk_status_new">Новое приложение</string>
+    <string name="apk_status_update">Обновление (установлена: %1$s)</string>
+    <string name="apk_status_downgrade">Понижение версии (установлена: %1$s)</string>
+    <string name="apk_status_same">Уже установлено (%1$s)</string>
+    <string name="apk_signature_match">Совпадение подписи подтверждено</string>
+    <string name="apk_signature_mismatch">Несовпадение подписи</string>
+    <string name="apk_signature_sha256">SHA-256 сертификата: %1$s</string>
+    <string name="apk_permissions_title">Запрашиваемые разрешения (%1$d)</string>
+    <string name="apk_view_permissions">Показать разрешения</string>
+    <string name="apk_test_only_option">Разрешить тестовые сборки (-t)</string>
+    <string name="apk_test_only_desc">Разрешить установку пакетов с отметкой test-only</string>
+    <string name="apk_skip_verification_option">Пропустить проверку</string>
+    <string name="apk_skip_verification_desc">Обойти проверки безопасности Play Защиты</string>
+    <string name="apk_history_title">История установок</string>
+    <string name="apk_history_empty">Пакеты ещё не устанавливались</string>
+    <string name="apk_history_clear">Очистить историю</string>
+    <string name="apk_batch_title">Пакетная установка (%1$d / %2$d)</string>
+    <string name="apk_user_profile_option">Установить для всех пользователей</string>
+    <string name="apk_user_profile_desc">Установить пакет для всех профилей пользователей</string>
+    <string name="apk_warn_grant_perms_title">Риск вредоносного ПО: автовыдача разрешений</string>
+    <string name="apk_warn_grant_perms_message">Автоматическое предоставление всех разрешений времени выполнения позволяет приложению получать доступ к конфиденциальным ресурсам устройства (камера, микрофон, геолокация, память, контакты) без вашего подтверждения. Если этот APK содержит вредоносное или шпионское ПО, ваши личные данные могут быть скомпрометированы.</string>
+    <string name="apk_warn_skip_verification_title">Риск безопасности: пропуск проверки</string>
+    <string name="apk_warn_skip_verification_message">Пропуск проверки отключает системные проверки безопасности и проверки Play Защиты перед установкой. Вредоносные или модифицированные приложения могут быть установлены без обнаружения.</string>
+    <string name="apk_action_accept_risk">Принять риск и включить</string>
+    <string name="common_close">Закрыть</string>
+    <string name="updates_screen_title">Выпуски и обновления</string>
+    <string name="updates_current_version">Текущая версия</string>
+    <string name="updates_latest_badge">Последняя</string>
+    <string name="updates_prerelease_badge">Пре-релиз</string>
+    <string name="updates_loading">Поиск выпусков…</string>
+    <string name="updates_empty">Выпуски не найдены.</string>
+    <string name="updates_error">Не удалось получить список выпусков: %1$s</string>
+    <string name="updates_retry">Повторить</string>
+    <string name="updates_action_download_apk">Скачать APK (%1$s)</string>
+    <string name="updates_action_downloading">Загрузка… %%%1$d</string>
+    <string name="updates_action_install">Установить</string>
+    <string name="updates_action_view_github">Открыть на GitHub</string>
+    <string name="updates_release_notes">Примечания к выпуску</string>
+    <string name="updates_no_release_notes">Примечания к выпуску отсутствуют.</string>
+    <string name="updates_no_apk">Для этого выпуска не найден APK-файл.</string>
+    <string name="updates_download_started">Загрузка APK началась</string>
+    <string name="updates_download_failed">Ошибка загрузки: %1$s</string>
+    <string name="execution_service_not_ready">Служба выполнения команд не готова.</string>
+    <string name="execution_service_not_ready_desc">Запустите службу SwiftSense или авторизуйте Shizuku для продолжения.</string>
+    <string name="execution_failed">Не удалось выполнить команду: %1$s</string>
+    <string name="feature_turbo_downloader">Турбо-загрузчик</string>
+    <string name="feature_turbo_downloader_desc">Многопоточный загрузчик с сегментацией, созданный для ускоренного скачивания файлов и медиа.</string>
+    <string name="downloader_url_hint">Введите URL файла или видео…</string>
+    <string name="downloader_threads">Параллельные подключения</string>
+    <string name="downloader_threads_desc">Разделяет файл на несколько параллельных потоков для максимального использования пропускной способности (4, 8, 16).</string>
+    <string name="downloader_action_download">Скачать</string>
+    <string name="downloader_status_connecting">Подключение…</string>
+    <string name="downloader_status_downloading">Загрузка</string>
+    <string name="downloader_status_paused">На паузе</string>
+    <string name="downloader_status_completed">Завершено</string>
+    <string name="downloader_status_failed">Ошибка</string>
+    <string name="downloader_action_pause">Пауза</string>
+    <string name="downloader_action_resume">Продолжить</string>
+    <string name="downloader_action_cancel">Отмена</string>
+    <string name="downloader_action_open">Открыть файл</string>
+    <string name="downloader_action_install_apk">Установить через SwiftSense</string>
+    <string name="downloader_notification_channel">Турбо-загрузки</string>
+    <string name="downloader_notification_channel_desc">Уведомления об активных многопоточных загрузках файлов</string>
+    <string name="downloader_active_downloads">Активные загрузки</string>
+    <string name="downloader_completed_downloads">Завершённые загрузки</string>
+    <string name="downloader_no_downloads">Нет активных загрузок.</string>
+    <string name="downloader_segments_label">Сегменты (%1$d)</string>
+    <string name="downloader_threads_count">%1$d потоков</string>
+    <string name="downloader_cat_video">Видео</string>
+    <string name="downloader_cat_audio">Аудио</string>
+    <string name="downloader_cat_apk">APK</string>
+    <string name="downloader_cat_archive">Архив</string>
+    <string name="downloader_cat_document">Документ</string>
+    <string name="downloader_cat_file">Файл</string>
+    <string name="installer_dialog_prompt_install">Вы хотите установить это приложение?</string>
+    <string name="installer_dialog_prompt_update">Вы хотите установить обновление для этого существующего приложения? Ваши текущие данные не будут потеряны.</string>
+    <string name="installer_dialog_prompt_downgrade">Вы пытаетесь установить более старую версию этого приложения. Установка более старой версии может привести к потере данных или сбоям. Продолжить?</string>
+    <string name="installer_dialog_prompt_reinstall">Вы хотите переустановить это приложение?</string>
+    <string name="installer_dialog_action_update">Обновить</string>
+    <string name="installer_dialog_action_downgrade">Понизить</string>
+    <string name="installer_dialog_action_reinstall">Переустановить</string>
+    <string name="installer_dialog_action_install">Установить</string>
+    <string name="installer_dialog_staging">Подготовка приложения…</string>
+    <string name="installer_dialog_installing">Установка…</string>
+    <string name="installer_dialog_installed">Приложение установлено.</string>
+    <string name="installer_dialog_not_installed">Приложение не установлено.</string>
+    <string name="installer_dialog_action_done">Готово</string>
+    <string name="installer_dialog_action_open">Открыть</string>
+    <string name="installer_dialog_action_cancel">Отмена</string>
+    <string name="installer_dialog_cert_mismatch_warning">Обнаружено несовпадение подписи. Сертификат пакета не совпадает с текущей установленной версией. Сначала необходимо удалить существующее приложение.</string>
+    <string name="installer_dialog_version_transition">%1$s → %2$s</string>
+    <string name="installer_dialog_advanced_options">Дополнительные параметры</string>
+    <string name="adb_err_already_exists">Приложение с таким именем пакета уже установлено.</string>
+    <string name="adb_err_invalid_apk">Файл пакета повреждён или недействителен.</string>
+    <string name="adb_err_invalid_uri">Некорректный путь или URI файла пакета.</string>
+    <string name="adb_err_insufficient_storage">Недостаточно свободного места в хранилище для установки приложения.</string>
+    <string name="adb_err_duplicate_package">Пакет с таким именем уже существует с конфликтующими настройками.</string>
+    <string name="adb_err_no_shared_user">Запрошенный общий идентификатор пользователя не существует на этом устройстве.</string>
+    <string name="adb_err_update_incompatible">Обновление несовместимо с установленной версией из-за различий в подписях. Сначала удалите существующее приложение.</string>
+    <string name="adb_err_shared_user_incompatible">Общий идентификатор пользователя пакета несовместим с установленной версией.</string>
+    <string name="adb_err_missing_shared_library">На этом устройстве отсутствует необходимая общая системная библиотека.</string>
+    <string name="adb_err_replace_couldnt_delete">Не удалось удалить существующее приложение для завершения обновления.</string>
+    <string name="adb_err_dexopt">Не удалось оптимизировать файлы байт-кода/dex. Недостаточно места или повреждённый байт-код.</string>
+    <string name="adb_err_older_sdk">Пакет требует более старую версию Android и несовместим с этой системой.</string>
+    <string name="adb_err_newer_sdk">Пакет требует более новую версию Android, чем поддерживается вашим устройством.</string>
+    <string name="adb_err_conflicting_provider">Поставщик контента, объявленный в этом приложении, конфликтует с уже установленным приложением.</string>
+    <string name="adb_err_test_only">Этот пакет помечен как тестовая сборка. Включите флаг для тестовых сборок, чтобы установить его.</string>
+    <string name="adb_err_cpu_abi_incompatible">Приложение несовместимо с архитектурой процессора вашего устройства (CPU ABI).</string>
+    <string name="adb_err_missing_feature">На вашем устройстве отсутствует аппаратная функция, необходимая этому приложению.</string>
+    <string name="adb_err_container_error">Во время установки произошла ошибка защищённого контейнера хранилища.</string>
+    <string name="adb_err_invalid_install_location">Указанное место установки недействительно.</string>
+    <string name="adb_err_media_unavailable">Целевой носитель данных сейчас недоступен.</string>
+    <string name="adb_err_verification_timeout">Время ожидания проверки пакета истекло.</string>
+    <string name="adb_err_verification_failure">Проверка пакета не пройдена или заблокирована Play Защитой.</string>
+    <string name="adb_err_package_changed">Содержимое пакета неожиданно изменилось во время установки.</string>
+    <string name="adb_err_uid_changed">Назначенный идентификатор пользователя (UID) неожиданно изменился.</string>
+    <string name="adb_err_version_downgrade">Нельзя понизить версию приложения. Установка старой версии поверх новой без разрешения на понижение заблокирована.</string>
+    <string name="adb_err_permission_model_downgrade">Нельзя понизить модель разрешений этого приложения.</string>
+    <string name="adb_err_session_invalid">Сеанс установки недействителен или истёк.</string>
+    <string name="adb_err_parse_not_apk">Указанный файл не является действительным архивом Android APK.</string>
+    <string name="adb_err_parse_bad_manifest">Файл AndroidManifest.xml внутри пакета повреждён или нечитаем.</string>
+    <string name="adb_err_parse_unexpected_exception">Произошла непредвиденная ошибка разбора при проверке пакета.</string>
+    <string name="adb_err_parse_no_certificates">Пакет не подписан или не содержит действительных сертификатов.</string>
+    <string name="adb_err_parse_inconsistent_certificates">Пакет содержит несогласованные подписи в разных файлах.</string>
+    <string name="adb_err_parse_certificate_encoding">Кодировка сертификата подписи недействительна.</string>
+    <string name="adb_err_parse_bad_package_name">Имя пакета, указанное в манифесте, недействительно.</string>
+    <string name="adb_err_parse_bad_shared_user_id">Общий идентификатор пользователя, указанный в манифесте, недействителен.</string>
+    <string name="adb_err_parse_manifest_malformed">Формат манифеста пакета повреждён.</string>
+    <string name="adb_err_parse_manifest_empty">Файл манифеста пакета пуст.</string>
+    <string name="adb_err_duplicate_permission">Пакет пытается объявить разрешение, уже определённое другим приложением.</string>
+    <string name="adb_err_user_restricted">Установка ограничена для этого пользователя политикой устройства или родительским контролем.</string>
+    <string name="adb_err_internal_error">Произошла внутренняя ошибка системного менеджера пакетов.</string>
+    <string name="adb_err_aborted">Установка была прервана или отменена.</string>
+    <string name="adb_err_bad_signature">Подпись пакета повреждена или недействительна.</string>
+
+    <string name="risk_dialog_dont_show_again">Больше не показывать это предупреждение</string>
+    <string name="risk_dialog_accept_responsibility">Я понимаю риски и беру на себя полную ответственность</string>
+    <string name="risk_dialog_continue">Продолжить</string>
+    <string name="risk_dialog_go_back">Назад</string>
+    <string name="app_manager_disclaimer_title">Предупреждение об изменении системных приложений</string>
+    <string name="app_manager_disclaimer_desc">Отключение критически важных системных приложений или служб может привести к циклической перезагрузке (bootloop) и сделать устройство неработоспособным. В тяжёлых случаях единственным решением может быть полный сброс к заводским настройкам. Продолжайте, только если знаете, за что отвечает каждый пакет.</string>
+    <string name="app_stopper_disclaimer_title">Предупреждение о фоновых процессах</string>
+    <string name="app_stopper_disclaimer_desc">Принудительная остановка критически важных системных приложений может вызвать зависание, сбой или временную неработоспособность устройства (обычно решается перезагрузкой). Выбирайте приложения с осторожностью.</string>
+
+    <string name="uad_risk_recommended">Безопасно</string>
+    <string name="uad_risk_advanced">Продвинутый</string>
+    <string name="uad_risk_expert">Эксперт</string>
+    <string name="uad_risk_unsafe">Небезопасно</string>
+    <string name="uad_section_title">Безопасность удаления UAD</string>
+    <string name="uad_category_label">Категория: %1$s</string>
+    <string name="uad_dependencies_label">Зависимости</string>
+    <string name="uad_needed_by_label">Требуется для</string>
+    <string name="uad_unsafe_warning">Критический пакет: отключение или удаление этого пакета может нарушить работу системы или вызвать bootloop.</string>
+    <string name="uad_sync_menu">Обновить список рисков UAD</string>
+    <string name="uad_sync_success">База рисков UAD обновлена (пакетов: %1$d)</string>
+    <string name="uad_sync_failed">Не удалось обновить базу рисков UAD</string>
+
+    <string name="accessibility_disclosure_title">Раскрытие данных о службе специальных возможностей</string>
+    <string name="accessibility_disclosure_amoled">SwiftSense использует API Android AccessibilityService исключительно для отрисовки визуального слоя защиты от выгорания поверх системных панелей (строки состояния и панели навигации), чтобы снизить риск выгорания экрана и нагрузку на глаза.</string>
+    <string name="accessibility_disclosure_aod">SwiftSense использует API Android AccessibilityService исключительно для отображения настраиваемого оверлея Always-On Display на экране блокировки с временем и состоянием батареи.</string>
+    <string name="accessibility_disclosure_privacy">Личные данные, содержимое экрана, пароли или нажатия клавиш никогда не считываются, не собираются, не хранятся и не передаются.</string>
+    <string name="accessibility_disclosure_accept">Принять и продолжить</string>
+
+    <string name="about_legal_header">О приложении и правовая информация</string>
+    <string name="privacy_policy_option">Политика конфиденциальности</string>
+    <string name="privacy_policy_desc">Узнайте, как SwiftSense защищает вашу конфиденциальность</string>
+    <string name="terms_of_service_option">Условия использования</string>
+    <string name="terms_of_service_desc">Ознакомьтесь с условиями открытой лицензии и правилами использования</string>
+    <string name="open_source_option">Открытый исходный код (GitHub)</string>
+    <string name="open_source_desc">Изучите исходный код GNU GPLv3 на GitHub</string>
+    <string name="battery_opt_warning_title">Оптимизация батареи активна</string>
+    <string name="battery_opt_warning_desc">Фоновые службы, такие как «Оптимизация датчиков», могут быть отключены или завершены Android через некоторое время. Нажмите, чтобы проверить настройки батареи.</string>
+
+    <string name="feature_command_executor">Выполнение команд</string>
+    <string name="feature_command_executor_desc">Выполняйте команды оболочки вручную через Shizuku или ADB и просматривайте логи в реальном времени.</string>
+    <string name="command_executor_hint">Введите команду оболочки...</string>
+    <string name="command_executor_no_output">(нет вывода)</string>
+    <string name="command_executor_empty_title">Консоль оболочки готова</string>
+    <string name="command_executor_empty_desc">Введите команду ниже или нажмите на готовый шаблон, чтобы выполнить её и просмотреть вывод.</string>
+    <string name="command_executor_disclaimer_title">Предупреждение о выполнении команд оболочки</string>
+    <string name="command_executor_disclaimer_desc">Выполнение команд оболочки с правами Shizuku или ADB при неправильном использовании может изменить системные настройки, удалить данные или нарушить стабильность работы устройства. Продолжайте, только если понимаете команды, которые запускаете.</string>
+
+    <string name="downloader_http_blocked_title">Незашифрованный HTTP заблокирован</string>
+    <string name="downloader_http_blocked_desc">Загрузка файлов по незашифрованному протоколу HTTP (http://) отключена в версии для Play Store в целях вашей безопасности. Пожалуйста, используйте ссылку HTTPS (https://).</string>
+    <string name="downloader_http_warning_title">Предупреждение о незашифрованном HTTP</string>
+    <string name="downloader_http_warning_desc">Эта ссылка использует незашифрованный HTTP (http://). Файлы, скачиваемые без шифрования, могут быть перехвачены или заражены вредоносным ПО во время передачи. Всё равно продолжить?</string>
+    <string name="downloader_http_continue">Всё равно скачать</string>
+
+    <string name="feature_help_content_description">Справка по функции</string>
+    <string name="feature_help_got_it">Понятно</string>
+
+    <string name="help_boost_sensors">Назначение:\nSwiftSense может ускорять выбранные датчики до 200+ Гц в зависимости от выбранной скорости (стандартная скорость Android составляет около 50–60 Гц). Это делает отслеживание движений намного более отзывчивым и помогает снизить задержку гироскопа — особенно полезно для игр с прицеливанием по гироскопу. Функция работает напрямую через фоновую службу SwiftSense без необходимости в Shizuku или службе SwiftSense.\n\nКак использовать:\n• Включите датчики, поддерживаемые вашим устройством (например, Гироскоп, Акселерометр, Магнитное поле, Вектор вращения, Гравитация или Линейное ускорение).\n• Выберите скорость оптимизации (Очень медленно, Медленно, Средне, Быстро или Макс.). Если выбрано «Макс.» и включён режим нулевой задержки, приложение запрашивает максимальную частоту, которую позволяет ваше оборудование.\n• При желании включите «Монитор частоты», чтобы отслеживать частоту в Гц и показания датчиков в реальном времени.\n• Запускайте или останавливайте оптимизацию в любое время с помощью главного переключателя, уведомления или плитки быстрых настроек.\n\nПолезно знать:\n• Более высокая скорость дольше удерживает устройство в активном состоянии, что увеличивает расход батареи и нагрузку на процессор — отключайте функцию, когда не играете или она не нужна.\n• Исключение SwiftSense из оптимизации батареи помогает службе стабильно работать в фоне.</string>
+
+    <string name="help_app_stopper">Назначение:\nОстанавливает фоновые пользовательские или системные приложения, которые незаметно расходуют память, ресурсы процессора и заряд батареи. Работает через Shizuku или службу SwiftSense, позволяя выполнять очистку как разово в одно касание, так и автоматически через заданные интервалы.\n\nКак использовать:\n• Выберите режим остановки: «Принудительная остановка» полностью закрывает приложение, а «Обычная остановка» завершает фоновые задачи.\n• Если на устройстве настроено несколько пользователей или рабочий профиль, переключите профиль с помощью значка профиля в правом верхнем углу.\n• Используйте поиск или фильтры приложений (Все, Пользовательские, Системные, Выбранные) или нажмите «Выбрать все».\n• Нажмите «Остановить приложения» внизу для мгновенной остановки или выберите интервал повторения (от 3 секунд до 5 минут) и включите фоновую службу с помощью главного переключателя или плитки быстрых настроек.\n\nПолезно знать:\n• Требуется Shizuku или активное подключение службы SwiftSense.\n• Остановка важных системных приложений может вызвать временные зависания (SwiftSense и Shizuku защищены автоматически).\n• Остановленные приложения не будут присылать уведомления, пока вы снова не откроете их или система не перезапустит их.</string>
+
+    <string name="help_cache_cleaner">Назначение:\nОчищает временные файлы кэша, накопленные приложениями на вашем устройстве, через Shizuku или службу SwiftSense, быстро освобождая место в памяти.\n\nКак использовать:\n• Убедитесь, что Shizuku или служба SwiftSense подключена, затем нажмите «Очистить кэш».\n• Подождите немного завершения очистки; объём освобождённого места (в МБ) отобразится на экране.\n\nПолезно знать:\n• Требуется Shizuku или активное подключение службы SwiftSense.\n• Ваши личные файлы, настройки приложений и данные входа в аккаунты никогда не затрагиваются — удаляются только временные файлы кэша.\n• При самом первом следующем открытии приложения могут загружаться чуть дольше, пока заново загрузят временные изображения.</string>
+
+    <string name="help_screen_resolution">Назначение:\nПозволяет изменять разрешение экрана и масштабирование дисплея (DPI) через Shizuku или службу SwiftSense. Понижение разрешения может снизить нагрузку на графику для более плавной работы в играх, а настройка DPI позволяет уместить больше контента на экране.\n\nКак использовать:\n• Проверьте текущие и исходные аппаратные параметры дисплея вверху (при желании нажмите кнопку обновления в правом верхнем углу).\n• При включённой опции «Сохранять пропорции» ввод только ширины или высоты автоматически подстраивает вторую сторону и DPI под ваш экран; отключите её, чтобы вводить любые значения вручную.\n• Сохраняйте понравившиеся конфигурации кнопкой «Сохранить профиль» и загружайте их позже из раздела «Профили разрешения».\n• Нажатие «Применить» запускает 10-секундный защитный отсчёт — нажмите «Сохранить изменения» для подтверждения или просто подождите, если что-то выглядит неправильно.\n\nПолезно знать:\n• Требуется Shizuku или активное подключение службы SwiftSense.\n• Экстремальные или несогласованные значения могут сделать кнопки трудночитаемыми; в таком случае просто подождите 10 секунд, и исходные настройки дисплея восстановятся автоматически.</string>
+
+    <string name="help_amoled_protect">Назначение:\nНакладывает незаметный, не мешающий касаниям защитный слой поверх экранов AMOLED/OLED, помогая уменьшить выгорание и неравномерный износ от статичных значков, строки состояния, панели навигации или игровых кнопок, долго остающихся на одном месте.\n\nКак использовать:\n• Включите главный переключатель и активируйте службу специальных возможностей SwiftSense (в сборках не из Play Store её можно включить автоматически через Shizuku или службу SwiftSense).\n• Выберите эффект фильтра (Шахматная сетка, Микроточки, Ромбовидный PenTile, Динамическая инверсия, Защита синих субпикселей, Динамический шум или Сдвиг пикселей), длительность цикла (от 10 с до 5 мин), режим обновления (Плавный или Скачкообразный), плотность пикселей и непрозрачность.\n• При желании включите «Оттенок пикселей и ослабление белого» для тёплых цветовых фильтров (Янтарный, Красный, Сепия, Затемнение или свой цвет).\n• Настройте «Активные области»: Весь экран, Строка состояния, Панель навигации или Выборочно (закрывает верх и низ, оставляя чистое окно посередине с предустановленными соотношениями сторон).\n\nПолезно знать:\n• Требуется разрешение службы специальных возможностей.\n• Очень быстрые циклы или плавный режим обновления постоянно анимируют наложение, что может увеличить расход батареи и вызывать усталость глаз.</string>
+
+    <string name="help_always_on_display">Назначение:\nОтображает настраиваемый Always-On Display с часами, датой, уровнем заряда батареи и опциональной мощностью зарядки (Вт) при блокировке экрана — идеально, если в телефоне нет встроенного AOD или хочется больше стилей.\n\nКак использовать:\n• Включите AOD главным переключателем или плиткой быстрых настроек и предоставьте доступ к службе специальных возможностей (сборки не из Play Store могут включить её автоматически через Shizuku или службу SwiftSense).\n• Выберите один из 10 стилей часов, 10 стилей батареи, шрифты, цвета и автоматическую или ручную яркость (10%–100%).\n• Выберите отображаемые элементы: часы, дату, батарею и мощность зарядки.\n• Включите защиту от выгорания AMOLED (Случайный скачок каждые 10–30 с или движение «Отскок (DVD)», а также опциональную смену цветов RGB).\n• Настройте параметры поведения: активацию при пробуждении/блокировке, закрытие двойным касанием или кнопкой питания, стабильность с постоянным уведомлением и таймер автоотключения (Никогда, 30 с или 1 мин).\n\nПолезно знать:\n• Требуется доступ к службе специальных возможностей; эта функция держит дисплей активным вместо аппаратного спящего режима экрана, поэтому расход батареи будет выше.\n• На AMOLED-экранах чисто чёрные области остаются выключенными, тогда как на LCD-экранах подсветка остаётся включённой и разряжает батарею быстрее; режим «Отскок (DVD)» также расходует больше заряда, чем «Случайный скачок».</string>
+
+    <string name="help_screen_recorder">Назначение:\nЗаписывает экран в высоком качестве напрямую в видеофайлы MP4 в папку Movies/SwiftSense с настраиваемым качеством видео и записью внутреннего звука устройства.\n\nКак использовать:\n• Выберите разрешение видео (1080p, 720p или 480p), частоту кадров (15–60 FPS), битрейт (2–15 Мбит/с), ориентацию (Авто, Портретная или Альбомная) и видеокодек (Авто, стандартный H.264 или высокоэффективный H.265, если поддерживается).\n• В разделе «Аудио» выберите «Отключён» или «Внутренний звук» (записывает звук медиа и игр внутри приложений) и качество звука (Низкое, Среднее или Высокое).\n• Нажмите кнопку записи или плитку быстрых настроек и разрешите захват экрана. Когда появится уведомление о готовности, нажмите «Начать» в уведомлении, а затем используйте «Пауза»/«Продолжить» или «Стоп» там же.\n\nПолезно знать:\n• Требуется разрешение на запись экрана (а также разрешения на уведомления и аудио).\n• Более высокая частота кадров, высокий битрейт и H.265 увеличивают нагрузку на процессор, нагрев и размер файла.\n• Приложения с защитой от копирования могут показывать чёрный экран на записи, а некоторые приложения блокируют запись внутреннего звука.</string>
+
+    <string name="help_app_manager">Назначение:\nПозволяет просматривать установленные пользовательские и системные приложения, изучать оценки безопасности сообщества (UAD-NG) перед изменением системных приложений, а также отключать или снова включать приложения по одному или пользовательскими списками через Shizuku или службу SwiftSense.\n\nСовет для игр:\nЕсли телефон тормозит в играх, вы можете добавить тяжёлые фоновые приложения в пользовательский список и отключить их прямо перед игрой, чтобы повысить FPS. Закончив играть, нажмите «Включить», чтобы вернуть их обратно — отключение приложения никогда не удаляет ваши данные или входы в аккаунты.\n\nКак использовать:\n• Ищите или фильтруйте приложения (Все, Пользовательские, Системные, Отключённые, Включённые) и переключайте профили пользователей через значок профиля в правом верхнем углу, если на телефоне несколько профилей.\n• Нажмите на приложение, чтобы добавить или удалить его из активного списка; нажмите и удерживайте приложение, чтобы увидеть версию, рейтинг безопасности, описание и действия для открытия, управления или переключения.\n• Используйте меню в правом верхнем углу для создания списков, импорта/экспорта списков в виде текста, обновления оценок безопасности онлайн или открытия установщика APK.\n• Используйте «Включить» / «Отключить» внизу, чтобы обновить сразу все приложения в активном списке.\n\nПолезно знать:\n• Требуется Shizuku или активное подключение службы SwiftSense.\n• Отключение критически важных системных приложений с пометкой «Эксперт» или «Небезопасно» может помешать нормальному запуску устройства — всегда сначала проверяйте сведения о безопасности.</string>
+
+    <string name="help_apk_installer">Назначение:\nУстанавливает стандартные файлы .apk, а также составные пакеты приложений (.apks, .xapk, .apkm) и данные OBB через Shizuku или службу SwiftSense, с поддержкой пакетной установки нескольких файлов и историей установок.\n\nКак использовать:\n• Выберите один или несколько установочных файлов (выбор нескольких открывает пошаговую очередь пакетной установки) или откройте файлы пакетов прямо из файлового менеджера.\n• Перед установкой проверьте сведения о приложении: является ли это новой установкой, обновлением или понижением версии, совпадает ли подпись, запрашиваемые разрешения и состав split/OBB.\n• При необходимости настройте дополнительные параметры (Переустановка, Разрешить понижение, Обход блокировки старых приложений, Тестовые сборки, Установка для всех пользователей, Выдача разрешений или Пропуск проверки), затем нажмите «Установить».\n• Просматривайте последние 50 установок и сообщения об ошибках через значок истории в правом верхнем углу.\n\nПолезно знать:\n• Требуется Shizuku или активное подключение службы SwiftSense.\n• Несовпадение подписи или понижение версии может вызвать ошибки или потерю данных приложения.\n• Такие параметры, как «Выдача разрешений» и «Пропуск проверки», отключают встроенные проверки безопасности — используйте их только для приложений из полностью доверенных источников.</string>
+
+    <string name="help_turbo_downloader">Назначение:\nУскоряет загрузки за счёт разделения файлов на несколько параллельных подключений (4, 8 или 16 потоков) и отображает прогресс для каждой части в реальном времени.\n\nКак использовать:\n• Вставьте прямую ссылку для скачивания, выберите количество параллельных подключений (4, 8 или 16) и нажмите «Скачать».\n• Файлы автоматически сохраняются в папку Downloads/SwiftSense и продолжают надёжно скачиваться в фоне.\n• Приостанавливайте, возобновляйте или отменяйте активные загрузки с карточки или из уведомления; для завершённых загрузок APK также доступна быстрая кнопка «Установить».\n\nПолезно знать:\n• Если сервер не поддерживает загрузку по частям, размер файла неизвестен или размер меньше 1 МБ, загрузка автоматически идёт в один обычный поток.\n• Незашифрованные ссылки http:// небезопасны: они заблокированы в версии для Play Store и требуют вашего подтверждения в стандартной версии.\n• Списки активных задач сохраняются, пока приложение открыто; принудительное закрытие приложения очищает текущий список.</string>
+
+    <string name="help_system_tables">Назначение:\nПозволяет просматривать и редактировать скрытые настройки Android в таблицах System, Secure и Global через Shizuku или службу SwiftSense, а также объединять несколько параметров в макросы с применением в одно касание или по расписанию.\n\nКак использовать:\n• На вкладке «Макросы» нажмите +, чтобы создать макрос с подсказками параметров в реальном времени, исходными и целевыми значениями, а затем используйте «Применить» или «Откатить» на карточке макроса.\n• Для автоприменения в фоне выберите макрос, задайте интервал (от 0,5 с до 5 с) и включите «Состояние службы», чтобы SwiftSense автоматически применял эти настройки повторно.\n• На вкладке «Просмотр таблиц» переключайтесь между таблицами System, Secure и Global, ищите любой параметр и нажимайте на него для изменения значения. В меню в правом верхнем углу также можно импортировать и экспортировать макросы.\n\nПолезно знать:\n• Требуется Shizuku или активное подключение службы SwiftSense.\n• Изменение системных параметров, в назначении которых вы не уверены, может привести к непредсказуемому поведению устройства.\n• Очень короткие интервалы автоприменения (например, 0,5 секунды) непрерывно выполняют команды в фоне и увеличивают расход батареи.</string>
+
+    <string name="help_command_executor">Назначение:\nПозволяет напрямую запускать команды оболочки с доступом Shizuku или службы SwiftSense и просматривать вывод каждой команды в реальном времени и время выполнения.\n\nКак использовать:\n• Прочитайте и примите предупреждение о безопасности, затем введите команду ниже или нажмите на быструю подсказку, чтобы выполнить её.\n• Нажмите на любую предыдущую команду в журнале, чтобы скопировать её обратно в поле ввода, выделяйте текст вывода напрямую или используйте кнопки копирования и очистки.\n\nПолезно знать:\n• Требуется Shizuku или активное подключение службы SwiftSense.\n• Выполнение команд с повышенными правами может необратимо изменить системные настройки или удалить данные — запускайте только те команды, которые хорошо понимаете.\n• Каждая команда выполняется отдельно с ограничением времени 30 секунд; интерактивные команды, ожидающие ввода пользователя, не поддерживаются, а журнал очищается при выходе с этой страницы.</string>
+
+    <string name="app_manager_unsafe_disable_title">Предупреждение о рискованном приложении</string>
+    <string name="app_manager_unsafe_disable_desc">Это приложение помечено как «Эксперт» или «Небезопасно». Отключение критически важных системных приложений может нарушить стабильность работы или помешать нормальному запуску устройства. Вы уверены, что хотите отключить его?</string>
+    <string name="app_manager_unsafe_disable_batch_desc">В ваш выбор включено приложений с пометкой «Эксперт» или «Небезопасно»: %1$d. Отключение критически важных системных приложений может нарушить стабильность работы или помешать нормальному запуску устройства. Вы уверены, что хотите продолжить?</string>
+</resources>
