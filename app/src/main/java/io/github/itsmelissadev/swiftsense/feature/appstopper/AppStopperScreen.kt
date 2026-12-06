@@ -242,6 +242,7 @@ fun AppStopperScreen(
             ExpressiveHeader(
                 title = stringResource(R.string.feature_app_stopper),
                 onNavigateBack = onNavigateBack,
+                helpDescription = stringResource(R.string.help_app_stopper),
                 actions = {
                     if (userProfiles.size > 1) {
                         IconButton(onClick = {

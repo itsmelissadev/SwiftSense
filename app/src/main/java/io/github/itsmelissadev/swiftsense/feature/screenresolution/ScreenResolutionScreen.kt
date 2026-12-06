@@ -236,6 +236,7 @@ fun ScreenResolutionScreen(
             ExpressiveHeader(
                 title = stringResource(R.string.feature_screen_resolution),
                 onNavigateBack = onNavigateBack,
+                helpDescription = stringResource(R.string.help_screen_resolution),
                 actions = {
                     IconButton(onClick = { refreshDisplayInfo() }) {
                         Surface(

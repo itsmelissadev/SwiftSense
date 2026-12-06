@@ -183,6 +183,7 @@ fun CommandExecutorScreen(
             ExpressiveHeader(
                 title = stringResource(R.string.feature_command_executor),
                 onNavigateBack = onNavigateBack,
+                helpDescription = stringResource(R.string.help_command_executor),
                 actions = {
                     if (logs.isNotEmpty()) {
                         IconButton(

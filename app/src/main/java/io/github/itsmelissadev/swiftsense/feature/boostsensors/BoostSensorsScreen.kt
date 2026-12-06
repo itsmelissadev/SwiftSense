@@ -113,7 +113,8 @@ fun BoostSensorsScreen(onNavigateBack: () -> Unit) {
         topBar = {
             ExpressiveHeader(
                 title = stringResource(R.string.feature_boost_sensors),
-                onNavigateBack = onNavigateBack
+                onNavigateBack = onNavigateBack,
+                helpDescription = stringResource(R.string.help_boost_sensors)
             )
         }
     ) { innerPadding ->

@@ -293,7 +293,8 @@ fun ScreenRecorderScreen(onNavigateBack: () -> Unit) {
         topBar = {
             ExpressiveHeader(
                 title = stringResource(R.string.feature_screen_recorder),
-                onNavigateBack = onNavigateBack
+                onNavigateBack = onNavigateBack,
+                helpDescription = stringResource(R.string.help_screen_recorder)
             )
         },
         floatingActionButton = {

@@ -255,6 +255,7 @@ fun SystemTableMacroScreen(onNavigateBack: () -> Unit) {
                         ExpressiveHeader(
                             title = stringResource(R.string.feature_system_tables),
                             onBackClick = onNavigateBack,
+                            helpDescription = stringResource(R.string.help_system_tables),
                             actions = {
                                 if (selectedTabIndex == 0) {
                                     IconButton(onClick = {

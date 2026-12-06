@@ -169,7 +169,8 @@ fun AlwaysOnDisplayScreen(onNavigateBack: () -> Unit) {
         topBar = {
             ExpressiveHeader(
                 title = stringResource(R.string.feature_always_on_display),
-                onNavigateBack = onNavigateBack
+                onNavigateBack = onNavigateBack,
+                helpDescription = stringResource(R.string.help_always_on_display)
             )
         }
     ) { innerPadding ->

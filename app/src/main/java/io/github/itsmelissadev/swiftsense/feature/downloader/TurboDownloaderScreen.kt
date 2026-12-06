@@ -134,7 +134,8 @@ fun TurboDownloaderScreen(
         topBar = {
             ExpressiveHeader(
                 title = stringResource(R.string.feature_turbo_downloader),
-                onNavigateBack = onNavigateBack
+                onNavigateBack = onNavigateBack,
+                helpDescription = stringResource(R.string.help_turbo_downloader)
             )
         }
     ) { innerPadding ->

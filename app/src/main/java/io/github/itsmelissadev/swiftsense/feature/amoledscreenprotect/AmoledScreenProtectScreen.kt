@@ -159,7 +159,8 @@ fun AmoledScreenProtectScreen(onNavigateBack: () -> Unit) {
         topBar = {
             ExpressiveHeader(
                 title = stringResource(R.string.feature_amoled_protect),
-                onNavigateBack = onNavigateBack
+                onNavigateBack = onNavigateBack,
+                helpDescription = stringResource(R.string.help_amoled_protect)
             )
         }
     ) { innerPadding ->

@@ -285,6 +285,7 @@ fun AppManagerScreen(
             ExpressiveHeader(
                 title = stringResource(R.string.feature_app_manager),
                 onBackClick = onNavigateBack,
+                helpDescription = stringResource(R.string.help_app_manager),
                 actions = {
                     IconButton(onClick = {
                         scope.launch(Dispatchers.IO) {

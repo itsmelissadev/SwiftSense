@@ -328,6 +328,7 @@ fun ApkInstallerScreen(
             ExpressiveHeader(
                 title = stringResource(R.string.feature_apk_installer),
                 onBackClick = onNavigateBack,
+                helpDescription = stringResource(R.string.help_apk_installer),
                 actions = {
                     IconButton(onClick = {
                         historyItems = ApkInstallerHelper.getHistoryItems(context)

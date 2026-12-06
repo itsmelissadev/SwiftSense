@@ -85,7 +85,8 @@ fun CacheCleanerScreen(
         topBar = {
             ExpressiveHeader(
                 title = stringResource(R.string.feature_cache_cleaner),
-                onNavigateBack = onNavigateBack
+                onNavigateBack = onNavigateBack,
+                helpDescription = stringResource(R.string.help_cache_cleaner)
             )
         }
     ) { innerPadding ->

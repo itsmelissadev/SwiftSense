@@ -14,17 +14,21 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Clear
@@ -50,16 +54,20 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.github.itsmelissadev.swiftsense.R
 import io.github.itsmelissadev.swiftsense.ui.theme.BadgeColors
 
 @Composable
@@ -71,6 +79,8 @@ fun ExpressiveHeader(
     progress: Float? = null,
     onNavigateBack: (() -> Unit)? = null,
     onBackClick: (() -> Unit)? = null,
+    helpDescription: String? = null,
+    helpTitle: String? = null,
     actions: @Composable (RowScope.() -> Unit)? = null
 ) {
     val backAction = onNavigateBack ?: onBackClick
@@ -126,12 +136,19 @@ fun ExpressiveHeader(
                 }
             }
 
-            if (actions != null) {
+            if (actions != null || helpDescription != null) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    content = actions
-                )
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    actions?.invoke(this)
+                    if (helpDescription != null) {
+                        FeatureHelpAction(
+                            title = helpTitle ?: title,
+                            description = helpDescription
+                        )
+                    }
+                }
             }
         }
 
@@ -157,6 +174,56 @@ fun ExpressiveHeader(
                 thickness = 0.5.dp,
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f)
             )
+        }
+    }
+}
+
+@Composable
+private fun FeatureHelpAction(
+    title: String,
+    description: String
+) {
+    var showHelpDialog by remember { mutableStateOf(false) }
+
+    IconButton(onClick = { showHelpDialog = true }) {
+        Surface(
+            shape = CircleShape,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            modifier = Modifier.size(36.dp)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.HelpOutline,
+                    contentDescription = stringResource(R.string.feature_help_content_description),
+                    modifier = Modifier.size(20.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+
+    if (showHelpDialog) {
+        ExpressiveDialog(
+            onDismissRequest = { showHelpDialog = false },
+            title = title,
+            confirmButton = {
+                ExpressiveDialogButton(
+                    text = stringResource(R.string.feature_help_got_it),
+                    onClick = { showHelpDialog = false }
+                )
+            }
+        ) {
+            Column(
+                modifier = Modifier
+                    .heightIn(max = 420.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
     }
 }
