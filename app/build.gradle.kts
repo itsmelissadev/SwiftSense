@@ -28,8 +28,8 @@ android {
     defaultConfig {
         applicationId = "io.github.itsmelissadev.swiftsense"
         minSdk = 26
-        targetSdk = 38
-        versionCode = 32
+        targetSdk = 37
+        versionCode = 40
         versionName = "1.3.1"
 
         vectorDrawables {
