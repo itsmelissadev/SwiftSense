@@ -64,6 +64,7 @@ import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveDialog
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveDialogButton
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveOutlinedButton
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveTonalButton
+import io.github.itsmelissadev.swiftsense.ui.components.UnsafeDisableWarningDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -74,6 +75,8 @@ fun AppDetailDialog(
     targetUserId: Int,
     isInActiveList: Boolean,
     isReady: Boolean,
+    unsafeDisableWarningDismissed: Boolean = false,
+    onDismissUnsafeWarningPermanently: () -> Unit = {},
     onToggleActiveList: () -> Unit,
     onStatusChanged: (Boolean) -> Unit,
     onDismiss: () -> Unit
@@ -83,6 +86,7 @@ fun AppDetailDialog(
     val scope = rememberCoroutineScope()
 
     var isActionInProgress by remember { mutableStateOf(false) }
+    var showUnsafeDisableConfirm by remember { mutableStateOf(false) }
     var currentEnabledState by remember(app.isEnabled) { mutableStateOf(app.isEnabled) }
     var appIcon by remember(app.packageName) { mutableStateOf<ImageBitmap?>(null) }
 
@@ -331,39 +335,63 @@ fun AppDetailDialog(
                 }
 
                 if (isReady) {
+                    val executeToggleState: (Boolean) -> Unit = { newState ->
+                        scope.launch {
+                            isActionInProgress = true
+                            val cmd = if (newState) "enable" else "disable-user"
+                            val result = withContext(Dispatchers.IO) {
+                                ShellBridge.run("pm $cmd --user $targetUserId ${app.packageName}")
+                            }
+                            if (result.isSuccess) {
+                                currentEnabledState = newState
+                                onStatusChanged(newState)
+                                Toast.makeText(
+                                    context,
+                                    context.getString(R.string.toast_app_status_updated),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                Toast.makeText(
+                                    context,
+                                    context.getString(R.string.toast_error_occurred),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                            isActionInProgress = false
+                        }
+                    }
+
                     ExpressiveButton(
                         text = if (currentEnabledState) stringResource(R.string.action_disable)
                         else stringResource(R.string.action_enable),
                         icon = Icons.Default.PowerSettingsNew,
                         enabled = !isActionInProgress,
                         onClick = {
-                            scope.launch {
-                                isActionInProgress = true
-                                val newState = !currentEnabledState
-                                val cmd = if (newState) "enable" else "disable-user"
-                                val result = withContext(Dispatchers.IO) {
-                                    ShellBridge.run("pm $cmd --user $targetUserId ${app.packageName}")
-                                }
-                                if (result.isSuccess) {
-                                    currentEnabledState = newState
-                                    onStatusChanged(newState)
-                                    Toast.makeText(
-                                        context,
-                                        context.getString(R.string.toast_app_status_updated),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                } else {
-                                    Toast.makeText(
-                                        context,
-                                        context.getString(R.string.toast_error_occurred),
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                }
-                                isActionInProgress = false
+                            val newState = !currentEnabledState
+                            val isRisky = app.uadEntry?.removal == UadRemovalLevel.EXPERT ||
+                                app.uadEntry?.removal == UadRemovalLevel.UNSAFE
+                            if (!newState && isRisky && !unsafeDisableWarningDismissed) {
+                                showUnsafeDisableConfirm = true
+                            } else {
+                                executeToggleState(newState)
                             }
                         },
                         modifier = Modifier.fillMaxWidth()
                     )
+
+                    if (showUnsafeDisableConfirm) {
+                        UnsafeDisableWarningDialog(
+                            riskyAppsCount = 1,
+                            onConfirm = { dontShowAgain ->
+                                if (dontShowAgain) {
+                                    onDismissUnsafeWarningPermanently()
+                                }
+                                showUnsafeDisableConfirm = false
+                                executeToggleState(false)
+                            },
+                            onDismiss = { showUnsafeDisableConfirm = false }
+                        )
+                    }
                 }
 
                 Row(

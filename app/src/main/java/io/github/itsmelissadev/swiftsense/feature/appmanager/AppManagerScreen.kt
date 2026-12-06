@@ -98,6 +98,7 @@ import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveSearchBar
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveSelectionDialog
 import io.github.itsmelissadev.swiftsense.ui.components.ExpressiveTextField
 import io.github.itsmelissadev.swiftsense.ui.components.RiskDisclaimerDialog
+import io.github.itsmelissadev.swiftsense.ui.components.UnsafeDisableWarningDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -130,8 +131,12 @@ fun AppManagerScreen(
     val storedTargetUserId by preferenceManager.appManagerTargetUserId.collectAsState(initial = UserManagerHelper.getCurrentProcessUserId())
     val legacyDisabledApps by preferenceManager.disabledApps.collectAsState(initial = emptySet())
     val isWarningDismissed by preferenceManager.appManagerWarningDismissed.collectAsState(initial = null)
+    val unsafeDisableWarningDismissed by preferenceManager.appManagerUnsafeDisableWarningDismissed.collectAsState(initial = false)
     var hasAcceptedInSession by remember { mutableStateOf(false) }
     val canShowScreen = isWarningDismissed == true || hasAcceptedInSession
+
+    var showUnsafeDisableConfirm by remember { mutableStateOf(false) }
+    var riskyDisableCount by remember { mutableIntStateOf(0) }
 
     var isSyncingUad by remember { mutableStateOf(false) }
 
@@ -456,30 +461,60 @@ fun AppManagerScreen(
                                 modifier = Modifier.weight(1f)
                             )
 
+                            val executeBatchDisable: () -> Unit = {
+                                scope.launch {
+                                    isProcessing = true
+                                    processApps(
+                                        context,
+                                        selectedUserId,
+                                        activePackages,
+                                        false,
+                                        onAppEnabled = { pkg, isEnabled ->
+                                            apps = apps.map { if (it.packageName == pkg) it.copy(isEnabled = isEnabled) else it }
+                                        }
+                                    ) { action, pkg, progress ->
+                                        processingAction = action
+                                        currentProcessingApp = pkg
+                                        processingProgress = progress
+                                    }
+                                    isProcessing = false
+                                }
+                            }
+
                             ExpressiveButton(
                                 text = stringResource(R.string.action_disable),
                                 onClick = {
-                                    scope.launch {
-                                        isProcessing = true
-                                        processApps(
-                                            context,
-                                            selectedUserId,
-                                            activePackages,
-                                            false,
-                                            onAppEnabled = { pkg, isEnabled ->
-                                                apps = apps.map { if (it.packageName == pkg) it.copy(isEnabled = isEnabled) else it }
-                                            }
-                                        ) { action, pkg, progress ->
-                                            processingAction = action
-                                            currentProcessingApp = pkg
-                                            processingProgress = progress
-                                        }
-                                        isProcessing = false
+                                    val riskyCount = apps.count {
+                                        it.packageName in activePackages &&
+                                            (it.uadEntry?.removal == UadRemovalLevel.EXPERT ||
+                                                it.uadEntry?.removal == UadRemovalLevel.UNSAFE)
+                                    }
+                                    if (riskyCount > 0 && !unsafeDisableWarningDismissed) {
+                                        riskyDisableCount = riskyCount
+                                        showUnsafeDisableConfirm = true
+                                    } else {
+                                        executeBatchDisable()
                                     }
                                 },
                                 enabled = !isProcessing && isReady,
                                 modifier = Modifier.weight(1f)
                             )
+
+                            if (showUnsafeDisableConfirm) {
+                                UnsafeDisableWarningDialog(
+                                    riskyAppsCount = riskyDisableCount,
+                                    onConfirm = { dontShowAgain ->
+                                        if (dontShowAgain) {
+                                            scope.launch {
+                                                preferenceManager.setAppManagerUnsafeDisableWarningDismissed(true)
+                                            }
+                                        }
+                                        showUnsafeDisableConfirm = false
+                                        executeBatchDisable()
+                                    },
+                                    onDismiss = { showUnsafeDisableConfirm = false }
+                                )
+                            }
                         }
                     }
                 }
@@ -604,6 +639,12 @@ fun AppManagerScreen(
             targetUserId = selectedUserId,
             isInActiveList = activePackages.contains(selectedAppForDetails!!.packageName),
             isReady = isReady,
+            unsafeDisableWarningDismissed = unsafeDisableWarningDismissed,
+            onDismissUnsafeWarningPermanently = {
+                scope.launch {
+                    preferenceManager.setAppManagerUnsafeDisableWarningDismissed(true)
+                }
+            },
             onToggleActiveList = {
                 toggleAppInActiveList(selectedAppForDetails!!.packageName)
             },

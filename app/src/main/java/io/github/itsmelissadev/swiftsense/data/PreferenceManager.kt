@@ -49,6 +49,7 @@ class PreferenceManager(private val context: Context) {
 
         private val DISABLED_APPS = stringSetPreferencesKey("disabled_apps")
         val APP_MANAGER_WARNING_DISMISSED = booleanPreferencesKey("app_manager_warning_dismissed")
+        val APP_MANAGER_UNSAFE_DISABLE_WARNING_DISMISSED = booleanPreferencesKey("app_manager_unsafe_disable_warning_dismissed")
         val APP_MANAGER_CUSTOM_LISTS = stringSetPreferencesKey("app_manager_custom_lists")
         val APP_MANAGER_ACTIVE_LIST_ID = stringPreferencesKey("app_manager_active_list_id")
         val APP_MANAGER_TARGET_USER_ID = intPreferencesKey("app_manager_target_user_id")
@@ -249,6 +250,9 @@ class PreferenceManager(private val context: Context) {
 
     val appManagerWarningDismissed: Flow<Boolean> = preferences.map { it[APP_MANAGER_WARNING_DISMISSED] ?: false }
     suspend fun setAppManagerWarningDismissed(dismissed: Boolean) { context.dataStore.edit { it[APP_MANAGER_WARNING_DISMISSED] = dismissed } }
+
+    val appManagerUnsafeDisableWarningDismissed: Flow<Boolean> = preferences.map { it[APP_MANAGER_UNSAFE_DISABLE_WARNING_DISMISSED] ?: false }
+    suspend fun setAppManagerUnsafeDisableWarningDismissed(dismissed: Boolean) { context.dataStore.edit { it[APP_MANAGER_UNSAFE_DISABLE_WARNING_DISMISSED] = dismissed } }
 
     val appStopperWarningDismissed: Flow<Boolean> = preferences.map { it[APP_STOPPER_WARNING_DISMISSED] ?: false }
     suspend fun setAppStopperWarningDismissed(dismissed: Boolean) { context.dataStore.edit { it[APP_STOPPER_WARNING_DISMISSED] = dismissed } }
