@@ -28,7 +28,7 @@ android {
     defaultConfig {
         applicationId = "io.github.itsmelissadev.swiftsense"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 38
         versionCode = 32
         versionName = "1.3.1"
 
