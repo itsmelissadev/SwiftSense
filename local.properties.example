@@ -1,0 +1,6 @@
+sdk.dir=/path/to/Android/Sdk
+
+SIGNING_STORE_FILE=/path/to/your/keystore.jks
+SIGNING_STORE_PASSWORD=your_store_password
+SIGNING_KEY_ALIAS=your_key_alias
+SIGNING_KEY_PASSWORD=your_key_password

@@ -1,113 +1,83 @@
 # SwiftSense
 
-SwiftSense is an advanced, privacy-first Android system tuning and optimization toolkit. It enables deep hardware-level tweaks, display optimizations, and package management without root—either via its **built-in Wireless Debugging daemon** or through [Shizuku](https://shizuku.rikka.app/).
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
+[![GitHub Release](https://img.shields.io/github/v/release/itsmelissadev/SwiftSense)](https://github.com/itsmelissadev/SwiftSense/releases)
+
+SwiftSense is an open-source Android utility app for sensor tuning, display protection, app management, and device tweaks without root. System-level features work through [Shizuku](https://shizuku.rikka.app/) or SwiftSense's built-in Wireless Debugging service.
 
 ---
 
 ## Features
 
-### Material 3 Design & Dynamic Theming
-- **Expressive M3 Interface:** Clean, modern, and cohesive Material 3 design across all modules.
-- **Dynamic & Custom Theming:** Android 12+ wallpaper-based dynamic color matching, plus dedicated accent tones (Pistachio Green, Ocean Blue, Violet Purple, Amber Orange) in light and dark modes.
+### System & App Control
 
-### Standalone Wireless Debugging & Shizuku
-- **Built-in ADB Daemon:** Direct local Wireless Debugging connection without requiring third-party tools.
-- **Flexible Shell Bridge:** Seamlessly toggle between SwiftSense's internal ADB daemon and Shizuku according to your preference.
+- **App Manager:** Browse user and system apps, filter by status, and enable or disable apps individually or in custom lists across user profiles. Includes [UAD-NG](https://github.com/Universal-Debloater-Alliance/universal-android-debloater-next-generation) safety ratings and confirmation warnings for sensitive system apps.
+- **Background App Stopper:** Stop background apps manually or automatically on a set schedule, with multi-user profile support and a Quick Settings tile.
+- **Package & APK Installer:** Install standard `.apk` files and split app bundles (`.xapk`, `.apks`, `.apkm`) with game expansion data, batch queues, install history, and permission/signature checks.
+- **Cache Cleaner:** Clear temporary app cache files across the device to free up storage space without affecting personal data.
+- **System Table Macros:** Browse and edit hidden Android system settings, save tweaks as reusable macros, and optionally keep them applied automatically in the background.
+- **Command Executor:** Run quick shell commands through Shizuku or Wireless Debugging with presets and live output logs.
+- **Privacy Quick Settings Tiles (Android 12+):** Toggle device Camera and Microphone access right from Quick Settings.
 
-### Package & APK Installer
-- **Multi-Format Support:** Fast, native installation for `.apk`, `.xapk`, `.apks`, and `.apkm` packages.
-- **Power-User Flags:** Reinstall (`-r`), allow downgrade (`-d`), allow test-only builds (`-t`), grant runtime permissions (`-g`), and bypass verification checks.
-- **Certificate Inspection & Multi-User:** View package signature SHA-256 fingerprint, requested permissions, and install across specific user profiles or all accounts simultaneously.
+### Hardware & Display
 
-### In-App Releases & Update Center
-- **GitHub Release Explorer:** Directly fetch and read SwiftSense changelogs and release notes with full Markdown rendering.
-- **One-Tap APK Download:** Download the latest `app-release.apk` with live progress tracking and trigger the installation handoff instantly.
+- **Sensor Optimization:** Boost gyroscope and motion sensor responsiveness (200+ Hz when supported by your device) with live frequency monitoring and a Quick Settings tile.
+- **Screen Resolution & DPI:** Adjust screen resolution and scaling dynamically with aspect-ratio lock, saved profiles, and a 10-second safety revert timer.
+- **AMOLED Screen Protect:** Apply a subtle protective layer over AMOLED screens to help reduce burn-in on static bars, game controls, or custom areas, with optional warm color filters.
+- **Always-On Display:** Customizable lock screen clock, date, battery, and charging speed display with burn-in protection, gesture controls, and a Quick Settings tile.
 
-### Multi-User & Second Space Support
-- **Dynamic Device Profile Discovery:** Automatically scans device user profiles (`Owner`, `Work`, `Dual Apps`, `Second Space`) with actual profile labels.
-- **Interactive Profile Switcher:** Easily target actions in App Manager and App Stopper to specific user profiles.
+### Media, Downloads & Updates
 
-### AMOLED Screen Protection
-- **Subpixel Mesh Filters:** Protects OLED/AMOLED panels against burn-in using physically aligned micro-mesh patterns (Diamond PenTile, Dynamic Phase Inversion, Blue Subpixel Shield, Checker Matrix, Micro Dots).
-- **Pixel Tint & White Attenuation:** Softens harsh white and high-energy blue subpixels with customizable color overlays (Amber, Red, Sepia, Dimmer, or custom hex).
-- **Dynamic Shifting:** Continuous or periodic micro-movements to equalize diode wear.
-- **Custom Viewports:** Apply protection across the entire screen, status bar, navigation bar, or a specific vertical area.
+- **Screen Recorder:** Record smooth MP4 screen videos (up to 1080p, 60 FPS) with optional internal audio capture and a Quick Settings tile.
+- **Turbo Downloader:** Speed up downloads using parallel connections (4, 8, or 16 streams) with pause/resume controls and one-tap APK installer handoff.
+- **In-App Updates:** Browse GitHub releases with changelogs and download new versions directly in standard builds.
 
-### Always-On Display (Beta)
-- Lightweight lock screen overlay displaying time, date, battery status, and notifications.
-- Built-in burn-in protection modes (Smooth Bounce, Random Jump, RGB Shift).
-- Custom battery indicator styles with live charging speed (wattage / mA).
-- Double-tap and power button wake integrations.
+### Interface & Languages
 
-### Background App Stopper
-- Automated background service to periodically or reactively stop selected background apps when launched.
-- Quick Settings tile for instant batch force-stop or monitoring toggle.
-- Search and category filters (User, System, Active) with safe exclusions for critical services.
-
-### App Manager
-- Package inspection sheet with UID, install paths, target SDK, and status flags.
-- Fast batch enable/disable and freeze operations powered by privileged shell commands.
-
-### Sensor Boost
-- Unlocks sensor sampling rates (gyroscope, accelerometer) to their maximum hardware limits for lower input latency.
-- Real-time sensor frequency monitor (Hz).
-
-### Screen Resolution & DPI Tuner
-- Adjust display resolution and density on the fly.
-- Save and switch between custom profiles (e.g. Performance vs. Battery Saving).
-
-### System Table Macros
-- View and modify Android `System`, `Secure`, and `Global` settings tables.
-- Create, run, export, and import multi-setting tweak macros via JSON.
-- High-frequency loop intervals down to 500ms (500ms to 10 minutes).
-
-### Screen Recorder
-- Hardware-accelerated (HEVC/AVC) screen recorder with minimal overhead.
-- Supports internal audio capture and customizable resolution, framerate, and bitrate (up to 1080p, 60 FPS).
-- Includes Quick Settings tile for quick capture.
-
-### Privacy Quick Settings Tiles
-- **Camera Access Tile:** Instantly toggle global camera access on or off via privileged shell (`cmd sensor_privacy`).
-- **Microphone Access Tile:** Instantly toggle global microphone access on or off via privileged shell (`cmd sensor_privacy`).
-- **Persistent Local State:** Retains the toggle state seamlessly across sessions using local DataStore storage.
+- Built with Jetpack Compose and Material 3, including dynamic colors on Android 12+ and light/dark themes.
+- Available in 7 languages: English, Turkish, Spanish, Brazilian Portuguese, Russian, Indonesian, and German.
 
 ---
 
-## Feature Requirements
+## Requirements
 
-| Feature | Requirement | Purpose |
-| :--- | :--- | :--- |
-| **Material 3 Theming** | Android 8.0+ *(Dynamic colors Android 12+)* | Visual customization & wallpaper palettes |
-| **Always-On Display** | Android 8.0+ | Lock screen overlay with burn-in protection |
-| **AMOLED Screen Protect** | Android 8.0+ | Subpixel anti-burn-in overlay & color tint |
-| **Sensor Boost** | Android 8.0+ | Maximum hardware rate sensor sampling |
-| **Screen Recorder** | Android 10+ | Internal audio & hardware screen capture |
-| **In-App Releases & Updates** | Internet permission | GitHub API check & APK downloading |
-| **Background App Stopper** | Standalone ADB or Shizuku | Automated background app freezing |
-| **App Manager** | Standalone ADB or Shizuku | Package enable/disable & profile control |
-| **Resolution & DPI Tuner** | Standalone ADB or Shizuku | Display scaling and density tweaks |
-| **System Table Macros** | Standalone ADB or Shizuku | System/Secure/Global settings automation |
-| **Package & APK Installer** | Standalone ADB or Shizuku | Privileged multi-format package installation |
-| **Privacy Tiles (Camera & Mic)** | (Standalone ADB or Shizuku) + Android 12+ | Global hardware sensor privacy toggles |
+| Module | Requirement |
+| :--- | :--- |
+| App Manager, App Stopper, Cache Cleaner, Resolution & DPI, System Tables, Command Executor, APK Installer | Shizuku or Wireless Debugging |
+| Privacy Quick Settings Tiles | Shizuku or Wireless Debugging, Android 12+ |
+| Always-On Display, AMOLED Screen Protect | Accessibility Service permission |
+| Screen Recorder | Screen capture permission (Android 10+ for internal audio) |
+| Sensor Optimization | Android 8.0+ |
+| Turbo Downloader, In-App Updates, Safety List Sync | Internet access |
 
 ---
 
-## Privacy & Security
+## Building from Source
 
-- **Strict Internet Permission Usage:** The `android.permission.INTERNET` permission is declared and used strictly for two transparent purposes:
-  1. Communicating locally with the device's internal Wireless Debugging service on loopback (`localhost`).
-  2. Querying the public GitHub Releases API (`api.github.com`) and downloading official update APKs when manually initiated by the user.
-- **Zero Analytics or Telemetry:** No trackers, advertisements, telemetry SDKs, or background metric gathering. All app data and system settings remain strictly on your device.
-- **Rootless Privileged Access:** Uses standard Android Wireless Debugging or user-authorized Shizuku APIs, avoiding dangerous root modifications.
+Copy `local.properties.example` to `local.properties` and fill in your Android SDK path and signing keystore details, then run:
+
+```bash
+./gradlew assembleRelease
+# or for the Play Store variant:
+./gradlew assembleReleasePlayStore
+```
+
+- **Standard builds (`debug` / `release`):** Include in-app GitHub updates and optional confirmation-based downloads over plain HTTP links.
+- **Play Store builds (`debugPlayStore` / `releasePlayStore`):** Tailored for Google Play Store policies with in-app updating disabled and encrypted HTTPS-only downloads.
 
 ---
 
-## Google Play Protect Notice
+## Privacy & Play Protect Notice
 
-Because SwiftSense interacts with system-level configuration tables and uses elevated debugging APIs, **Google Play Protect** may occasionally flag an advisory during installation. This is a false positive common to developer tools and system tweaking utilities. SwiftSense is completely open-source, contains zero trackers, and is safe to use.
+- **No Ads or Analytics:** SwiftSense contains no ads, trackers, or analytics SDKs. Settings and history stay locally on your device.
+- **Network Usage:** Internet access is only used for local Wireless Debugging communication, user downloads, public UAD-NG list updates, and release checks in standard builds.
+- **Play Protect:** Because SwiftSense uses Wireless Debugging and system-level controls, Google Play Protect may occasionally show a warning on sideloaded builds. The full source code is open for review in this repository.
 
 ---
 
 ## License
 
-This project is open-source and licensed under the [GNU General Public License v3.0](LICENSE).
+SwiftSense's source code is licensed under the [GNU General Public License v3.0](LICENSE).
+
+The **SwiftSense** name, app logo, icons, and visual branding assets are not covered by the GPLv3 license. All rights to the SwiftSense trademark and branding remain reserved; forks or modified distributions must use a different name and logo and must not imply official endorsement.
