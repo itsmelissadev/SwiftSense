@@ -3,8 +3,11 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
 [![GitHub Release](https://img.shields.io/github/v/release/itsmelissadev/SwiftSense)](https://github.com/itsmelissadev/SwiftSense/releases)
+[![Google Play](https://img.shields.io/badge/Google_Play-Open_Testing-414141?style=flat&logo=google-play&logoColor=white)](https://play.google.com/store/apps/details?id=io.github.itsmelissadev.swiftsense)
 
 SwiftSense is an open-source Android utility app for sensor tuning, display protection, app management, and device tweaks without root. System-level features work through [Shizuku](https://shizuku.rikka.app/) or SwiftSense's built-in Wireless Debugging service.
+
+> **Google Play Open Testing Notice:** SwiftSense is currently in **open testing** on [Google Play](https://play.google.com/store/apps/details?id=io.github.itsmelissadev.swiftsense). Builds downloaded from Google Play use the `playStore` variant and **may omit certain features** (such as in-app GitHub updates and plain HTTP downloads) or behave differently from direct GitHub releases due to Google Play policies.
 
 ---
 
@@ -73,6 +76,7 @@ Copy `local.properties.example` to `local.properties` and fill in your Android S
 - **No Ads or Analytics:** SwiftSense contains no ads, trackers, or analytics SDKs. Settings and history stay locally on your device.
 - **Network Usage:** Internet access is only used for local Wireless Debugging communication, user downloads, public UAD-NG list updates, and release checks in standard builds.
 - **Play Protect:** Because SwiftSense uses Wireless Debugging and system-level controls, Google Play Protect may occasionally show a warning on sideloaded builds. The full source code is open for review in this repository.
+- **Google Play Open Testing:** The listing on [Google Play](https://play.google.com/store/apps/details?id=io.github.itsmelissadev.swiftsense) (`io.github.itsmelissadev.swiftsense`) is in open testing, and some features present in standard GitHub builds may be unavailable or restricted in Play Store builds.
 
 ---
 
